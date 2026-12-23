@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "RWD"
+gears = 5
+power_hp = 345
+torque_nm = 373
+mass_kg = 1215
+top_speed_kmh = 267
+sprint_seconds = 4.9
+stopping_metres = 34
+handling = 78
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 72
+display_name = "Mazda RX-7 FC"
+model_path = "res://assets/vehicles/v072_mazda_rx_7_fc/model.glb"
+stats = SubResource("performance")

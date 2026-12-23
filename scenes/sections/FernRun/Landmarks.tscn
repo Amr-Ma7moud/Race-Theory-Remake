@@ -1,0 +1,12 @@
+[gd_scene format=3]
+[ext_resource type="ArrayMesh" path="res://assets/models/FernRun/Landmarks_Steel.obj" id="mSteel"]
+[ext_resource type="Material" path="res://assets/materials/Steel.tres" id="aSteel"]
+[ext_resource type="ArrayMesh" path="res://assets/models/FernRun/Landmarks_Corsa.obj" id="mCorsa"]
+[ext_resource type="Material" path="res://assets/materials/Corsa.tres" id="aCorsa"]
+[node name="Landmarks" type="Node3D"]
+[node name="Steel" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mSteel")
+material_override = ExtResource("aSteel")
+[node name="Corsa" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mCorsa")
+material_override = ExtResource("aCorsa")

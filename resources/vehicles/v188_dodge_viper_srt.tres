@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "RWD"
+gears = 6
+power_hp = 655
+torque_nm = 820
+mass_kg = 1530
+top_speed_kmh = 334
+sprint_seconds = 3.4
+stopping_metres = 31
+handling = 81
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 188
+display_name = "Dodge Viper SRT"
+model_path = "res://assets/vehicles/v188_dodge_viper_srt/model.glb"
+stats = SubResource("performance")

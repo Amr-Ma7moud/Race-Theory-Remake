@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "RWD"
+gears = 5
+power_hp = 390
+torque_nm = 482
+mass_kg = 1495
+top_speed_kmh = 278
+sprint_seconds = 4.8
+stopping_metres = 36
+handling = 70
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 85
+display_name = "1987 Toyota Supra Turbo"
+model_path = "res://assets/vehicles/v085_1987_toyota_supra_turbo/model.glb"
+stats = SubResource("performance")

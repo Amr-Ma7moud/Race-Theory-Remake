@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "RWD"
+gears = 6
+power_hp = 312
+torque_nm = 271
+mass_kg = 1010
+top_speed_kmh = 265
+sprint_seconds = 4.8
+stopping_metres = 31
+handling = 84
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 103
+display_name = "1996 BMW 320i STW Custom Livery"
+model_path = "res://assets/vehicles/v103_1996_bmw_320i_stw_custom_livery/model.glb"
+stats = SubResource("performance")

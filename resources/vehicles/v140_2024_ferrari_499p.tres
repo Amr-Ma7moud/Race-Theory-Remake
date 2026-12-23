@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "AWD"
+gears = 7
+power_hp = 715
+torque_nm = 735
+mass_kg = 1040
+top_speed_kmh = 352
+sprint_seconds = 2.5
+stopping_metres = 22
+handling = 97
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 140
+display_name = "2024 Ferrari 499P"
+model_path = "res://assets/vehicles/v140_2024_ferrari_499p/model.glb"
+stats = SubResource("performance")

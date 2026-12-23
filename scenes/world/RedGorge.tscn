@@ -1,0 +1,70 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/sections/RedGorge/Circuit.tscn" id="Circuit"]
+[ext_resource type="PackedScene" path="res://scenes/sections/RedGorge/Landmarks.tscn" id="Landmarks"]
+[ext_resource type="PackedScene" path="res://scenes/sections/RedGorge/Landscape.tscn" id="Landscape"]
+[ext_resource type="PackedScene" path="res://scenes/sections/RedGorge/Rails.tscn" id="Rails"]
+[ext_resource type="PackedScene" path="res://scenes/sections/RedGorge/Striping.tscn" id="Striping"]
+[ext_resource type="PackedScene" path="res://scenes/sections/RedGorge/Stone.tscn" id="Stone"]
+[ext_resource type="PackedScene" path="res://scenes/sections/RedGorge/Grass.tscn" id="Grass"]
+[sub_resource type="ProceduralSkyMaterial" id="skyMat"]
+sky_curve = 0.28
+sky_top_color = Color(0.24,0.44,0.64,1)
+sky_horizon_color = Color(0.78,0.73,0.64,1)
+ground_horizon_color = Color(0.84,0.77,0.68,1)
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("skyMat")
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+sky = SubResource("sky")
+tonemap_mode = 2
+fog_enabled = true
+fog_density = 0.00049
+fog_light_color = Color(0.78,0.814,0.85,1)
+fog_sun_scatter = 0.16
+ssao_enabled = true
+ssao_radius = 1.65
+[sub_resource type="Environment" id="air"]
+background_mode = 2
+sky = SubResource("sky")
+tonemap_mode = 2
+fog_enabled = true
+fog_density = 0.000065
+fog_light_color = Color(0.78,0.814,0.85,1)
+fog_sun_scatter = 0.16
+ssao_enabled = true
+ssao_radius = 1.65
+[node name="RedGorge" type="Node3D"]
+[node name="Circuit" parent="." instance=ExtResource("Circuit")]
+[node name="Landmarks" parent="." instance=ExtResource("Landmarks")]
+[node name="Landscape" parent="." instance=ExtResource("Landscape")]
+[node name="Rails" parent="." instance=ExtResource("Rails")]
+[node name="Striping" parent="." instance=ExtResource("Striping")]
+[node name="Stone" parent="." instance=ExtResource("Stone")]
+[node name="Grass" parent="." instance=ExtResource("Grass")]
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-25, -30, 0)
+light_color = Color(1,0.78,0.55,1)
+light_energy = 1.9
+shadow_enabled = true
+directional_shadow_max_distance = 210.0
+[node name="FutureVehicleSpawn" type="Marker3D" parent="."]
+position = Vector3(-209.49906,26.85223,347.36003)
+[node name="PreviewCameras" type="Node3D" parent="."]
+[node name="Driver" type="Camera3D" parent="PreviewCameras"]
+transform = Transform3D(-0.23123,0.04910,0.97166,0.00000,0.99873,-0.05047,-0.97290,-0.01167,-0.23093,399.15256,80.07441,148.77062)
+fov = 58.0
+far = 5700.0
+current = true
+[node name="Feature" type="Camera3D" parent="PreviewCameras"]
+transform = Transform3D(0.70943,0.00507,0.70476,0.00000,0.99997,-0.00719,-0.70478,0.00510,0.70941,137.27376,165.61737,-87.70196)
+fov = 58.0
+far = 5700.0
+current = false
+[node name="Overview" type="Camera3D" parent="PreviewCameras"]
+transform = Transform3D(1.00000,0.00000,0.00000,0.00000,0.43523,0.90032,0.00000,-0.90032,0.43523,0.00000,1120.00000,510.00000)
+fov = 58.0
+far = 5700.0
+current = false
+environment = SubResource("air")

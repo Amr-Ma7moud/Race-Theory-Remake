@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "RWD"
+gears = 6
+power_hp = 372
+torque_nm = 445
+mass_kg = 1350
+top_speed_kmh = 270
+sprint_seconds = 4.6
+stopping_metres = 35
+handling = 73
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 13
+display_name = "Generic Sport Coupé Car"
+model_path = "res://assets/vehicles/v013_generic_sport_coupe_car/model.glb"
+stats = SubResource("performance")

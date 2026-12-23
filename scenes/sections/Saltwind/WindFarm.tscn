@@ -1,0 +1,17 @@
+[gd_scene format=3]
+[ext_resource type="ArrayMesh" path="res://assets/models/Saltwind/WindFarm_Paint.obj" id="mPaint"]
+[ext_resource type="Material" path="res://assets/materials/Paint.tres" id="aPaint"]
+[ext_resource type="ArrayMesh" path="res://assets/models/Saltwind/WindFarm_Lime.obj" id="mLime"]
+[ext_resource type="Material" path="res://assets/materials/Lime.tres" id="aLime"]
+[ext_resource type="ArrayMesh" path="res://assets/models/Saltwind/WindFarm_Red.obj" id="mRed"]
+[ext_resource type="Material" path="res://assets/materials/Red.tres" id="aRed"]
+[node name="WindFarm" type="Node3D"]
+[node name="Paint" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mPaint")
+material_override = ExtResource("aPaint")
+[node name="Lime" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mLime")
+material_override = ExtResource("aLime")
+[node name="Red" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mRed")
+material_override = ExtResource("aRed")

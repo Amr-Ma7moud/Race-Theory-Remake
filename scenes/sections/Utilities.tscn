@@ -1,0 +1,17 @@
+[gd_scene format=3]
+[ext_resource type="ArrayMesh" path="res://assets/models/Utilities_Bark.obj" id="mBark"]
+[ext_resource type="Material" path="res://assets/materials/Bark.tres" id="aBark"]
+[ext_resource type="ArrayMesh" path="res://assets/models/Utilities_Steel.obj" id="mSteel"]
+[ext_resource type="Material" path="res://assets/materials/Steel.tres" id="aSteel"]
+[ext_resource type="ArrayMesh" path="res://assets/models/Utilities_Slate.obj" id="mSlate"]
+[ext_resource type="Material" path="res://assets/materials/Slate.tres" id="aSlate"]
+[node name="Utilities" type="Node3D"]
+[node name="Bark" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mBark")
+material_override = ExtResource("aBark")
+[node name="Steel" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mSteel")
+material_override = ExtResource("aSteel")
+[node name="Slate" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mSlate")
+material_override = ExtResource("aSlate")

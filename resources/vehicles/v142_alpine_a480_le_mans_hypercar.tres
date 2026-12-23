@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "RWD"
+gears = 6
+power_hp = 710
+torque_nm = 725
+mass_kg = 955
+top_speed_kmh = 344
+sprint_seconds = 2.6
+stopping_metres = 23
+handling = 96
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 142
+display_name = "Alpine A480 Le Mans Hypercar"
+model_path = "res://assets/vehicles/v142_alpine_a480_le_mans_hypercar/model.glb"
+stats = SubResource("performance")

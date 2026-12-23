@@ -1,0 +1,12 @@
+[gd_scene format=3]
+[ext_resource type="ArrayMesh" path="res://assets/models/Viaduct_Lime.obj" id="mLime"]
+[ext_resource type="Material" path="res://assets/materials/Lime.tres" id="aLime"]
+[ext_resource type="ArrayMesh" path="res://assets/models/Viaduct_Steel.obj" id="mSteel"]
+[ext_resource type="Material" path="res://assets/materials/Steel.tres" id="aSteel"]
+[node name="Viaduct" type="Node3D"]
+[node name="Lime" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mLime")
+material_override = ExtResource("aLime")
+[node name="Steel" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mSteel")
+material_override = ExtResource("aSteel")

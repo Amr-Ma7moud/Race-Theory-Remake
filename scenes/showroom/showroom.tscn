@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/showroom/performance_display.gd" id="stats"]
+[ext_resource type="Script" path="res://scripts/showroom/showroom_controller.gd" id="controller"]
+[ext_resource type="Script" path="res://scripts/showroom/showroom_camera.gd" id="camera"]
+
+[sub_resource type="ProceduralSkyMaterial" id="daylight"]
+sky_top_color = Color(0.33, 0.52, 0.76, 1)
+sky_horizon_color = Color(0.97, 0.98, 1, 1)
+ground_bottom_color = Color(0.08, 0.09, 0.11, 1)
+ground_horizon_color = Color(0.61, 0.68, 0.72, 1)
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("daylight")
+
+[sub_resource type="Environment" id="environment"]
+background_mode = 2
+sky = SubResource("sky")
+tonemap_mode = 2
+ssao_enabled = true
+ssao_radius = 0.55
+ssao_intensity = 3.0
+ssr_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="floor"]
+albedo_color = Color(0.33, 0.36, 0.39, 1)
+roughness = 0.37
+
+[sub_resource type="PlaneMesh" id="plane"]
+material = SubResource("floor")
+size = Vector2(160, 160)
+
+[node name="Showroom" type="Node3D"]
+script = ExtResource("controller")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("environment")
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+mesh = SubResource("plane")
+
+[node name="Key" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-48, 215, 0)
+light_color = Color(1, 0.945, 0.86, 1)
+light_energy = 2.1
+shadow_enabled = true
+directional_shadow_max_distance = 18.0
+light_angular_distance = 5.0
+
+[node name="Rim" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-27, 42, 0)
+light_color = Color(0.77, 0.85, 1, 1)
+light_energy = 1.15
+
+[node name="Camera" type="Camera3D" parent="."]
+script = ExtResource("camera")
+fov = 26.0
+current = true
+
+[node name="Overlay" type="CanvasLayer" parent="."]
+
+[node name="Performance" type="Control" parent="Overlay"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("stats")

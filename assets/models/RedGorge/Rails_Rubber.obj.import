@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://1ypjw1wb43js"
+path="res://.godot/imported/Rails_Rubber.obj-f3f3fcbaac08abf3f3d4ff170ef4bec3.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Rails_Rubber.obj-f3f3fcbaac08abf3f3d4ff170ef4bec3.mesh"]
+
+source_file="res://assets/models/RedGorge/Rails_Rubber.obj"
+dest_files=["res://.godot/imported/Rails_Rubber.obj-f3f3fcbaac08abf3f3d4ff170ef4bec3.mesh", "res://.godot/imported/Rails_Rubber.obj-f3f3fcbaac08abf3f3d4ff170ef4bec3.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

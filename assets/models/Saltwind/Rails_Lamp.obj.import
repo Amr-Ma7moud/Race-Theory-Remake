@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cc7aocgkyyinf"
+path="res://.godot/imported/Rails_Lamp.obj-089f02e61c886ad4be2ad0249f75122f.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Rails_Lamp.obj-089f02e61c886ad4be2ad0249f75122f.mesh"]
+
+source_file="res://assets/models/Saltwind/Rails_Lamp.obj"
+dest_files=["res://.godot/imported/Rails_Lamp.obj-089f02e61c886ad4be2ad0249f75122f.mesh", "res://.godot/imported/Rails_Lamp.obj-089f02e61c886ad4be2ad0249f75122f.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

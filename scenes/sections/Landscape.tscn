@@ -1,0 +1,26 @@
+[gd_scene format=3]
+[ext_resource type="ArrayMesh" path="res://assets/models/Landscape_Talus.obj" id="mTalus"]
+[ext_resource type="Material" path="res://assets/materials/Talus.tres" id="aTalus"]
+[ext_resource type="ArrayMesh" path="res://assets/models/Landscape_Scree.obj" id="mScree"]
+[ext_resource type="Material" path="res://assets/materials/Scree.tres" id="aScree"]
+[ext_resource type="ArrayMesh" path="res://assets/models/Landscape_Pasture.obj" id="mPasture"]
+[ext_resource type="Material" path="res://assets/materials/Pasture.tres" id="aPasture"]
+[ext_resource type="ArrayMesh" path="res://assets/models/Landscape_Sea.obj" id="mSea"]
+[ext_resource type="Material" path="res://assets/materials/Sea.tres" id="aSea"]
+[node name="Landscape" type="Node3D"]
+[node name="Talus" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mTalus")
+material_override = ExtResource("aTalus")
+cast_shadow = 0
+[node name="Scree" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mScree")
+material_override = ExtResource("aScree")
+cast_shadow = 0
+[node name="Pasture" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mPasture")
+material_override = ExtResource("aPasture")
+cast_shadow = 0
+[node name="Sea" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mSea")
+material_override = ExtResource("aSea")
+cast_shadow = 0

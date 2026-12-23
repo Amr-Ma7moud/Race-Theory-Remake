@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "RWD"
+gears = 5
+power_hp = 265
+torque_nm = 290
+mass_kg = 1145
+top_speed_kmh = 249
+sprint_seconds = 5.6
+stopping_metres = 35
+handling = 76
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 75
+display_name = "BMW M3 E30"
+model_path = "res://assets/vehicles/v075_bmw_m3_e30/model.glb"
+visual_transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.00091344, -0.058883)
+stats = SubResource("performance")

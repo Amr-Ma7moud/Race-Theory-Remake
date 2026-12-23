@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "RWD"
+gears = 6
+power_hp = 605
+torque_nm = 682
+mass_kg = 1245
+top_speed_kmh = 315
+sprint_seconds = 3.0
+stopping_metres = 25
+handling = 94
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 95
+display_name = "2020 McLaren 720S GT3"
+model_path = "res://assets/vehicles/v095_2020_mclaren_720s_gt3/model.glb"
+stats = SubResource("performance")

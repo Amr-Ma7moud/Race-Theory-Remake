@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3]
+[ext_resource type="Texture2D" path="res://assets/textures/Ridge.png" id="1"]
+[resource]
+cull_mode = 2
+texture_filter = 5
+albedo_color = Color(0.86000,0.97000,0.91000,1)
+albedo_texture = ExtResource("1")
+transparency = 2
+alpha_scissor_threshold = 0.38

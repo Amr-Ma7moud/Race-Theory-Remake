@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "RWD"
+gears = 6
+power_hp = 720
+torque_nm = 830
+mass_kg = 1240
+top_speed_kmh = 337
+sprint_seconds = 3.3
+stopping_metres = 28
+handling = 87
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 88
+display_name = "1999 Dodge Viper GTS-R ORECA"
+model_path = "res://assets/vehicles/v088_1999_dodge_viper_gts_r_oreca/model.glb"
+stats = SubResource("performance")

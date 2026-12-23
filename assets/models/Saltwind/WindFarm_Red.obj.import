@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://d4e7rt1hu6t0w"
+path="res://.godot/imported/WindFarm_Red.obj-86e8d9cdbb2e572b24d04e41e0a0227d.mesh"
+
+[deps]
+
+files=["res://.godot/imported/WindFarm_Red.obj-86e8d9cdbb2e572b24d04e41e0a0227d.mesh"]
+
+source_file="res://assets/models/Saltwind/WindFarm_Red.obj"
+dest_files=["res://.godot/imported/WindFarm_Red.obj-86e8d9cdbb2e572b24d04e41e0a0227d.mesh", "res://.godot/imported/WindFarm_Red.obj-86e8d9cdbb2e572b24d04e41e0a0227d.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "RWD"
+gears = 7
+power_hp = 885
+torque_nm = 1120
+mass_kg = 1340
+top_speed_kmh = 369
+sprint_seconds = 2.9
+stopping_metres = 29
+handling = 87
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 133
+display_name = "2022 | Pagani Utopia"
+model_path = "res://assets/vehicles/v133_2022_pagani_utopia/model.glb"
+stats = SubResource("performance")

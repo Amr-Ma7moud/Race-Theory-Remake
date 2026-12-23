@@ -1,0 +1,12 @@
+[gd_scene format=3]
+[ext_resource type="ArrayMesh" path="res://assets/models/FernRun/Striping_Paint.obj" id="mPaint"]
+[ext_resource type="Material" path="res://assets/materials/Paint.tres" id="aPaint"]
+[ext_resource type="ArrayMesh" path="res://assets/models/FernRun/Striping_Rubber.obj" id="mRubber"]
+[ext_resource type="Material" path="res://assets/materials/Rubber.tres" id="aRubber"]
+[node name="Striping" type="Node3D"]
+[node name="Paint" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mPaint")
+material_override = ExtResource("aPaint")
+[node name="Rubber" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mRubber")
+material_override = ExtResource("aRubber")

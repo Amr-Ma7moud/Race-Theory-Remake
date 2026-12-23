@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bc6aljlkkvfse"
+path="res://.godot/imported/Landscape_Pasture.obj-a260f6f163a9756588091dd05b9ee5fd.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Landscape_Pasture.obj-a260f6f163a9756588091dd05b9ee5fd.mesh"]
+
+source_file="res://assets/models/FernRun/Landscape_Pasture.obj"
+dest_files=["res://.godot/imported/Landscape_Pasture.obj-a260f6f163a9756588091dd05b9ee5fd.mesh", "res://.godot/imported/Landscape_Pasture.obj-a260f6f163a9756588091dd05b9ee5fd.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

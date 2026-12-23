@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "AWD"
+gears = 6
+power_hp = 735
+torque_nm = 720
+mass_kg = 1210
+top_speed_kmh = 316
+sprint_seconds = 2.8
+stopping_metres = 28
+handling = 89
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 91
+display_name = "1989 Audi 90 quattro IMSA GTO"
+model_path = "res://assets/vehicles/v091_1989_audi_90_quattro_imsa_gto/model.glb"
+stats = SubResource("performance")

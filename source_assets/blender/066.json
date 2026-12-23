@@ -1,0 +1,33 @@
+{
+  "nodes": [
+    "280z_Body",
+    "280z_Brakes",
+    "SSR_Rim_FL",
+    "280z_Brakes.002",
+    "SSR_Rim_FR",
+    "280z_Brakes.001",
+    "SSR_Rim_RL",
+    "280z_Brakes.003",
+    "SSR_Rim_RR"
+  ],
+  "materials": [
+    "280z_Blackout",
+    "280z_Brake_lamp",
+    "280z_Brakes",
+    "280z_Carbon",
+    "280z_CarPaint",
+    "280z_Chrome",
+    "280z_Headlight_lamp",
+    "280z_Lens",
+    "280z_Plastic",
+    "280z_Reverse_lamp",
+    "280z_Textures",
+    "280z_Turnsignal_lamp",
+    "280z_Windows",
+    "Dots Stroke",
+    "SSR_Rim",
+    "SSR_Tire"
+  ],
+  "rigs": [],
+  "animations": []
+}

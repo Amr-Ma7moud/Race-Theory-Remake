@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "AWD"
+gears = 5
+power_hp = 512
+torque_nm = 585
+mass_kg = 1505
+top_speed_kmh = 304
+sprint_seconds = 3.7
+stopping_metres = 33
+handling = 80
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 81
+display_name = "Nissan Skyline GTR r33"
+model_path = "res://assets/vehicles/v081_nissan_skyline_gtr_r33/model.glb"
+stats = SubResource("performance")

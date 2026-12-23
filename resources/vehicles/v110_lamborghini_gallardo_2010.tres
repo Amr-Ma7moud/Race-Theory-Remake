@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "AWD"
+gears = 6
+power_hp = 570
+torque_nm = 550
+mass_kg = 1480
+top_speed_kmh = 327
+sprint_seconds = 3.5
+stopping_metres = 33
+handling = 79
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 110
+display_name = "Lamborghini Gallardo 2010"
+model_path = "res://assets/vehicles/v110_lamborghini_gallardo_2010/model.glb"
+stats = SubResource("performance")

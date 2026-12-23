@@ -1,0 +1,50 @@
+{
+  "nodes": [
+    "SCENE",
+    "BMW_E30_M3_BODY",
+    "BMW_E30_M3_RIM.002",
+    "BMW_E30_M3_TIRE.002",
+    "Brake_disc.002",
+    "Brembo_Calipers.002",
+    "Logo_Plane.002",
+    "BMW_E30_M3_RIM",
+    "BMW_E30_M3_TIRE",
+    "Brake_disc",
+    "Brembo_Calipers",
+    "Logo_Plane",
+    "BMW_E30_M3_RIM.003",
+    "BMW_E30_M3_TIRE.003",
+    "Brake_disc.003",
+    "Brembo_Calipers.003",
+    "Logo_Plane.003",
+    "BMW_E30_M3_RIM.001",
+    "BMW_E30_M3_TIRE.001",
+    "Brake_disc.001",
+    "Brembo_Calipers.001",
+    "Logo_Plane.001"
+  ],
+  "materials": [
+    "BMW_E30_M3_BLACKOUT",
+    "BMW_E30_M3_CHROME",
+    "BMW_E30_M3_EMBLEMS",
+    "BMW_E30_M3_HEADLIGHT_REFLECTOR",
+    "BMW_E30_M3_LENS",
+    "BMW_E30_M3_PAINT",
+    "BMW_E30_M3_PLASTIC",
+    "BMW_E30_M3_RIM",
+    "BMW_E30_M3_SIDE_MIRROR",
+    "BMW_E30_M3_TAILLIGHT_REFLECTOR",
+    "BMW_E30_M3_TIRE",
+    "BMW_E30_M3_WINDOWS",
+    "Brake_Disc",
+    "Brembo_Calipers",
+    "Dots Stroke",
+    "Ground",
+    "Logo_Plane"
+  ],
+  "rigs": [],
+  "animations": [
+    "Shader NodetreeAction.001",
+    "Shader NodetreeAction.002"
+  ]
+}

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "RWD"
+gears = 7
+power_hp = 735
+torque_nm = 788
+mass_kg = 1360
+top_speed_kmh = 345
+sprint_seconds = 2.8
+stopping_metres = 29
+handling = 88
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 105
+display_name = "Ferrari 488 Pista"
+model_path = "res://assets/vehicles/v105_ferrari_488_pista/model.glb"
+stats = SubResource("performance")

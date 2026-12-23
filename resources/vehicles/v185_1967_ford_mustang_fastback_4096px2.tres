@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "RWD"
+gears = 4
+power_hp = 355
+torque_nm = 485
+mass_kg = 1370
+top_speed_kmh = 239
+sprint_seconds = 5.9
+stopping_metres = 42
+handling = 53
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 185
+display_name = "1967 Ford Mustang Fastback - 4096px²"
+model_path = "res://assets/vehicles/v185_1967_ford_mustang_fastback_4096px2/model.glb"
+stats = SubResource("performance")

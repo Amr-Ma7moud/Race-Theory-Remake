@@ -1,0 +1,14 @@
+[gd_scene format=3]
+[ext_resource type="ArrayMesh" path="res://assets/models/Saltwind/Landscape_Talus.obj" id="mTalus"]
+[ext_resource type="Material" path="res://assets/materials/Talus.tres" id="aTalus"]
+[ext_resource type="ArrayMesh" path="res://assets/models/Saltwind/Landscape_Scree.obj" id="mScree"]
+[ext_resource type="Material" path="res://assets/materials/Scree.tres" id="aScree"]
+[node name="Landscape" type="Node3D"]
+[node name="Talus" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mTalus")
+material_override = ExtResource("aTalus")
+cast_shadow = 0
+[node name="Scree" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mScree")
+material_override = ExtResource("aScree")
+cast_shadow = 0

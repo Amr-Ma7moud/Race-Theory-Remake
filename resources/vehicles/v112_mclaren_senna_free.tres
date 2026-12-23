@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "RWD"
+gears = 7
+power_hp = 820
+torque_nm = 834
+mass_kg = 1280
+top_speed_kmh = 342
+sprint_seconds = 2.7
+stopping_metres = 25
+handling = 95
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 112
+display_name = "McLaren Senna Free"
+model_path = "res://assets/vehicles/v112_mclaren_senna_free/model.glb"
+stats = SubResource("performance")

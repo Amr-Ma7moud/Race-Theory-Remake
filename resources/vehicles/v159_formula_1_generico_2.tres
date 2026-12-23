@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "RWD"
+gears = 8
+power_hp = 1050
+torque_nm = 810
+mass_kg = 798
+top_speed_kmh = 371
+sprint_seconds = 2.1
+stopping_metres = 19
+handling = 99
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 159
+display_name = "Formula 1 Genérico 2"
+model_path = "res://assets/vehicles/v159_formula_1_generico_2/model.glb"
+stats = SubResource("performance")

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "RWD"
+gears = 6
+power_hp = 870
+torque_nm = 770
+mass_kg = 1060
+top_speed_kmh = 374
+sprint_seconds = 2.6
+stopping_metres = 24
+handling = 96
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 132
+display_name = "Pagani Huayra R"
+model_path = "res://assets/vehicles/v132_pagani_huayra_r/model.glb"
+stats = SubResource("performance")

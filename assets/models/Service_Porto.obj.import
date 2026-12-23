@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://docywhw41rwf1"
+path="res://.godot/imported/Service_Porto.obj-72ca5032dcda9a5f3d4faa4f06e3e8da.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Service_Porto.obj-72ca5032dcda9a5f3d4faa4f06e3e8da.mesh"]
+
+source_file="res://assets/models/Service_Porto.obj"
+dest_files=["res://.godot/imported/Service_Porto.obj-72ca5032dcda9a5f3d4faa4f06e3e8da.mesh", "res://.godot/imported/Service_Porto.obj-72ca5032dcda9a5f3d4faa4f06e3e8da.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

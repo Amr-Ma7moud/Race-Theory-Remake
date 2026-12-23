@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "RWD"
+gears = 5
+power_hp = 315
+torque_nm = 390
+mass_kg = 1210
+top_speed_kmh = 259
+sprint_seconds = 5.5
+stopping_metres = 39
+handling = 61
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 3
+display_name = "Elegant 60s Sportscar"
+model_path = "res://assets/vehicles/v003_elegant_60s_sportscar/model.glb"
+stats = SubResource("performance")

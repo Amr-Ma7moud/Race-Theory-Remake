@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "AWD"
+gears = 7
+power_hp = 1550
+torque_nm = 1650
+mass_kg = 1910
+top_speed_kmh = 389
+sprint_seconds = 2.3
+stopping_metres = 29
+handling = 89
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 123
+display_name = "Bugatti Divo"
+model_path = "res://assets/vehicles/v123_bugatti_divo/model.glb"
+stats = SubResource("performance")

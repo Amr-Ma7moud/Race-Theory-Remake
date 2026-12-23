@@ -1,0 +1,115 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/sections/Circuit.tscn" id="Circuit"]
+[ext_resource type="PackedScene" path="res://scenes/sections/Crag.tscn" id="Crag"]
+[ext_resource type="PackedScene" path="res://scenes/sections/Crown.tscn" id="Crown"]
+[ext_resource type="PackedScene" path="res://scenes/sections/Gallery.tscn" id="Gallery"]
+[ext_resource type="PackedScene" path="res://scenes/sections/Landscape.tscn" id="Landscape"]
+[ext_resource type="PackedScene" path="res://scenes/sections/Pine.tscn" id="Pine"]
+[ext_resource type="PackedScene" path="res://scenes/sections/Rails.tscn" id="Rails"]
+[ext_resource type="PackedScene" path="res://scenes/sections/Service.tscn" id="Service"]
+[ext_resource type="PackedScene" path="res://scenes/sections/Spruce.tscn" id="Spruce"]
+[ext_resource type="PackedScene" path="res://scenes/sections/Striping.tscn" id="Striping"]
+[ext_resource type="PackedScene" path="res://scenes/sections/Tuft.tscn" id="Tuft"]
+[ext_resource type="PackedScene" path="res://scenes/sections/Utilities.tscn" id="Utilities"]
+[ext_resource type="PackedScene" path="res://scenes/sections/Viaduct.tscn" id="Viaduct"]
+[ext_resource type="PackedScene" path="res://scenes/sections/Village.tscn" id="Village"]
+[sub_resource type="ProceduralSkyMaterial" id="skyMat"]
+sky_curve = 0.28
+sky_top_color = Color(0.19,0.41,0.63,1)
+sky_horizon_color = Color(0.78,0.73,0.64,1)
+ground_horizon_color = Color(0.84,0.77,0.68,1)
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("skyMat")
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+sky = SubResource("sky")
+tonemap_mode = 2
+fog_enabled = true
+fog_density = 0.00046
+fog_light_color = Color(0.78,0.814,0.85,1)
+fog_sun_scatter = 0.16
+ssao_enabled = true
+ssao_radius = 1.65
+[sub_resource type="Environment" id="air"]
+background_mode = 2
+sky = SubResource("sky")
+tonemap_mode = 2
+fog_enabled = true
+fog_density = 0.000065
+fog_light_color = Color(0.78,0.814,0.85,1)
+fog_sun_scatter = 0.16
+ssao_enabled = true
+ssao_radius = 1.65
+[node name="MainWorld" type="Node3D"]
+[node name="Circuit" parent="." instance=ExtResource("Circuit")]
+[node name="Crag" parent="." instance=ExtResource("Crag")]
+[node name="Crown" parent="." instance=ExtResource("Crown")]
+[node name="Gallery" parent="." instance=ExtResource("Gallery")]
+[node name="Landscape" parent="." instance=ExtResource("Landscape")]
+[node name="Pine" parent="." instance=ExtResource("Pine")]
+[node name="Rails" parent="." instance=ExtResource("Rails")]
+[node name="Service" parent="." instance=ExtResource("Service")]
+[node name="Spruce" parent="." instance=ExtResource("Spruce")]
+[node name="Striping" parent="." instance=ExtResource("Striping")]
+[node name="Tuft" parent="." instance=ExtResource("Tuft")]
+[node name="Utilities" parent="." instance=ExtResource("Utilities")]
+[node name="Viaduct" parent="." instance=ExtResource("Viaduct")]
+[node name="Village" parent="." instance=ExtResource("Village")]
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-22, 138, 0)
+light_color = Color(1,0.817,0.594,1)
+light_energy = 1.9
+shadow_enabled = true
+directional_shadow_max_distance = 210.0
+[node name="FutureVehicleSpawn" type="Marker3D" parent="."]
+position = Vector3(-340,33,325)
+[node name="PreviewCameras" type="Node3D" parent="."]
+[node name="Riviera" type="Camera3D" parent="PreviewCameras"]
+transform = Transform3D(-0.17883,-0.05056,-0.98258,0.00000,0.99868,-0.05139,0.98388,-0.00919,-0.17860,275.05637,35.48856,295.70913)
+fov = 59.0
+far = 6000.0
+current = false
+[node name="Chase" type="Camera3D" parent="PreviewCameras"]
+transform = Transform3D(0.52137,0.02485,0.85297,0.00000,0.99958,-0.02912,-0.85333,0.01518,0.52115,632.06831,83.74065,-35.77417)
+fov = 59.0
+far = 6000.0
+current = false
+[node name="Grid" type="Camera3D" parent="PreviewCameras"]
+transform = Transform3D(-0.03637,0.03285,-0.99880,0.00000,0.99946,0.03287,0.99934,0.00120,-0.03635,-366.86176,34.37818,322.27584)
+fov = 59.0
+far = 6000.0
+current = false
+[node name="Pass" type="Camera3D" parent="PreviewCameras"]
+transform = Transform3D(0.00000,-0.95741,0.28874,0.00000,0.28874,0.95741,-1.00000,0.00000,0.00000,-501.74206,162.26431,-310.79188)
+fov = 59.0
+far = 6000.0
+current = false
+[node name="Coast" type="Camera3D" parent="PreviewCameras"]
+transform = Transform3D(-0.23202,0.18939,-0.95410,0.00000,0.98086,0.19470,0.97271,0.04517,-0.22758,33.94066,35.16215,317.91445)
+fov = 59.0
+far = 6000.0
+current = false
+[node name="Viaduct" type="Camera3D" parent="PreviewCameras"]
+transform = Transform3D(0.23314,0.00214,-0.97244,-0.00000,1.00000,0.00220,0.97244,-0.00051,0.23314,88.20032,28.61014,304.05498)
+fov = 59.0
+far = 6000.0
+current = false
+[node name="Portal" type="Camera3D" parent="PreviewCameras"]
+transform = Transform3D(0.11398,0.04954,0.99225,0.00000,0.99876,-0.04986,-0.99348,0.00568,0.11384,448.74592,134.45148,-456.75756)
+fov = 59.0
+far = 6000.0
+current = false
+[node name="Overview" type="Camera3D" parent="PreviewCameras"]
+environment = SubResource("air")
+transform = Transform3D(1.00000,0.00000,0.00000,0.00000,0.44721,0.89443,0.00000,-0.89443,0.44721,0.00000,1120.00000,480.00000)
+fov = 59.0
+far = 6000.0
+current = false
+[node name="Sunset" type="Camera3D" parent="PreviewCameras"]
+current = true
+transform = Transform3D(0.92370,0.08548,-0.37346,-0.00000,0.97479,0.22313,0.38312,-0.20610,0.90041,103.70376,49.86342,381.10152)
+fov = 59.0
+far = 6000.0

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "RWD"
+gears = 7
+power_hp = 510
+torque_nm = 466
+mass_kg = 1405
+top_speed_kmh = 313
+sprint_seconds = 3.4
+stopping_metres = 30
+handling = 87
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 115
+display_name = "Porsche 718 Boxster Spyder RS"
+model_path = "res://assets/vehicles/v115_porsche_718_boxster_spyder_rs/model.glb"
+stats = SubResource("performance")

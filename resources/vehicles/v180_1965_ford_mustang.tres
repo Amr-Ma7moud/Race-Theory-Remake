@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "RWD"
+gears = 4
+power_hp = 285
+torque_nm = 395
+mass_kg = 1300
+top_speed_kmh = 223
+sprint_seconds = 6.5
+stopping_metres = 43
+handling = 48
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 180
+display_name = "1965 Ford Mustang"
+model_path = "res://assets/vehicles/v180_1965_ford_mustang/model.glb"
+stats = SubResource("performance")

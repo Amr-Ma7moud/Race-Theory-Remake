@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "RWD"
+gears = 5
+power_hp = 265
+torque_nm = 322
+mass_kg = 1190
+top_speed_kmh = 241
+sprint_seconds = 5.8
+stopping_metres = 39
+handling = 64
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 66
+display_name = "Datsun 280Z"
+model_path = "res://assets/vehicles/v066_datsun_280z/model.glb"
+visual_transform = Transform3D(-1.2, 0, 0, 0, 1.2, 0, 0, 0, -1.2, 0, 0.038689631999999995, 0.1124496)
+stats = SubResource("performance")

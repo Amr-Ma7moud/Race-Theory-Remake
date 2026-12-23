@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "RWD"
+gears = 6
+power_hp = 645
+torque_nm = 631
+mass_kg = 920
+top_speed_kmh = 333
+sprint_seconds = 2.8
+stopping_metres = 24
+handling = 94
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 143
+display_name = "Le Mans Prototype"
+model_path = "res://assets/vehicles/v143_le_mans_prototype/model.glb"
+stats = SubResource("performance")

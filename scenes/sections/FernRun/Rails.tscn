@@ -1,0 +1,32 @@
+[gd_scene format=3]
+[ext_resource type="ArrayMesh" path="res://assets/models/FernRun/Rails_Paint.obj" id="mPaint"]
+[ext_resource type="Material" path="res://assets/materials/Paint.tres" id="aPaint"]
+[ext_resource type="ArrayMesh" path="res://assets/models/FernRun/Rails_Slate.obj" id="mSlate"]
+[ext_resource type="Material" path="res://assets/materials/Slate.tres" id="aSlate"]
+[ext_resource type="ArrayMesh" path="res://assets/models/FernRun/Rails_Red.obj" id="mRed"]
+[ext_resource type="Material" path="res://assets/materials/Red.tres" id="aRed"]
+[ext_resource type="ArrayMesh" path="res://assets/models/FernRun/Rails_Steel.obj" id="mSteel"]
+[ext_resource type="Material" path="res://assets/materials/Steel.tres" id="aSteel"]
+[ext_resource type="ArrayMesh" path="res://assets/models/FernRun/Rails_Bend.obj" id="mBend"]
+[ext_resource type="Material" path="res://assets/materials/Bend.tres" id="aBend"]
+[ext_resource type="ArrayMesh" path="res://assets/models/FernRun/Rails_Rubber.obj" id="mRubber"]
+[ext_resource type="Material" path="res://assets/materials/Rubber.tres" id="aRubber"]
+[node name="Rails" type="Node3D"]
+[node name="Paint" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mPaint")
+material_override = ExtResource("aPaint")
+[node name="Slate" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mSlate")
+material_override = ExtResource("aSlate")
+[node name="Red" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mRed")
+material_override = ExtResource("aRed")
+[node name="Steel" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mSteel")
+material_override = ExtResource("aSteel")
+[node name="Bend" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mBend")
+material_override = ExtResource("aBend")
+[node name="Rubber" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mRubber")
+material_override = ExtResource("aRubber")

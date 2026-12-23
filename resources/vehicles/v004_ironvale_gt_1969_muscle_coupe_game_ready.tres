@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "RWD"
+gears = 5
+power_hp = 475
+torque_nm = 630
+mass_kg = 1550
+top_speed_kmh = 274
+sprint_seconds = 4.7
+stopping_metres = 40
+handling = 54
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 4
+display_name = "Ironvale GT 1969 - Muscle Coupe (Game-Ready)"
+model_path = "res://assets/vehicles/v004_ironvale_gt_1969_muscle_coupe_game_ready/model.glb"
+stats = SubResource("performance")

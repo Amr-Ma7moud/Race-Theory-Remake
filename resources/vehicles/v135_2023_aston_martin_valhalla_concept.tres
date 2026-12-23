@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "AWD"
+gears = 8
+power_hp = 1095
+torque_nm = 1140
+mass_kg = 1580
+top_speed_kmh = 358
+sprint_seconds = 2.4
+stopping_metres = 27
+handling = 91
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 135
+display_name = "2023 | Aston Martin valhalla concept"
+model_path = "res://assets/vehicles/v135_2023_aston_martin_valhalla_concept/model.glb"
+stats = SubResource("performance")

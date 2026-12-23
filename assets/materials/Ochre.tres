@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3]
+[resource]
+cull_mode = 2
+texture_filter = 5
+albedo_color = Color(0.84000,0.52000,0.26000,1)
+

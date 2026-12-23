@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://c3reiu4qnxvxe"
+path="res://.godot/imported/Rails_Steel.obj-e1d83ba00014dd21b8da5742faf53dce.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Rails_Steel.obj-e1d83ba00014dd21b8da5742faf53dce.mesh"]
+
+source_file="res://assets/models/Saltwind/Rails_Steel.obj"
+dest_files=["res://.godot/imported/Rails_Steel.obj-e1d83ba00014dd21b8da5742faf53dce.mesh", "res://.godot/imported/Rails_Steel.obj-e1d83ba00014dd21b8da5742faf53dce.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "RWD"
+gears = 8
+power_hp = 1290
+torque_nm = 1370
+mass_kg = 1410
+top_speed_kmh = 368
+sprint_seconds = 2.5
+stopping_metres = 26
+handling = 93
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 134
+display_name = "Mclaren W1"
+model_path = "res://assets/vehicles/v134_mclaren_w1/model.glb"
+stats = SubResource("performance")

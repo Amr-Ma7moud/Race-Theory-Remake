@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "AWD"
+gears = 7
+power_hp = 1090
+torque_nm = 1100
+mass_kg = 1680
+top_speed_kmh = 355
+sprint_seconds = 2.6
+stopping_metres = 26
+handling = 94
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 131
+display_name = "Mercedes AMG One"
+model_path = "res://assets/vehicles/v131_mercedes_amg_one/model.glb"
+stats = SubResource("performance")

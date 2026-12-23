@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "AWD"
+gears = 7
+power_hp = 1040
+torque_nm = 910
+mass_kg = 1090
+top_speed_kmh = 386
+sprint_seconds = 2.2
+stopping_metres = 23
+handling = 96
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 27
+display_name = "Kralzfiller Oxeontrocollecto XSR Oprettòrium"
+model_path = "res://assets/vehicles/v027_kralzfiller_oxeontrocollecto_xsr_oprettorium/model.glb"
+stats = SubResource("performance")

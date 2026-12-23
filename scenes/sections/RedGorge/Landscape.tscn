@@ -1,0 +1,14 @@
+[gd_scene format=3]
+[ext_resource type="ArrayMesh" path="res://assets/models/RedGorge/Landscape_Mesa.obj" id="mMesa"]
+[ext_resource type="Material" path="res://assets/materials/Mesa.tres" id="aMesa"]
+[ext_resource type="ArrayMesh" path="res://assets/models/RedGorge/Landscape_Oxide.obj" id="mOxide"]
+[ext_resource type="Material" path="res://assets/materials/Oxide.tres" id="aOxide"]
+[node name="Landscape" type="Node3D"]
+[node name="Mesa" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mMesa")
+material_override = ExtResource("aMesa")
+cast_shadow = 0
+[node name="Oxide" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mOxide")
+material_override = ExtResource("aOxide")
+cast_shadow = 0

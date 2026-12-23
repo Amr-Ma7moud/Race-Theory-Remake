@@ -1,0 +1,42 @@
+[gd_scene format=3]
+[ext_resource type="ArrayMesh" path="res://assets/models/Service_Pass.obj" id="mPass"]
+[ext_resource type="Material" path="res://assets/materials/Pass.tres" id="aPass"]
+[ext_resource type="ArrayMesh" path="res://assets/models/Service_Paint.obj" id="mPaint"]
+[ext_resource type="Material" path="res://assets/materials/Paint.tres" id="aPaint"]
+[ext_resource type="ArrayMesh" path="res://assets/models/Service_Scree.obj" id="mScree"]
+[ext_resource type="Material" path="res://assets/materials/Scree.tres" id="aScree"]
+[ext_resource type="ArrayMesh" path="res://assets/models/Service_Steel.obj" id="mSteel"]
+[ext_resource type="Material" path="res://assets/materials/Steel.tres" id="aSteel"]
+[ext_resource type="ArrayMesh" path="res://assets/models/Service_Bark.obj" id="mBark"]
+[ext_resource type="Material" path="res://assets/materials/Bark.tres" id="aBark"]
+[ext_resource type="ArrayMesh" path="res://assets/models/Service_Lamp.obj" id="mLamp"]
+[ext_resource type="Material" path="res://assets/materials/Lamp.tres" id="aLamp"]
+[ext_resource type="ArrayMesh" path="res://assets/models/Service_Corsa.obj" id="mCorsa"]
+[ext_resource type="Material" path="res://assets/materials/Corsa.tres" id="aCorsa"]
+[ext_resource type="ArrayMesh" path="res://assets/models/Service_Porto.obj" id="mPorto"]
+[ext_resource type="Material" path="res://assets/materials/Porto.tres" id="aPorto"]
+[node name="Service" type="Node3D"]
+[node name="Pass" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mPass")
+material_override = ExtResource("aPass")
+[node name="Paint" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mPaint")
+material_override = ExtResource("aPaint")
+[node name="Scree" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mScree")
+material_override = ExtResource("aScree")
+[node name="Steel" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mSteel")
+material_override = ExtResource("aSteel")
+[node name="Bark" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mBark")
+material_override = ExtResource("aBark")
+[node name="Lamp" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mLamp")
+material_override = ExtResource("aLamp")
+[node name="Corsa" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mCorsa")
+material_override = ExtResource("aCorsa")
+[node name="Porto" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mPorto")
+material_override = ExtResource("aPorto")

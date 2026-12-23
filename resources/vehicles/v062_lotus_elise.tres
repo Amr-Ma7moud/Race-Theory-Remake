@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "RWD"
+gears = 6
+power_hp = 245
+torque_nm = 255
+mass_kg = 865
+top_speed_kmh = 252
+sprint_seconds = 4.1
+stopping_metres = 31
+handling = 88
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 62
+display_name = "LOTUS ÉLISE"
+model_path = "res://assets/vehicles/v062_lotus_elise/model.glb"
+stats = SubResource("performance")

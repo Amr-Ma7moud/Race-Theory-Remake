@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "RWD"
+gears = 6
+power_hp = 570
+torque_nm = 508
+mass_kg = 1250
+top_speed_kmh = 306
+sprint_seconds = 3.0
+stopping_metres = 25
+handling = 95
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 92
+display_name = "2024 Porsche 992 GT3 R"
+model_path = "res://assets/vehicles/v092_2024_porsche_992_gt3_r/model.glb"
+stats = SubResource("performance")

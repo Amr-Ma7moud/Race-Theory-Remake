@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "FWD"
+gears = 5
+power_hp = 138
+torque_nm = 176
+mass_kg = 825
+top_speed_kmh = 202
+sprint_seconds = 7.6
+stopping_metres = 41
+handling = 67
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 58
+display_name = "1976 Volkswagen Golf GTI Mk1"
+model_path = "res://assets/vehicles/v058_1976_volkswagen_golf_gti_mk1/model.glb"
+stats = SubResource("performance")

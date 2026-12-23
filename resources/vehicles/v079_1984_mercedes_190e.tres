@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "RWD"
+gears = 5
+power_hp = 240
+torque_nm = 278
+mass_kg = 1290
+top_speed_kmh = 235
+sprint_seconds = 6.4
+stopping_metres = 37
+handling = 69
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 79
+display_name = "1984 Mercedes 190E"
+model_path = "res://assets/vehicles/v079_1984_mercedes_190e/model.glb"
+stats = SubResource("performance")

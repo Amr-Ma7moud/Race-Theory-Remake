@@ -1,0 +1,27 @@
+[gd_scene format=3]
+[ext_resource type="ArrayMesh" path="res://assets/models/RedGorge/Landmarks_Steel.obj" id="mSteel"]
+[ext_resource type="Material" path="res://assets/materials/Steel.tres" id="aSteel"]
+[ext_resource type="ArrayMesh" path="res://assets/models/RedGorge/Landmarks_Brake50.obj" id="mBrake50"]
+[ext_resource type="Material" path="res://assets/materials/Brake50.tres" id="aBrake50"]
+[ext_resource type="ArrayMesh" path="res://assets/models/RedGorge/Landmarks_Brake100.obj" id="mBrake100"]
+[ext_resource type="Material" path="res://assets/materials/Brake100.tres" id="aBrake100"]
+[ext_resource type="ArrayMesh" path="res://assets/models/RedGorge/Landmarks_Brake150.obj" id="mBrake150"]
+[ext_resource type="Material" path="res://assets/materials/Brake150.tres" id="aBrake150"]
+[ext_resource type="ArrayMesh" path="res://assets/models/RedGorge/Landmarks_Corsa.obj" id="mCorsa"]
+[ext_resource type="Material" path="res://assets/materials/Corsa.tres" id="aCorsa"]
+[node name="Landmarks" type="Node3D"]
+[node name="Steel" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mSteel")
+material_override = ExtResource("aSteel")
+[node name="Brake50" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mBrake50")
+material_override = ExtResource("aBrake50")
+[node name="Brake100" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mBrake100")
+material_override = ExtResource("aBrake100")
+[node name="Brake150" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mBrake150")
+material_override = ExtResource("aBrake150")
+[node name="Corsa" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mCorsa")
+material_override = ExtResource("aCorsa")

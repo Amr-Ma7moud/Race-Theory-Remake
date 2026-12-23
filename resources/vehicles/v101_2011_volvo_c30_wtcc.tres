@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "FWD"
+gears = 6
+power_hp = 335
+torque_nm = 425
+mass_kg = 1135
+top_speed_kmh = 263
+sprint_seconds = 4.7
+stopping_metres = 31
+handling = 83
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 101
+display_name = "2011 Volvo C30 WTCC"
+model_path = "res://assets/vehicles/v101_2011_volvo_c30_wtcc/model.glb"
+stats = SubResource("performance")

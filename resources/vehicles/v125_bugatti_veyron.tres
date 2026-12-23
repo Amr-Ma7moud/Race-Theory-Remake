@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "AWD"
+gears = 7
+power_hp = 1100
+torque_nm = 1330
+mass_kg = 1875
+top_speed_kmh = 414
+sprint_seconds = 2.5
+stopping_metres = 32
+handling = 76
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 125
+display_name = "Bugatti Veyron"
+model_path = "res://assets/vehicles/v125_bugatti_veyron/model.glb"
+stats = SubResource("performance")

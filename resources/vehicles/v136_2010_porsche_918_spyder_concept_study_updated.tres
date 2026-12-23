@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "AWD"
+gears = 7
+power_hp = 915
+torque_nm = 1290
+mass_kg = 1640
+top_speed_kmh = 353
+sprint_seconds = 2.5
+stopping_metres = 28
+handling = 90
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 136
+display_name = "2010 | Porsche 918 Spyder Concept Study updated"
+model_path = "res://assets/vehicles/v136_2010_porsche_918_spyder_concept_study_updated/model.glb"
+stats = SubResource("performance")

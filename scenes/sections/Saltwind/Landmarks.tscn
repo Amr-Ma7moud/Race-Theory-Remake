@@ -1,0 +1,32 @@
+[gd_scene format=3]
+[ext_resource type="ArrayMesh" path="res://assets/models/Saltwind/Landmarks_Steel.obj" id="mSteel"]
+[ext_resource type="Material" path="res://assets/materials/Steel.tres" id="aSteel"]
+[ext_resource type="ArrayMesh" path="res://assets/models/Saltwind/Landmarks_Corsa.obj" id="mCorsa"]
+[ext_resource type="Material" path="res://assets/materials/Corsa.tres" id="aCorsa"]
+[ext_resource type="ArrayMesh" path="res://assets/models/Saltwind/Landmarks_Slate.obj" id="mSlate"]
+[ext_resource type="Material" path="res://assets/materials/Slate.tres" id="aSlate"]
+[ext_resource type="ArrayMesh" path="res://assets/models/Saltwind/Landmarks_Paint.obj" id="mPaint"]
+[ext_resource type="Material" path="res://assets/materials/Paint.tres" id="aPaint"]
+[ext_resource type="ArrayMesh" path="res://assets/models/Saltwind/Landmarks_Red.obj" id="mRed"]
+[ext_resource type="Material" path="res://assets/materials/Red.tres" id="aRed"]
+[ext_resource type="ArrayMesh" path="res://assets/models/Saltwind/Landmarks_Lime.obj" id="mLime"]
+[ext_resource type="Material" path="res://assets/materials/Lime.tres" id="aLime"]
+[node name="Landmarks" type="Node3D"]
+[node name="Steel" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mSteel")
+material_override = ExtResource("aSteel")
+[node name="Corsa" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mCorsa")
+material_override = ExtResource("aCorsa")
+[node name="Slate" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mSlate")
+material_override = ExtResource("aSlate")
+[node name="Paint" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mPaint")
+material_override = ExtResource("aPaint")
+[node name="Red" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mRed")
+material_override = ExtResource("aRed")
+[node name="Lime" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mLime")
+material_override = ExtResource("aLime")

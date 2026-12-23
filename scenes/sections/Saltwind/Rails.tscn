@@ -1,0 +1,37 @@
+[gd_scene format=3]
+[ext_resource type="ArrayMesh" path="res://assets/models/Saltwind/Rails_Red.obj" id="mRed"]
+[ext_resource type="Material" path="res://assets/materials/Red.tres" id="aRed"]
+[ext_resource type="ArrayMesh" path="res://assets/models/Saltwind/Rails_Lime.obj" id="mLime"]
+[ext_resource type="Material" path="res://assets/materials/Lime.tres" id="aLime"]
+[ext_resource type="ArrayMesh" path="res://assets/models/Saltwind/Rails_Steel.obj" id="mSteel"]
+[ext_resource type="Material" path="res://assets/materials/Steel.tres" id="aSteel"]
+[ext_resource type="ArrayMesh" path="res://assets/models/Saltwind/Rails_Lamp.obj" id="mLamp"]
+[ext_resource type="Material" path="res://assets/materials/Lamp.tres" id="aLamp"]
+[ext_resource type="ArrayMesh" path="res://assets/models/Saltwind/Rails_Paint.obj" id="mPaint"]
+[ext_resource type="Material" path="res://assets/materials/Paint.tres" id="aPaint"]
+[ext_resource type="ArrayMesh" path="res://assets/models/Saltwind/Rails_Slate.obj" id="mSlate"]
+[ext_resource type="Material" path="res://assets/materials/Slate.tres" id="aSlate"]
+[ext_resource type="ArrayMesh" path="res://assets/models/Saltwind/Rails_Rubber.obj" id="mRubber"]
+[ext_resource type="Material" path="res://assets/materials/Rubber.tres" id="aRubber"]
+[node name="Rails" type="Node3D"]
+[node name="Red" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mRed")
+material_override = ExtResource("aRed")
+[node name="Lime" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mLime")
+material_override = ExtResource("aLime")
+[node name="Steel" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mSteel")
+material_override = ExtResource("aSteel")
+[node name="Lamp" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mLamp")
+material_override = ExtResource("aLamp")
+[node name="Paint" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mPaint")
+material_override = ExtResource("aPaint")
+[node name="Slate" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mSlate")
+material_override = ExtResource("aSlate")
+[node name="Rubber" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mRubber")
+material_override = ExtResource("aRubber")

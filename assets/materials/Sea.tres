@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3]
+[ext_resource type="Texture2D" path="res://assets/textures/Swell.png" id="sea"]
+[resource]
+cull_mode = 2
+texture_filter = 5
+albedo_color = Color(0.06800,0.32000,0.38600,1)
+roughness = 0.21
+metallic = 0.32
+normal_enabled = true
+normal_scale = 0.42
+normal_texture = ExtResource("sea")
+uv1_scale = Vector3(340,340,1)

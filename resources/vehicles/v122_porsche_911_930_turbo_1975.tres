@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "RWD"
+gears = 4
+power_hp = 328
+torque_nm = 432
+mass_kg = 1200
+top_speed_kmh = 272
+sprint_seconds = 5.1
+stopping_metres = 38
+handling = 62
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 122
+display_name = "Porsche 911 (930) Turbo 1975"
+model_path = "res://assets/vehicles/v122_porsche_911_930_turbo_1975/model.glb"
+stats = SubResource("performance")

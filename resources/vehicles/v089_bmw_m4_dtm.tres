@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "RWD"
+gears = 6
+power_hp = 615
+torque_nm = 665
+mass_kg = 1060
+top_speed_kmh = 321
+sprint_seconds = 2.9
+stopping_metres = 24
+handling = 95
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 89
+display_name = "BMW M4 DTM"
+model_path = "res://assets/vehicles/v089_bmw_m4_dtm/model.glb"
+stats = SubResource("performance")

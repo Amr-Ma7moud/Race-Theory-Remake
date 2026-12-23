@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "RWD"
+gears = 7
+power_hp = 590
+torque_nm = 672
+mass_kg = 1620
+top_speed_kmh = 320
+sprint_seconds = 3.6
+stopping_metres = 33
+handling = 76
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 113
+display_name = "2010 Mercedes SLS AMG"
+model_path = "res://assets/vehicles/v113_2010_mercedes_sls_amg/model.glb"
+stats = SubResource("performance")

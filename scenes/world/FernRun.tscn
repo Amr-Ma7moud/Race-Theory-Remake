@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://bxmo5uy1sqa5j"]
+
+[ext_resource type="PackedScene" path="res://scenes/sections/FernRun/Circuit.tscn" id="Circuit"]
+[ext_resource type="PackedScene" path="res://scenes/sections/FernRun/Firs.tscn" id="Firs"]
+[ext_resource type="PackedScene" path="res://scenes/sections/FernRun/Grass.tscn" id="Grass"]
+[ext_resource type="PackedScene" path="res://scenes/sections/FernRun/Landmarks.tscn" id="Landmarks"]
+[ext_resource type="PackedScene" path="res://scenes/sections/FernRun/Landscape.tscn" id="Landscape"]
+[ext_resource type="PackedScene" path="res://scenes/sections/FernRun/Rails.tscn" id="Rails"]
+[ext_resource type="PackedScene" path="res://scenes/sections/FernRun/Stone.tscn" id="Stone"]
+[ext_resource type="PackedScene" path="res://scenes/sections/FernRun/Striping.tscn" id="Striping"]
+[ext_resource type="PackedScene" path="res://scenes/sections/FernRun/Trunks.tscn" id="Trunks"]
+[ext_resource type="PackedScene" path="res://scenes/sections/FernRun/Woods.tscn" id="Woods"]
+
+[sub_resource type="ProceduralSkyMaterial" id="skyMat"]
+sky_top_color = Color(0.3, 0.43, 0.54, 1)
+sky_horizon_color = Color(0.78, 0.73, 0.64, 1)
+sky_curve = 0.28
+ground_horizon_color = Color(0.84, 0.77, 0.68, 1)
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("skyMat")
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+sky = SubResource("sky")
+tonemap_mode = 2
+ssao_enabled = true
+ssao_radius = 1.65
+fog_enabled = true
+fog_light_color = Color(0.78, 0.814, 0.85, 1)
+fog_sun_scatter = 0.16
+fog_density = 0.00087
+
+[sub_resource type="Environment" id="air"]
+background_mode = 2
+sky = SubResource("sky")
+tonemap_mode = 2
+ssao_enabled = true
+ssao_radius = 1.65
+fog_enabled = true
+fog_light_color = Color(0.78, 0.814, 0.85, 1)
+fog_sun_scatter = 0.16
+fog_density = 6.5e-05
+
+[node name="FernRun" type="Node3D" unique_id=1256609003]
+
+[node name="Circuit" parent="." unique_id=1364364761 instance=ExtResource("Circuit")]
+
+[node name="Landmarks" parent="." unique_id=1389033869 instance=ExtResource("Landmarks")]
+
+[node name="Landscape" parent="." unique_id=1025794311 instance=ExtResource("Landscape")]
+
+[node name="Rails" parent="." unique_id=635170823 instance=ExtResource("Rails")]
+
+[node name="Striping" parent="." unique_id=2004486671 instance=ExtResource("Striping")]
+
+[node name="Woods" parent="." unique_id=1466824577 instance=ExtResource("Woods")]
+
+[node name="Firs" parent="." unique_id=1811378227 instance=ExtResource("Firs")]
+
+[node name="Trunks" parent="." unique_id=1414589173 instance=ExtResource("Trunks")]
+
+[node name="Stone" parent="." unique_id=1250732959 instance=ExtResource("Stone")]
+
+[node name="Grass" parent="." unique_id=1133994141 instance=ExtResource("Grass")]
+
+[node name="Environment" type="WorldEnvironment" parent="." unique_id=1236401294]
+environment = SubResource("env")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1332734655]
+transform = Transform3D(0.42261824, -0.46678302, 0.77685744, 0, 0.8571673, 0.5150381, -0.9063078, -0.21766448, 0.36225453, 0, 0, 0)
+light_color = Color(0.95, 0.98, 1, 1)
+light_energy = 1.9
+shadow_enabled = true
+directional_shadow_max_distance = 210.0
+
+[node name="FutureVehicleSpawn" type="Marker3D" parent="." unique_id=1874677839]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -216.6088, 46.121, 285.35608)
+
+[node name="PreviewCameras" type="Node3D" parent="." unique_id=1485487222]
+
+[node name="Driver" type="Camera3D" parent="PreviewCameras" unique_id=696305014]
+transform = Transform3D(0.33668, -0.04729, -0.94043, 0, 0.99874, -0.05023, 0.94162, 0.01691, 0.33626, -6.03187, 55.71239, 226.13037)
+current = true
+fov = 58.0
+far = 5700.0
+
+[node name="Feature" type="Camera3D" parent="PreviewCameras" unique_id=453079211]
+transform = Transform3D(-0.04496, 0.11577, -0.99226, 0, 0.99326, 0.11589, 0.99899, 0.00521, -0.04466, 174.73314, 66.86679, 270.85654)
+fov = 58.0
+far = 5700.0
+
+[node name="Overview" type="Camera3D" parent="PreviewCameras" unique_id=296269770]
+transform = Transform3D(1, 0, 0, 0, 0.43523, 0.90032, 0, -0.90032, 0.43523, 0, 1120, 510)
+environment = SubResource("air")
+fov = 58.0
+far = 5700.0

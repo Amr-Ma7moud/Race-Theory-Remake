@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "RWD"
+gears = 6
+power_hp = 590
+torque_nm = 693
+mass_kg = 1280
+top_speed_kmh = 302
+sprint_seconds = 3.2
+stopping_metres = 26
+handling = 93
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 87
+display_name = "BMW M4 GT3"
+model_path = "res://assets/vehicles/v087_bmw_m4_gt3/model.glb"
+stats = SubResource("performance")

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "RWD"
+gears = 7
+power_hp = 495
+torque_nm = 641
+mass_kg = 1515
+top_speed_kmh = 303
+sprint_seconds = 3.9
+stopping_metres = 33
+handling = 75
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 108
+display_name = "Chevrolet Corvette C7 Stingray"
+model_path = "res://assets/vehicles/v108_chevrolet_corvette_c7_stingray/model.glb"
+stats = SubResource("performance")

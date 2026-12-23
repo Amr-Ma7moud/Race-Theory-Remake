@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "RWD"
+gears = 6
+power_hp = 625
+torque_nm = 780
+mass_kg = 1670
+top_speed_kmh = 305
+sprint_seconds = 3.8
+stopping_metres = 36
+handling = 63
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 12
+display_name = "Muscle Car Concept"
+model_path = "res://assets/vehicles/v012_muscle_car_concept/model.glb"
+stats = SubResource("performance")

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "AWD"
+gears = 6
+power_hp = 685
+torque_nm = 760
+mass_kg = 1490
+top_speed_kmh = 338
+sprint_seconds = 3.0
+stopping_metres = 31
+handling = 85
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 71
+display_name = "Nissan Skyline R34 GT-R"
+model_path = "res://assets/vehicles/v071_nissan_skyline_r34_gt_r/model.glb"
+stats = SubResource("performance")

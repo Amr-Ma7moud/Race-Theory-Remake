@@ -1,0 +1,32 @@
+[gd_scene format=3]
+[ext_resource type="ArrayMesh" path="res://assets/models/Village_Lime.obj" id="mLime"]
+[ext_resource type="Material" path="res://assets/materials/Lime.tres" id="aLime"]
+[ext_resource type="ArrayMesh" path="res://assets/models/Village_Ochre.obj" id="mOchre"]
+[ext_resource type="Material" path="res://assets/materials/Ochre.tres" id="aOchre"]
+[ext_resource type="ArrayMesh" path="res://assets/models/Village_Tile.obj" id="mTile"]
+[ext_resource type="Material" path="res://assets/materials/Tile.tres" id="aTile"]
+[ext_resource type="ArrayMesh" path="res://assets/models/Village_Glass.obj" id="mGlass"]
+[ext_resource type="Material" path="res://assets/materials/Glass.tres" id="aGlass"]
+[ext_resource type="ArrayMesh" path="res://assets/models/Village_Slate.obj" id="mSlate"]
+[ext_resource type="Material" path="res://assets/materials/Slate.tres" id="aSlate"]
+[ext_resource type="ArrayMesh" path="res://assets/models/Village_Paint.obj" id="mPaint"]
+[ext_resource type="Material" path="res://assets/materials/Paint.tres" id="aPaint"]
+[node name="Village" type="Node3D"]
+[node name="Lime" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mLime")
+material_override = ExtResource("aLime")
+[node name="Ochre" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mOchre")
+material_override = ExtResource("aOchre")
+[node name="Tile" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mTile")
+material_override = ExtResource("aTile")
+[node name="Glass" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mGlass")
+material_override = ExtResource("aGlass")
+[node name="Slate" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mSlate")
+material_override = ExtResource("aSlate")
+[node name="Paint" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mPaint")
+material_override = ExtResource("aPaint")

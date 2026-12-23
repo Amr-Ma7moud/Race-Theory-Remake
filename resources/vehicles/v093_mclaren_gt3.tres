@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "RWD"
+gears = 6
+power_hp = 565
+torque_nm = 623
+mass_kg = 1270
+top_speed_kmh = 308
+sprint_seconds = 3.1
+stopping_metres = 27
+handling = 92
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 93
+display_name = "McLaren GT3"
+model_path = "res://assets/vehicles/v093_mclaren_gt3/model.glb"
+stats = SubResource("performance")

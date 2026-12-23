@@ -1,0 +1,14 @@
+[gd_scene format=3]
+[ext_resource type="ArrayMesh" path="res://assets/models/FernRun/Landscape_Talus.obj" id="mTalus"]
+[ext_resource type="Material" path="res://assets/materials/Talus.tres" id="aTalus"]
+[ext_resource type="ArrayMesh" path="res://assets/models/FernRun/Landscape_Pasture.obj" id="mPasture"]
+[ext_resource type="Material" path="res://assets/materials/Pasture.tres" id="aPasture"]
+[node name="Landscape" type="Node3D"]
+[node name="Talus" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mTalus")
+material_override = ExtResource("aTalus")
+cast_shadow = 0
+[node name="Pasture" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mPasture")
+material_override = ExtResource("aPasture")
+cast_shadow = 0
