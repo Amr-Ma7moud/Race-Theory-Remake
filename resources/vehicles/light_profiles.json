@@ -1,0 +1,224 @@
+{
+  "69": {
+    "headlights": [
+      "TOYOTA_SUPRA_MAIN_LIGHT"
+    ],
+    "indicators": [
+      "TOYOTA_SUPRA_TURNSIGNAL_*"
+    ]
+  },
+  "5": {
+    "headlights": [
+      "Headlight"
+    ],
+    "taillights": [
+      "TailLight"
+    ]
+  },
+  "58": {
+    "headlights": [
+      "vM_LightGlassNormal_Clear_Low1"
+    ],
+    "indicators": [
+      "vM_LightGlassNormal_OuterOrange_Low1"
+    ],
+    "taillights": [
+      "vM_LightGlassNormal_OuterRed_Low1"
+    ]
+  },
+  "66": {
+    "brake_lights": [
+      "280z_Brake_lamp"
+    ],
+    "headlights": [
+      "280z_Headlight_lamp"
+    ],
+    "indicators": [
+      "280z_Turnsignal_lamp"
+    ]
+  },
+  "75": {
+    "headlights": [
+      "BMW_E30_M3_HEADLIGHT_REFLECTOR"
+    ],
+    "taillights": [
+      "BMW_E30_M3_TAILLIGHT_REFLECTOR"
+    ]
+  },
+  "76": {
+    "headlights": [
+      "e92_highbeam"
+    ],
+    "brake_lights": [
+      "e92_chmsl"
+    ]
+  },
+  "81": {
+    "headlights": [
+      "low33",
+      "high33"
+    ],
+    "indicators": [
+      "sig33RR",
+      "sig33FR",
+      "sig33FL"
+    ],
+    "taillights": [
+      "rl33"
+    ]
+  },
+  "87": {
+    "headlights": [
+      "GLOW2",
+      "HGLOW2",
+      "HGLOW3"
+    ]
+  },
+  "88": {
+    "taillights": [
+      "tail_light_lod0.005"
+    ],
+    "headlights": [
+      "head_light.005"
+    ]
+  },
+  "91": {
+    "taillights": [
+      "AUDI_90_TAILLIGHTS.002"
+    ]
+  },
+  "95": {
+    "headlights": [
+      "front_lights_base"
+    ]
+  },
+  "97": {
+    "headlights": [
+      "HEADLIGHT_NFBGT2.002"
+    ],
+    "brake_lights": [
+      "BRAKELIGHT_NFBGT2.002"
+    ]
+  },
+  "98": {
+    "taillights": [
+      "Taillight.002",
+      "Taillight.003"
+    ],
+    "headlights": [
+      "Headlight.002"
+    ],
+    "indicators": [
+      "INT_VETRI_indicatori.001"
+    ]
+  },
+  "101": {
+    "headlights": [
+      "Vc30swhigh1Mtl"
+    ]
+  },
+  "102": {
+    "headlights": [
+      "head_light.001"
+    ],
+    "taillights": [
+      "tail_light_lod0.001"
+    ]
+  },
+  "106": {
+    "headlights": [
+      "F40_Headlights",
+      "super_headlight"
+    ],
+    "brake_lights": [
+      "super_brakelight"
+    ]
+  },
+  "109": {
+    "taillights": [
+      "tail_light"
+    ]
+  },
+  "111": {
+    "brake_lights": [
+      "Brake_Light"
+    ],
+    "headlights": [
+      "Head_Light_Emission"
+    ]
+  },
+  "112": {
+    "headlights": [
+      "euansenna_headlight"
+    ]
+  },
+  "120": {
+    "brake_lights": [
+      "pag_brakelight"
+    ],
+    "taillights": [
+      "pag_taillight_L"
+    ]
+  },
+  "124": {
+    "taillights": [
+      "Mat_TaillightDetail",
+      "Mat_RearLight"
+    ],
+    "headlights": [
+      "Mat_Headlight"
+    ]
+  },
+  "135": {
+    "taillights": [
+      "valhalla_rightrearlight.001"
+    ],
+    "headlights": [
+      "valhalla_leftfrontlight.001"
+    ]
+  },
+  "136": {
+    "headlights": [
+      "left_front_light",
+      "right_front_light"
+    ],
+    "taillights": [
+      "left_rear_light",
+      "right_rear_light"
+    ]
+  },
+  "180": {
+    "taillights": [
+      "tail_lig"
+    ]
+  },
+  "181": {
+    "headlights": [
+      "Phare",
+      "Phare_op"
+    ],
+    "indicators": [
+      "Phare_orange",
+      "Phare_orange_b"
+    ]
+  },
+  "183": {
+    "taillights": [
+      "rearlight"
+    ]
+  },
+  "188": {
+    "taillights": [
+      "pickup_taillightglass_L",
+      "gavril_taillight_lowhighbeam_L"
+    ],
+    "brake_lights": [
+      "gavril_chmsl"
+    ],
+    "headlights": [
+      "gavril_drl",
+      "gavril_lowbeam",
+      "gavril_highbeam"
+    ]
+  }
+}

@@ -44,9 +44,9 @@ def main():
     report = [
         "# Vehicle component inventory",
         "",
-        "All 70 cars use the shared wheel preview. **W** toggles rolling and steering. The four pivot names are FL, FR, RL and RR. Carrier counts refer to separate non-spinning assemblies. A zero means brake parts still need review. The collision box is a preliminary visual envelope.",
+        "All 72 cars use the shared wheel preview. **W** toggles rolling and steering. The four pivot names are FL, FR, RL and RR. Carrier counts refer to separate non-spinning assemblies. A zero means brake parts still need review. The collision box is a preliminary visual envelope.",
         "",
-        "The last column lists source name matches for manual inspection. A match can be a material, mesh, control or texture label. It does not prove a working hinge or a separate part. An absent match may mean the feature is merged or unnamed. Only #072 (pop-up headlights) and #134 (doors and rear wing) use source panel clips. Press P to toggle them. See the [full inventory](../../source_assets/component_inventory.json) for matching names, source animation names and rig information. #066 and #075 were inspected in Blender. Other counts refer to GLB skins and animation clips. Blender actions can include shader actions.",
+        "The last column lists source name matches for manual inspection. A match can be a material, mesh, control or texture label. It does not prove a working hinge or a separate part. An absent match may mean the feature is merged or unnamed. Only #072 (pop-up headlights) and #134 (doors and rear wing) use source panel clips. Authored animations include Muscle Car Concept doors, hood, support rod and trunk (#012), Supra mirrors and lights (#069), BMW doors (#189) and the Daewoo Lanos hood and front doors (#190). Press P to toggle them. See the [full inventory](../../source_assets/component_inventory.json) for matching names, source animation names and rig information. #066 and #075 were inspected in Blender. Other counts refer to GLB skins and animation clips. Blender actions can include shader actions.",
         "",
         "| ID | Source rigs | Clips or actions | Wheel pivots | Carriers | Source name matches |",
         "|---|---:|---:|---:|---:|---|",
@@ -87,7 +87,7 @@ def main():
         report.append(
             f"| {key} | {len(original['rigs'])} | {len(original['animations'])} | {len(pivots)} | {len(carriers)} | {', '.join(matches) or 'Manual inspection'} |"
         )
-    assert len(results) == 70
+    assert len(results) == 72
     (ROOT / "component_inventory.json").write_text(
         json.dumps(results, indent=2, ensure_ascii=False) + "\n"
     )

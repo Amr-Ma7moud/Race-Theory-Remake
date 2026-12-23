@@ -14,8 +14,10 @@ import struct
 
 import numpy as np
 from PIL import Image
+from scipy.spatial.transform import Rotation
 from glb_source import ROOT, Source
 from rig_vehicles import build
+from vehicle_geometry import islands
 from tempfile import TemporaryDirectory
 
 
@@ -26,6 +28,12 @@ def convert(source, profile, out):
     access = []
     prims = collections.defaultdict(list)
     tags, tracks = panel_motion.extract(source, profile)
+    # Hash-verified sources may combine several moving panels in a single mesh.
+    sections = collections.defaultdict(dict)
+    for panel, hinge in profile.get("hinges", {}).items():
+        for node, ids in hinge.get("islands", {}).items():
+            for index in ids:
+                sections[int(node)][index] = panel
 
     def add(block):
         data.extend(bytes(-len(data) % 4))
@@ -90,7 +98,55 @@ def convert(source, profile, out):
             )
             j["materials"].append({"name": "Tinted glass", "doubleSided": True})
             tri = tri[~mask]
-        groups[p.get("material"), fmt, tags.get(i, "Body")].append((tri, d))
+        # Both sides share source surfaces. Split complete connected pieces
+        # before merging materials, keeping the original normals and UVs.
+        if i in sections:
+            bins = collections.defaultdict(list)
+            for index, (g, _, _) in enumerate(islands(x, tri)):
+                bins[sections[i].get(index, "Body")].append(g)
+        elif profile.get("split_panels") and i in profile["split_panels"]["nodes"]:
+            spec = profile["split_panels"]
+            bins = collections.defaultdict(list)
+            for g, lo, hi in islands(x, tri, weld=False):
+                side = "L" if lo[0] > 0 else "R"  # Both imports face +Z.
+                panel = spec["prefix"] + side
+                if i in spec.get("filter_nodes", []):
+                    # Bounds are in source space, mirrored about X.
+                    low, high = spec["bounds"]
+                    if not (min(abs(lo[0]), abs(hi[0])) >= low[0]
+                            and lo[0] * hi[0] > 0 and max(abs(lo[0]), abs(hi[0])) <= high[0]
+                            and np.all(lo[1:] >= low[1:]) and np.all(hi[1:] <= high[1:])):
+                        panel = "Body"
+                bins[panel].append(g)
+        elif profile.get("split_rules") and any(i in r["nodes"] for r in profile["split_rules"]):
+            bins = collections.defaultdict(list)
+            node_rules = [r for r in profile["split_rules"] if i in r["nodes"]]
+            for g, lo, hi in islands(x, tri, weld=False):
+                panel = "Body"
+                for spec in node_rules:
+                    low, high = spec["bounds"]
+                    mirror = spec.get("mirror_x", True)
+                    if mirror:
+                        ok = (min(abs(lo[0]), abs(hi[0])) >= low[0]
+                              and lo[0] * hi[0] > 0 and max(abs(lo[0]), abs(hi[0])) <= high[0]
+                              and np.all(lo[1:] >= low[1:]) and np.all(hi[1:] <= high[1:]))
+                    else:
+                        ok = np.all(lo >= low) and np.all(hi <= high)
+                    if ok:
+                        if spec.get("sided", True):
+                            panel = spec["prefix"] + ("L" if lo[0] > 0 else "R")
+                        else:
+                            panel = spec["prefix"]
+                        break
+                bins[panel].append(g)
+        else:
+            groups[p.get("material"), fmt, tags.get(i, "Body")].append((tri, d))
+            continue
+        for panel, faces in bins.items():
+            idx, remap = np.unique(tri[np.concatenate(faces)], return_inverse=True)
+            groups[p["material"], fmt, panel].append(
+                (remap.reshape(-1, 3), {k: v[idx] for k, v in d.items()})
+            )
     x = np.vstack([d["POSITION"] for g in groups.values() for _, d in g])
     R = np.eye(3)
     if profile["forward"][1] == "Y":
@@ -108,6 +164,11 @@ def convert(source, profile, out):
     )
     motion = panel_motion.normalize(source, profile, tracks, R, origin, scale)
     for (mat, fmt, part), g in groups.items():
+        # Undo the source pose before export so even the unplayed GLB is closed.
+        closing = None
+        if profile.get("source_open") and part in motion:
+            hinge = profile["hinges"][part]
+            closing = Rotation.from_rotvec(-np.radians(hinge["degrees"]))
         offsets = np.cumsum([0] + [len(d["POSITION"]) for _, d in g])
         p = dict(
             attributes={},
@@ -123,6 +184,10 @@ def convert(source, profile, out):
                 z = (z @ R.T - origin) * scale
             if k == "NORMAL":
                 z = z @ R.T
+            if closing and k == "POSITION":
+                z = closing.apply(z - hinge["pivot"]) + hinge["pivot"]
+            if closing and k == "NORMAL":
+                z = closing.apply(z)
             p["attributes"][k] = attr(z)
         prims[part].append(p)
     for im in j.get("images", []):
@@ -171,6 +236,12 @@ def convert(source, profile, out):
             color[3] = max(0.2, 1 - trans)
             mat["alphaMode"] = "BLEND"
             pbr["metallicFactor"] = 0.1
+        tint = profile.get("glass_tint", {}).get(mat.get("name"))
+        if tint:
+            mat["alphaMode"] = "BLEND"
+            mat["pbrMetallicRoughness"] = dict(
+                baseColorFactor=tint, metallicFactor=0.1, roughnessFactor=0.12
+            )
         if not ext:
             mat.pop("extensions", None)
     for k in list(j):
@@ -194,12 +265,29 @@ def convert(source, profile, out):
             nodes.append(
                 dict(
                     mesh=len(meshes),
-                    name=name if name in motion else "Body" + str(start // 64),
+                    name=name if (name in motion or name == "SteerWheel") else "Body" + str(start // 64),
                 )
             )
             meshes.append(dict(primitives=surfaces[start : start + 64]))
+    extras = {}
     if motion:
-        j["extras"] = {"panel_motion": motion}
+        extras["panel_motion"] = motion
+    if "SteerWheel" in prims and profile.get("steering_wheel"):
+        # Compute steering wheel center pivot if not explicitly provided
+        sw_cfg = profile["steering_wheel"]
+        if "pivot" in sw_cfg:
+            sw_pivot = sw_cfg["pivot"]
+        else:
+            sw_pts = []
+            for (mat, fmt, part), g in groups.items():
+                if part == "SteerWheel":
+                    for _, d in g:
+                        sw_pts.append((d["POSITION"] @ R.T - origin) * scale)
+            sw_all = np.vstack(sw_pts)
+            sw_pivot = ((sw_all.min(0) + sw_all.max(0)) / 2).tolist()
+        extras["steer_wheel"] = {"pivot": sw_pivot}
+    if extras:
+        j["extras"] = extras
     j.update(
         scene=0,
         scenes=[dict(nodes=list(range(len(meshes))))],

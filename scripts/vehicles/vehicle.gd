@@ -9,15 +9,22 @@ var definition: Definition
 var panels: Panels
 var wheels: Array[Wheel] = []
 var body_bounds: AABB
+var steering_wheel: MeshInstance3D
+var _steer_rest_basis: Basis
 
 
 func attach_visual(visual: Node3D) -> void:
 	add_child(visual)
 	var player := visual.find_child("AnimationPlayer", true, false) as AnimationPlayer
-	if player and player.has_animation("Showcase"):
+	var vid: int = definition.catalog_id if definition else 0
+	var has_clip := player != null and player.has_animation("Showcase")
+	if has_clip or Panels.has_light_profile(vid):
 		panels = Panels.new()
 		add_child(panels)
-		panels.bind(player)
+		panels.bind(player if has_clip else null, visual, vid)
+	steering_wheel = visual.find_child("SteerWheel", true, false) as MeshInstance3D
+	if steering_wheel:
+		_steer_rest_basis = steering_wheel.basis
 	var rotors: Array[MeshInstance3D] = []
 	for child in visual.find_children("*", "MeshInstance3D", true, false):
 		if child.name.begins_with("Body"):
@@ -43,6 +50,11 @@ func attach_visual(visual: Node3D) -> void:
 		add_child(wheel)
 		wheel.bind(corner, rotor, carrier)
 		wheels.append(wheel)
+
+
+func pose_steering(angle_rad: float) -> void:
+	if steering_wheel:
+		steering_wheel.basis = _steer_rest_basis * Basis(Vector3.BACK, -angle_rad * 4.5)
 
 
 func create_body_proxy() -> CollisionShape3D:

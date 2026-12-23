@@ -36,14 +36,37 @@ def extract(source, profile):
             index = parent[index]
             matrix = local(nodes[index]) @ matrix
         tracks[name] = (node, matrix)
+    for name, hinge in profile.get("hinges", {}).items():
+        for index in hinge.get("nodes", []):
+            tag(index, name)
+    if profile.get("steering_wheel"):
+        for index in profile["steering_wheel"].get("nodes", []):
+            tag(index, "SteerWheel")
     return parts, tracks
 
 
 def normalize(source, profile, tracks, rotation, origin, scale):
-    if not tracks:
-        return {}
-    clip = source.model["animations"][0]
     result = {}
+    # Authored pivots use the final metre-scale frame. Ease open and back.
+    for name, hinge in profile.get("hinges", {}).items():
+        times = np.linspace(0, 2, 61)
+        delay = hinge.get("delay", 0.0)
+        progress = np.maximum(0, 1 - np.abs(times - 1) - delay) / (1 - delay)
+        amount = (1 - np.cos(np.pi * progress)) / 2
+        channels = []
+        if "degrees" in hinge:
+            angles = amount[:, None] * np.radians(hinge["degrees"])
+            values = Rotation.from_rotvec(angles).as_quat()
+            channels.append(dict(path="rotation", times=times.tolist(), values=values.tolist()))
+        if "slide" in hinge:
+            pivot = np.array(hinge["pivot"], dtype=float)
+            offset = np.array(hinge["slide"], dtype=float)
+            positions = pivot[None, :] + amount[:, None] * offset[None, :]
+            channels.append(dict(path="translation", times=times.tolist(), values=positions.tolist()))
+        result[name] = dict(pivot=hinge["pivot"], channels=channels)
+    if not tracks:
+        return result
+    clip = source.model["animations"][0]
     for name, (node, parent) in tracks.items():
         pivot = (rotation @ (parent @ local(node))[:3, 3] - origin) * scale
         axes = rotation @ parent[:3, :3]

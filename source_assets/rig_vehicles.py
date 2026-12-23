@@ -21,6 +21,11 @@ def split(source, anchors, number):
             attr["POSITION"] = x - pivot
             parts.setdefault(node_name, []).append((mat, t.ravel(), attr))
             continue
+        if node_name == "SteerWheel":
+            pivot = source.model["extras"]["steer_wheel"]["pivot"]
+            attr["POSITION"] = x - pivot
+            parts.setdefault(node_name, []).append((mat, t.ravel(), attr))
+            continue
         name = source.model["materials"][mat]["name"].lower()
         bins = {}
         for g, lo, hi in islands(x, t):
@@ -42,6 +47,9 @@ def split(source, anchors, number):
                         if number == 101
                         else "caliper" in name
                         or "calliper" in name
+                        # ZAZ front calipers share the black tire material.
+                        or (number == 190 and mat == 6 and key.startswith("F")
+                            and len(g) == 28 and abs(c[0]) < 0.76)
                         or (number, mat) in [(58, 22), (123, 9)]
                         or (
                             "brake" in name
@@ -123,6 +131,7 @@ def pack(source, parts, anchors, path):
         return len(access) - 1
 
     motion = doc.get("extras", {}).pop("panel_motion", {})
+    steer = doc.get("extras", {}).pop("steer_wheel", None)
     clip = dict(name="Showcase", channels=[], samplers=[])
     for part, items in parts.items():
         prims = []
@@ -154,6 +163,8 @@ def pack(source, parts, anchors, path):
                             output=accessor(np.array(channel["values"])),
                         )
                     )
+            elif part == "SteerWheel" and steer:
+                node["translation"] = steer["pivot"]
             elif part != "Body":
                 assert offset == 0
                 node["translation"] = anchors[part[-2:]][0].tolist()

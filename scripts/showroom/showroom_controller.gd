@@ -64,6 +64,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			if _vehicle:
 				for wheel in _vehicle.wheels:
 					wheel.reset()
+				_vehicle.pose_steering(0.0)
 		KEY_SPACE:
 			_camera.reverse_view()
 		_:
@@ -75,5 +76,7 @@ func _process(delta: float) -> void:
 	if not _preview or not _vehicle:
 		return
 	_elapsed += delta
+	var steer := deg_to_rad(12.0) * sin(_elapsed * 1.6)
 	for wheel in _vehicle.wheels:
-		wheel.pose(deg_to_rad(12.0) * sin(_elapsed * 1.6), delta * 0.75, 0.0)
+		wheel.pose(steer, delta * 0.75, 0.0)
+	_vehicle.pose_steering(steer)
