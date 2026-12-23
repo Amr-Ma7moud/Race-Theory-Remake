@@ -19,6 +19,146 @@
         "metallicFactor": 0.15,
         "roughnessFactor": 0.17
       }
+    },
+    "hinges": {
+      "PanelDoorFL": {
+        "nodes": [
+          671,
+          675,
+          679,
+          683,
+          743,
+          747,
+          751,
+          753,
+          755,
+          763,
+          771,
+          775,
+          1557,
+          1563,
+          1567,
+          1571,
+          1575,
+          2001,
+          2111
+        ],
+        "pivot": [
+          -1.05,
+          0.742,
+          -0.532
+        ],
+        "degrees": [
+          0,
+          -50,
+          0
+        ]
+      },
+      "PanelDoorFR": {
+        "nodes": [
+          673,
+          677,
+          681,
+          685,
+          745,
+          749,
+          759,
+          761,
+          757,
+          765,
+          773,
+          777,
+          1559,
+          1565,
+          1569,
+          1573,
+          1577,
+          2003,
+          2113
+        ],
+        "pivot": [
+          1.05,
+          0.742,
+          -0.532
+        ],
+        "degrees": [
+          0,
+          50,
+          0
+        ]
+      },
+      "PanelHood": {
+        "nodes": [
+          1077,
+          1079
+        ],
+        "pivot": [
+          0.0,
+          0.879,
+          -0.735
+        ],
+        "degrees": [
+          46,
+          0,
+          0
+        ]
+      },
+      "PanelTrunk": {
+        "nodes": [
+          2707,
+          2709
+        ],
+        "pivot": [
+          0.0,
+          0.887,
+          1.809
+        ],
+        "degrees": [
+          -56,
+          0,
+          0
+        ]
+      },
+      "PanelWiperL": {
+        "nodes": [
+          2787,
+          2791,
+          2795
+        ],
+        "pivot": [
+          -0.56,
+          0.899,
+          -0.573
+        ],
+        "degrees": [
+          0,
+          0,
+          -55
+        ]
+      },
+      "PanelWiperR": {
+        "nodes": [
+          2789,
+          2793,
+          2797
+        ],
+        "pivot": [
+          0.067,
+          0.887,
+          -0.587
+        ],
+        "degrees": [
+          0,
+          0,
+          -55
+        ]
+      }
+    },
+    "steering_wheel": {
+      "nodes": [
+        2541,
+        2545
+      ]
     }
   },
   "5": {
@@ -29,12 +169,266 @@
   "12": {
     "folder": "v012_muscle_car_concept",
     "length_m": 4.78,
-    "forward": "+Z"
+    "forward": "+Z",
+    "source_open": true,
+    "hinges": {
+      "PanelDoorFL": {
+        "pivot": [
+          -0.905,
+          0.7,
+          -0.765
+        ],
+        "degrees": [
+          0,
+          -55,
+          0
+        ],
+        "islands": {
+          "26": [
+            1
+          ],
+          "32": [
+            1
+          ],
+          "110": [
+            1
+          ],
+          "112": [
+            1
+          ],
+          "128": [
+            1
+          ],
+          "146": [
+            1
+          ],
+          "28": [
+            15,
+            16,
+            17
+          ],
+          "94": [
+            3,
+            4,
+            5
+          ],
+          "168": [
+            57,
+            58
+          ],
+          "170": [
+            2
+          ],
+          "204": [
+            23
+          ]
+        }
+      },
+      "PanelDoorFR": {
+        "pivot": [
+          0.905,
+          0.7,
+          -0.765
+        ],
+        "degrees": [
+          0,
+          55,
+          0
+        ],
+        "islands": {
+          "26": [
+            0
+          ],
+          "32": [
+            0
+          ],
+          "110": [
+            0
+          ],
+          "112": [
+            0
+          ],
+          "128": [
+            0
+          ],
+          "146": [
+            0
+          ],
+          "28": [
+            0,
+            1,
+            2
+          ],
+          "94": [
+            0,
+            1,
+            2
+          ],
+          "168": [
+            0,
+            1
+          ],
+          "170": [
+            0
+          ],
+          "204": [
+            0
+          ]
+        }
+      },
+      "PanelHood": {
+        "pivot": [
+          0,
+          0.965,
+          -0.823
+        ],
+        "degrees": [
+          47,
+          0,
+          0
+        ],
+        "islands": {
+          "204": [
+            6,
+            10,
+            11,
+            18,
+            19
+          ],
+          "168": [
+            7,
+            49
+          ]
+        }
+      },
+      "PanelTrunk": {
+        "pivot": [
+          0,
+          1.036,
+          1.538
+        ],
+        "degrees": [
+          -76.5,
+          0,
+          0
+        ],
+        "islands": {
+          "204": [
+            7
+          ],
+          "168": [
+            8,
+            27
+          ],
+          "4": [
+            1,
+            3
+          ],
+          "90": [
+            6,
+            9,
+            30,
+            33
+          ]
+        }
+      },
+      "PanelProp": {
+        "pivot": [
+          -0.628,
+          0.853,
+          -2.153
+        ],
+        "degrees": [
+          -61,
+          0,
+          0
+        ],
+        "islands": {
+          "98": [
+            8
+          ]
+        },
+        "delay": 0.58
+      }
+    }
   },
   "13": {
     "folder": "v013_generic_sport_coupe_car",
     "length_m": 4.73,
-    "forward": "+Z"
+    "forward": "+Z",
+    "hinges": {
+      "PanelDoorFL": {
+        "nodes": [
+          94,
+          113,
+          115
+        ],
+        "pivot": [
+          -1.098,
+          0.693,
+          -0.492
+        ],
+        "degrees": [
+          0,
+          -50,
+          0
+        ]
+      },
+      "PanelDoorFR": {
+        "nodes": [
+          107,
+          118,
+          121
+        ],
+        "pivot": [
+          1.098,
+          0.693,
+          -0.492
+        ],
+        "degrees": [
+          0,
+          50,
+          0
+        ]
+      },
+      "PanelHood": {
+        "nodes": [
+          98
+        ],
+        "pivot": [
+          0.0,
+          0.972,
+          -0.613
+        ],
+        "degrees": [
+          46,
+          0,
+          0
+        ]
+      },
+      "PanelTrunk": {
+        "nodes": [
+          102
+        ],
+        "pivot": [
+          0.0,
+          1.27,
+          1.247
+        ],
+        "degrees": [
+          -58,
+          0,
+          0
+        ]
+      }
+    },
+    "steering_wheel": {
+      "nodes": [
+        9,
+        11,
+        13
+      ]
+    }
   },
   "27": {
     "folder": "v027_kralzfiller_oxeontrocollecto_xsr_oprettorium",
@@ -66,6 +460,108 @@
         "metallicFactor": 0.36,
         "roughnessFactor": 0.19
       }
+    },
+    "hinges": {
+      "PanelDoorFL": {
+        "nodes": [
+          12,
+          14,
+          16,
+          18,
+          20,
+          22,
+          24,
+          26,
+          162,
+          164,
+          166,
+          174,
+          176,
+          178
+        ],
+        "pivot": [
+          -0.779,
+          0.789,
+          -0.644
+        ],
+        "degrees": [
+          0,
+          -52,
+          0
+        ]
+      },
+      "PanelDoorFR": {
+        "nodes": [
+          28,
+          30,
+          32,
+          34,
+          36,
+          38,
+          40,
+          42,
+          168,
+          170,
+          172,
+          180,
+          182,
+          184
+        ],
+        "pivot": [
+          0.779,
+          0.789,
+          -0.644
+        ],
+        "degrees": [
+          0,
+          52,
+          0
+        ]
+      },
+      "PanelHood": {
+        "nodes": [
+          156,
+          158,
+          160
+        ],
+        "pivot": [
+          0.0,
+          0.852,
+          -0.827
+        ],
+        "degrees": [
+          48,
+          0,
+          0
+        ]
+      },
+      "PanelTrunk": {
+        "nodes": [
+          3,
+          58,
+          60,
+          62,
+          64,
+          66,
+          68,
+          70
+        ],
+        "pivot": [
+          0.0,
+          1.275,
+          1.26
+        ],
+        "degrees": [
+          -68,
+          0,
+          0
+        ]
+      }
+    },
+    "steering_wheel": {
+      "nodes": [
+        50
+      ]
     }
   },
   "62": {
@@ -118,7 +614,59 @@
   "69": {
     "folder": "v069_toyota_supra_mk_iv_1994",
     "length_m": 4.51,
-    "forward": "+Z"
+    "forward": "+Z",
+    "hinges": {
+      "PanelMirrorL": {
+        "nodes": [],
+        "pivot": [
+          -0.79,
+          0.85,
+          -0.37
+        ],
+        "degrees": [
+          0,
+          50,
+          0
+        ]
+      },
+      "PanelMirrorR": {
+        "nodes": [],
+        "pivot": [
+          0.79,
+          0.85,
+          -0.37
+        ],
+        "degrees": [
+          0,
+          -50,
+          0
+        ]
+      }
+    },
+    "split_panels": {
+      "prefix": "PanelMirror",
+      "nodes": [
+        2,
+        11,
+        14
+      ],
+      "filter_nodes": [
+        2,
+        14
+      ],
+      "bounds": [
+        [
+          0.76,
+          0.8,
+          0.23
+        ],
+        [
+          0.99,
+          0.97,
+          0.41
+        ]
+      ]
+    }
   },
   "71": {
     "folder": "v071_nissan_skyline_r34_gt_r",
@@ -139,7 +687,96 @@
   "76": {
     "folder": "v076_bmw_m3_e92_stance",
     "length_m": 4.62,
-    "forward": "+Z"
+    "forward": "+Z",
+    "hinges": {
+      "PanelDoorFL": {
+        "nodes": [
+          48,
+          74,
+          116,
+          175,
+          230
+        ],
+        "pivot": [
+          -0.964,
+          0.718,
+          -0.857
+        ],
+        "degrees": [
+          0,
+          -50,
+          0
+        ]
+      },
+      "PanelDoorFR": {
+        "nodes": [
+          54,
+          79,
+          118,
+          178,
+          239
+        ],
+        "pivot": [
+          0.964,
+          0.718,
+          -0.857
+        ],
+        "degrees": [
+          0,
+          50,
+          0
+        ]
+      },
+      "PanelHood": {
+        "nodes": [
+          103
+        ],
+        "pivot": [
+          0.0,
+          0.886,
+          -0.858
+        ],
+        "degrees": [
+          46,
+          0,
+          0
+        ]
+      },
+      "PanelTrunk": {
+        "nodes": [
+          110,
+          123,
+          145,
+          147,
+          151,
+          153,
+          155,
+          157,
+          159,
+          161,
+          163,
+          180,
+          189,
+          191,
+          193
+        ],
+        "pivot": [
+          0.0,
+          0.966,
+          1.687
+        ],
+        "degrees": [
+          -60,
+          0,
+          0
+        ]
+      }
+    },
+    "steering_wheel": {
+      "nodes": [
+        296
+      ]
+    }
   },
   "79": {
     "folder": "v079_1984_mercedes_190e",
@@ -149,7 +786,78 @@
   "81": {
     "folder": "v081_nissan_skyline_gtr_r33",
     "length_m": 4.68,
-    "forward": "+Z"
+    "forward": "+Z",
+    "hinges": {
+      "PanelDoorFL": {
+        "nodes": [
+          112,
+          143,
+          157
+        ],
+        "pivot": [
+          -0.955,
+          0.801,
+          -0.661
+        ],
+        "degrees": [
+          0,
+          -50,
+          0
+        ]
+      },
+      "PanelDoorFR": {
+        "nodes": [
+          208,
+          159,
+          170
+        ],
+        "pivot": [
+          0.955,
+          0.801,
+          -0.661
+        ],
+        "degrees": [
+          0,
+          50,
+          0
+        ]
+      },
+      "PanelHood": {
+        "nodes": [
+          119
+        ],
+        "pivot": [
+          0.0,
+          0.933,
+          -0.74
+        ],
+        "degrees": [
+          46,
+          0,
+          0
+        ]
+      },
+      "PanelTrunk": {
+        "nodes": [
+          122
+        ],
+        "pivot": [
+          0.0,
+          1.185,
+          1.529
+        ],
+        "degrees": [
+          -58,
+          0,
+          0
+        ]
+      }
+    },
+    "steering_wheel": {
+      "nodes": [
+        99
+      ]
+    }
   },
   "85": {
     "folder": "v085_1987_toyota_supra_turbo",
@@ -206,7 +914,35 @@
   "89": {
     "folder": "v089_bmw_m4_dtm",
     "length_m": 4.95,
-    "forward": "+Z"
+    "forward": "+Z",
+    "hinges": {
+      "PanelWing": {
+        "nodes": [
+          255,
+          257
+        ],
+        "pivot": [
+          0.0,
+          1.18,
+          2.25
+        ],
+        "degrees": [
+          14,
+          0,
+          0
+        ],
+        "slide": [
+          0.0,
+          0.04,
+          0.0
+        ]
+      }
+    },
+    "steering_wheel": {
+      "nodes": [
+        130
+      ]
+    }
   },
   "91": {
     "folder": "v091_1989_audi_90_quattro_imsa_gto",
@@ -216,22 +952,164 @@
   "92": {
     "folder": "v092_2024_porsche_992_gt3_r",
     "length_m": 4.8,
-    "forward": "+Z"
+    "forward": "+Z",
+    "hinges": {
+      "PanelDoorFL": {
+        "nodes": [
+          205
+        ],
+        "pivot": [
+          -0.981,
+          0.649,
+          -0.753
+        ],
+        "degrees": [
+          0,
+          -50,
+          0
+        ]
+      },
+      "PanelDoorFR": {
+        "nodes": [
+          236
+        ],
+        "pivot": [
+          0.977,
+          0.649,
+          -0.753
+        ],
+        "degrees": [
+          0,
+          50,
+          0
+        ]
+      }
+    },
+    "steering_wheel": {
+      "nodes": [
+        274
+      ]
+    }
   },
   "93": {
     "folder": "v093_mclaren_gt3",
     "length_m": 4.5,
-    "forward": "+Z"
+    "forward": "+Z",
+    "hinges": {
+      "PanelWing": {
+        "nodes": [
+          163,
+          175
+        ],
+        "pivot": [
+          0.0,
+          1.03,
+          2.08
+        ],
+        "degrees": [
+          14,
+          0,
+          0
+        ],
+        "slide": [
+          0.0,
+          0.04,
+          0.0
+        ]
+      }
+    },
+    "steering_wheel": {
+      "nodes": [
+        125
+      ]
+    }
   },
   "94": {
     "folder": "v094_toyota_gr_gt3",
     "length_m": 4.96,
-    "forward": "-Z"
+    "forward": "-Z",
+    "hinges": {
+      "PanelWiper": {
+        "nodes": [
+          49
+        ],
+        "pivot": [
+          0.0,
+          0.76,
+          -0.68
+        ],
+        "degrees": [
+          0,
+          0,
+          -58
+        ]
+      }
+    }
   },
   "95": {
     "folder": "v095_2020_mclaren_720s_gt3",
     "length_m": 4.8,
-    "forward": "+Z"
+    "forward": "+Z",
+    "hinges": {
+      "PanelDoorFL": {
+        "nodes": [
+          6,
+          348
+        ],
+        "pivot": [
+          -0.847,
+          1.104,
+          -0.91
+        ],
+        "degrees": [
+          -28,
+          -38,
+          -22
+        ]
+      },
+      "PanelDoorFR": {
+        "nodes": [
+          510,
+          352
+        ],
+        "pivot": [
+          0.847,
+          1.104,
+          -0.91
+        ],
+        "degrees": [
+          -28,
+          38,
+          22
+        ]
+      },
+      "PanelWing": {
+        "nodes": [
+          482
+        ],
+        "pivot": [
+          0.0,
+          1.06,
+          2.18
+        ],
+        "degrees": [
+          16,
+          0,
+          0
+        ],
+        "slide": [
+          0.0,
+          0.05,
+          0.0
+        ]
+      }
+    },
+    "steering_wheel": {
+      "nodes": [
+        48,
+        360
+      ]
+    }
   },
   "97": {
     "folder": "v097_2011_bmw_m3_gt2_le_mans",
@@ -241,7 +1119,100 @@
   "98": {
     "folder": "v098_bmw_m3_e30_dtm",
     "length_m": 4.36,
-    "forward": "+Z"
+    "forward": "+Z",
+    "hinges": {
+      "PanelDoorFL": {
+        "nodes": [
+          246,
+          248,
+          250,
+          252,
+          254,
+          256
+        ],
+        "pivot": [
+          -0.754,
+          0.767,
+          -0.797
+        ],
+        "degrees": [
+          0,
+          -52,
+          0
+        ]
+      },
+      "PanelDoorFR": {
+        "nodes": [
+          279,
+          281,
+          283,
+          285,
+          287,
+          289
+        ],
+        "pivot": [
+          0.754,
+          0.767,
+          -0.797
+        ],
+        "degrees": [
+          0,
+          52,
+          0
+        ]
+      },
+      "PanelHood": {
+        "nodes": [
+          49,
+          51,
+          53,
+          55,
+          57,
+          59
+        ],
+        "pivot": [
+          0.0,
+          0.879,
+          -0.879
+        ],
+        "degrees": [
+          48,
+          0,
+          0
+        ]
+      },
+      "PanelTrunk": {
+        "nodes": [
+          123,
+          125,
+          127,
+          129,
+          131,
+          133
+        ],
+        "pivot": [
+          0.0,
+          1.023,
+          1.604
+        ],
+        "degrees": [
+          -56,
+          0,
+          0
+        ]
+      }
+    },
+    "steering_wheel": {
+      "nodes": [
+        139,
+        141,
+        143,
+        145,
+        147,
+        149,
+        151
+      ]
+    }
   },
   "99": {
     "folder": "v099_1996_bmw_320i_stw_fina",
@@ -291,7 +1262,62 @@
   "110": {
     "folder": "v110_lamborghini_gallardo_2010",
     "length_m": 4.34,
-    "forward": "+Z"
+    "forward": "+Z",
+    "hinges": {
+      "PanelHood": {
+        "nodes": [
+          17
+        ],
+        "pivot": [
+          0.0,
+          0.782,
+          -1.101
+        ],
+        "degrees": [
+          44,
+          0,
+          0
+        ]
+      },
+      "PanelEngineCover": {
+        "nodes": [
+          23,
+          64,
+          99
+        ],
+        "pivot": [
+          0.0,
+          0.933,
+          0.82
+        ],
+        "degrees": [
+          -48,
+          0,
+          0
+        ]
+      },
+      "PanelWing": {
+        "nodes": [
+          25,
+          39
+        ],
+        "pivot": [
+          0.0,
+          0.88,
+          1.95
+        ],
+        "degrees": [
+          15,
+          0,
+          0
+        ],
+        "slide": [
+          0.0,
+          0.07,
+          0.0
+        ]
+      }
+    }
   },
   "111": {
     "folder": "v111_mclaren_spider",
@@ -301,7 +1327,81 @@
   "112": {
     "folder": "v112_mclaren_senna_free",
     "length_m": 4.74,
-    "forward": "+Z"
+    "forward": "+Z",
+    "hinges": {
+      "PanelDoorFL": {
+        "nodes": [
+          150,
+          147,
+          233,
+          241
+        ],
+        "pivot": [
+          -0.889,
+          1.09,
+          -0.867
+        ],
+        "degrees": [
+          -28,
+          -38,
+          -22
+        ]
+      },
+      "PanelDoorFR": {
+        "nodes": [
+          24,
+          228,
+          255,
+          238
+        ],
+        "pivot": [
+          0.889,
+          1.089,
+          -0.867
+        ],
+        "degrees": [
+          -28,
+          38,
+          22
+        ]
+      },
+      "PanelHood": {
+        "nodes": [
+          250
+        ],
+        "pivot": [
+          0.0,
+          0.765,
+          -0.768
+        ],
+        "degrees": [
+          38,
+          0,
+          0
+        ]
+      },
+      "PanelEngineCover": {
+        "nodes": [
+          83,
+          155
+        ],
+        "pivot": [
+          0.0,
+          1.106,
+          0.401
+        ],
+        "degrees": [
+          -44,
+          0,
+          0
+        ]
+      }
+    },
+    "steering_wheel": {
+      "nodes": [
+        221
+      ]
+    }
   },
   "113": {
     "folder": "v113_2010_mercedes_sls_amg",
@@ -336,7 +1436,59 @@
   "124": {
     "folder": "v124_koenigsegg_agera_rs",
     "length_m": 4.29,
-    "forward": "+Z"
+    "forward": "+Z",
+    "hinges": {
+      "PanelHood": {
+        "nodes": [
+          59
+        ],
+        "pivot": [
+          0.0,
+          0.763,
+          -0.447
+        ],
+        "degrees": [
+          38,
+          0,
+          0
+        ]
+      },
+      "PanelWing": {
+        "nodes": [
+          29
+        ],
+        "pivot": [
+          0.0,
+          0.88,
+          1.85
+        ],
+        "degrees": [
+          14,
+          0,
+          0
+        ],
+        "slide": [
+          0.0,
+          0.12,
+          0.0
+        ]
+      },
+      "PanelWiper": {
+        "nodes": [
+          71
+        ],
+        "pivot": [
+          0.0,
+          0.72,
+          -1.32
+        ],
+        "degrees": [
+          0,
+          0,
+          -58
+        ]
+      }
+    }
   },
   "125": {
     "folder": "v125_bugatti_veyron",
@@ -477,7 +1629,44 @@
   "132": {
     "folder": "v132_pagani_huayra_r",
     "length_m": 4.9,
-    "forward": "+Z"
+    "forward": "+Z",
+    "hinges": {
+      "PanelFlapL": {
+        "nodes": [
+          251
+        ],
+        "pivot": [
+          -0.39,
+          0.6,
+          2.36
+        ],
+        "degrees": [
+          28,
+          0,
+          0
+        ]
+      },
+      "PanelFlapR": {
+        "nodes": [
+          258
+        ],
+        "pivot": [
+          0.39,
+          0.6,
+          2.36
+        ],
+        "degrees": [
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    "steering_wheel": {
+      "nodes": [
+        61
+      ]
+    }
   },
   "133": {
     "folder": "v133_2022_pagani_utopia",
@@ -519,7 +1708,59 @@
   "135": {
     "folder": "v135_2023_aston_martin_valhalla_concept",
     "length_m": 4.55,
-    "forward": "+Z"
+    "forward": "+Z",
+    "hinges": {
+      "PanelDoorFL": {
+        "nodes": [
+          9,
+          39,
+          41,
+          43,
+          45,
+          47,
+          49,
+          51
+        ],
+        "pivot": [
+          -0.87,
+          1.063,
+          -0.92
+        ],
+        "degrees": [
+          -28,
+          -38,
+          -22
+        ]
+      },
+      "PanelDoorFR": {
+        "nodes": [
+          11,
+          53,
+          55,
+          57,
+          59,
+          61,
+          63,
+          65
+        ],
+        "pivot": [
+          0.856,
+          1.061,
+          -0.926
+        ],
+        "degrees": [
+          -28,
+          38,
+          22
+        ]
+      }
+    },
+    "steering_wheel": {
+      "nodes": [
+        21,
+        93
+      ]
+    }
   },
   "136": {
     "folder": "v136_2010_porsche_918_spyder_concept_study_updated",
@@ -532,12 +1773,102 @@
       185,
       186,
       188
-    ]
+    ],
+    "hinges": {
+      "PanelDoorFL": {
+        "nodes": [
+          107
+        ],
+        "pivot": [
+          -0.89,
+          0.621,
+          -0.629
+        ],
+        "degrees": [
+          0,
+          -50,
+          0
+        ]
+      },
+      "PanelDoorFR": {
+        "nodes": [
+          127
+        ],
+        "pivot": [
+          0.885,
+          0.622,
+          -0.629
+        ],
+        "degrees": [
+          0,
+          50,
+          0
+        ]
+      },
+      "PanelEngineCover": {
+        "nodes": [
+          151
+        ],
+        "pivot": [
+          0.002,
+          0.922,
+          1.613
+        ],
+        "degrees": [
+          -44,
+          0,
+          0
+        ]
+      },
+      "PanelWing": {
+        "nodes": [
+          24,
+          54
+        ],
+        "pivot": [
+          0.0,
+          1.0,
+          1.25
+        ],
+        "degrees": [
+          12,
+          0,
+          0
+        ],
+        "slide": [
+          0.0,
+          0.06,
+          0.0
+        ]
+      }
+    }
   },
   "140": {
     "folder": "v140_2024_ferrari_499p",
     "length_m": 5.1,
-    "forward": "+Z"
+    "forward": "+Z",
+    "hinges": {
+      "PanelWiper": {
+        "nodes": [
+          160
+        ],
+        "pivot": [
+          0.0,
+          0.65,
+          -1.32
+        ],
+        "degrees": [
+          0,
+          0,
+          -55
+        ]
+      }
+    },
+    "steering_wheel": {
+      "nodes": [
+        179
+      ]
+    }
   },
   "141": {
     "folder": "v141_ford_gt40_mkii",
@@ -572,7 +1903,39 @@
   "142": {
     "folder": "v142_alpine_a480_le_mans_hypercar",
     "length_m": 4.7,
-    "forward": "+Z"
+    "forward": "+Z",
+    "hinges": {
+      "PanelMirrorL": {
+        "nodes": [
+          18
+        ],
+        "pivot": [
+          -0.794,
+          0.702,
+          -0.641
+        ],
+        "degrees": [
+          0,
+          50,
+          0
+        ]
+      },
+      "PanelMirrorR": {
+        "nodes": [
+          20
+        ],
+        "pivot": [
+          0.794,
+          0.702,
+          -0.641
+        ],
+        "degrees": [
+          0,
+          -50,
+          0
+        ]
+      }
+    }
   },
   "143": {
     "folder": "v143_le_mans_prototype",
@@ -1097,12 +2460,122 @@
   "183": {
     "folder": "v183_ford_mustang_shelby_gt500",
     "length_m": 4.83,
-    "forward": "+Z"
+    "forward": "+Z",
+    "hinges": {
+      "PanelDoorFL": {
+        "nodes": [
+          29,
+          89,
+          107
+        ],
+        "pivot": [
+          -1.002,
+          0.758,
+          -0.731
+        ],
+        "degrees": [
+          0,
+          -50,
+          0
+        ]
+      },
+      "PanelDoorFR": {
+        "nodes": [
+          25,
+          87,
+          13
+        ],
+        "pivot": [
+          1.002,
+          0.758,
+          -0.731
+        ],
+        "degrees": [
+          0,
+          50,
+          0
+        ]
+      },
+      "PanelHood": {
+        "nodes": [
+          137
+        ],
+        "pivot": [
+          0.0,
+          1.018,
+          -0.779
+        ],
+        "degrees": [
+          46,
+          0,
+          0
+        ]
+      },
+      "PanelTrunk": {
+        "nodes": [
+          114,
+          140
+        ],
+        "pivot": [
+          0.0,
+          1.141,
+          1.543
+        ],
+        "degrees": [
+          -56,
+          0,
+          0
+        ]
+      }
+    },
+    "steering_wheel": {
+      "nodes": [
+        103
+      ]
+    }
   },
   "184": {
     "folder": "v184_ford_mustang_mach_1",
     "length_m": 4.8,
-    "forward": "+X"
+    "forward": "+X",
+    "hinges": {
+      "PanelHood": {
+        "nodes": [
+          33
+        ],
+        "pivot": [
+          -0.276,
+          0.945,
+          -0.8
+        ],
+        "degrees": [
+          44,
+          0,
+          0
+        ]
+      },
+      "PanelTrunk": {
+        "nodes": [
+          365,
+          339
+        ],
+        "pivot": [
+          -0.276,
+          1.121,
+          1.698
+        ],
+        "degrees": [
+          -56,
+          0,
+          0
+        ]
+      }
+    },
+    "steering_wheel": {
+      "nodes": [
+        239
+      ]
+    }
   },
   "185": {
     "folder": "v185_1967_ford_mustang_fastback_4096px2",
@@ -1127,11 +2600,278 @@
     "forward": "+Z",
     "omit_nodes": [
       110
-    ]
+    ],
+    "hinges": {
+      "PanelDoorFL": {
+        "nodes": [
+          64
+        ],
+        "pivot": [
+          -1.049,
+          0.685,
+          -0.843
+        ],
+        "degrees": [
+          0,
+          -50,
+          0
+        ]
+      },
+      "PanelDoorFR": {
+        "nodes": [
+          68
+        ],
+        "pivot": [
+          1.049,
+          0.685,
+          -0.84
+        ],
+        "degrees": [
+          0,
+          50,
+          0
+        ]
+      },
+      "PanelHood": {
+        "nodes": [
+          72
+        ],
+        "pivot": [
+          0.0,
+          1.02,
+          -0.995
+        ],
+        "degrees": [
+          46,
+          0,
+          0
+        ]
+      },
+      "PanelTrunk": {
+        "nodes": [
+          82
+        ],
+        "pivot": [
+          0.0,
+          1.116,
+          1.598
+        ],
+        "degrees": [
+          -56,
+          0,
+          0
+        ]
+      }
+    }
   },
   "188": {
     "folder": "v188_dodge_viper_srt",
     "length_m": 4.47,
-    "forward": "+Z"
+    "forward": "+Z",
+    "hinges": {
+      "PanelDoorFL": {
+        "nodes": [
+          113,
+          43,
+          73,
+          24,
+          94
+        ],
+        "pivot": [
+          -0.925,
+          0.684,
+          -0.342
+        ],
+        "degrees": [
+          0,
+          -50,
+          0
+        ]
+      },
+      "PanelDoorFR": {
+        "nodes": [
+          119,
+          39,
+          3,
+          108,
+          91
+        ],
+        "pivot": [
+          0.925,
+          0.684,
+          -0.342
+        ],
+        "degrees": [
+          0,
+          50,
+          0
+        ]
+      },
+      "PanelHood": {
+        "nodes": [
+          17
+        ],
+        "pivot": [
+          0.0,
+          0.63,
+          -1.95
+        ],
+        "degrees": [
+          -42,
+          0,
+          0
+        ]
+      },
+      "PanelTrunk": {
+        "nodes": [
+          21,
+          210
+        ],
+        "pivot": [
+          -0.0,
+          0.903,
+          1.682
+        ],
+        "degrees": [
+          -56,
+          0,
+          0
+        ]
+      }
+    },
+    "steering_wheel": {
+      "nodes": [
+        105
+      ]
+    }
+  },
+  "189": {
+    "folder": "v189_bmw_m3_e46_gtr",
+    "length_m": 4.61,
+    "forward": "+Z",
+    "glass_tint": {
+      "mMAT_Glass_013": [
+        0.09,
+        0.15,
+        0.21,
+        0.36
+      ]
+    },
+    "hinges": {
+      "PanelDoorFL": {
+        "nodes": [],
+        "pivot": [
+          -0.813,
+          0.85,
+          -0.791
+        ],
+        "degrees": [
+          0,
+          -45,
+          0
+        ]
+      },
+      "PanelDoorFR": {
+        "nodes": [],
+        "pivot": [
+          0.813,
+          0.85,
+          -0.791
+        ],
+        "degrees": [
+          0,
+          45,
+          0
+        ]
+      }
+    },
+    "split_panels": {
+      "prefix": "PanelDoorF",
+      "nodes": [
+        4,
+        6,
+        8,
+        10,
+        52,
+        54,
+        60
+      ],
+      "filter_nodes": [
+        52,
+        54
+      ],
+      "bounds": [
+        [
+          0.0067,
+          0.0013,
+          -0.0039
+        ],
+        [
+          0.0089,
+          0.0078,
+          0.0085
+        ]
+      ]
+    }
+  },
+  "190": {
+    "folder": "v190_zaz_chance_13",
+    "length_m": 4.24,
+    "forward": "+Z",
+    "omit_nodes": [
+      15,
+      18,
+      85,
+      89
+    ],
+    "hinges": {
+      "PanelHood": {
+        "nodes": [
+          27
+        ],
+        "pivot": [
+          0,
+          0.92,
+          -0.8
+        ],
+        "degrees": [
+          48,
+          0,
+          0
+        ]
+      },
+      "PanelDoorFL": {
+        "nodes": [
+          62,
+          24
+        ],
+        "pivot": [
+          -0.77,
+          0.8,
+          -0.67
+        ],
+        "degrees": [
+          0,
+          -43,
+          0
+        ]
+      },
+      "PanelDoorFR": {
+        "nodes": [
+          58,
+          21
+        ],
+        "pivot": [
+          0.77,
+          0.8,
+          -0.67
+        ],
+        "degrees": [
+          0,
+          43,
+          0
+        ]
+      }
+    }
   }
 }
