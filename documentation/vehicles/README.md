@@ -2,15 +2,19 @@
 
 Open [showroom.tscn](../../scenes/showroom/showroom.tscn) and press **F6**. **Left** and **Right** cycle through installed cars in catalog order. **Space** swaps the front and rear views. The selected angle carries over between cars. Set Initial Vehicle ID on the showroom root to choose a starting car. Zero or an unknown ID defaults to the first available entry.
 
+**Left-drag** to orbit around the car and tilt from ground level to overhead. **Scroll** to zoom. **Double-click** to restore the current front or rear preset.
+
 **S** toggles the [performance ratings](PERFORMANCE.md). These are gameplay targets. The showroom does not simulate driving.
 
-**W** starts and stops a rolling and steering demonstration on any car. Switching cars keeps this mode active. **P** toggles the RX-7 FC (#072) pop-up headlights or the W1 (#134) doors and wing. Press again during motion to reverse. Changing vehicles resets the panels.
+**W** starts and stops a rolling and steering demonstration on any car. Switching cars keeps this mode active. **P** toggles the Muscle Car Concept (#012) doors, hood and trunk, the Supra MK IV (#069) folding mirrors and lights, the M3 GTR (#189) doors, the RX-7 FC (#072) pop-up headlights, the W1 (#134) doors and wing, or the Daewoo Lanos (#190) hood and front doors. Press again during motion to reverse. Changing vehicles resets the panels.
 
 ![RX-7, W1, E30 and Formula 1 in the wheel and panel preview](motion.jpg)
 
 [Component inventory](COMPONENTS.md) · [Selected roster](ROSTER.md) · [Credits and modifications](../ASSET_ATTRIBUTION.md#vehicles)
 
-[Front views of all 70 cars](front.jpg) · [Rear views of all 70 cars](rear.jpg)
+[Front views of the original 70 cars](front.jpg) · [Rear views of the original 70 cars](rear.jpg)
+
+[Supra mirrors and lights (#069)](supra-motion.jpg) · [BMW M3 GTR doors (#189)](bmw-doors.jpg) · [Daewoo Lanos (#190)](daewoo-lanos.jpg)
 
 ![Datsun and BMW examples](previews.jpg)
 
@@ -32,7 +36,7 @@ The catalog scans the top level of `resources/vehicles/` at startup. It skips mi
 
 ## Validation
 
-Godot 4.7.2 Forward+ rendered both angles of all 70 cars at 640 × 360 on Radeon Vega 8 in batches. The original Datsun and BMW examples were captured at 1920 × 1006. Headless checks also covered portrait framing at 540 × 960, wrapping the selection, and release of the previous instance. Those original contact sheets predate rigging. The new motion preview above shows the current controls. Other body panels retain their original poses, including open panels on #012. Material quality and detail vary with the source. The loader keeps one active car and may briefly hold two while switching. No driving simulation or active collision is enabled.
+Godot 4.7.2 Forward+ rendered both angles of the original 70 cars at 640 × 360 on Radeon Vega 8 in batches. The original Datsun and BMW examples were captured at 1920 × 1006. Headless checks also covered portrait framing at 540 × 960, wrapping the selection, and release of the previous instance. Those original contact sheets predate rigging. The new motion preview above shows the current controls. The original contact sheets show #012 in its source pose. The [closed default](muscle-closed.jpg) and [open preview](muscle-open.jpg) reflect its current rig. Material quality and detail vary with the source. The loader keeps one active car and may briefly hold two while switching. No driving simulation or active collision is enabled.
 
 ## Source downloads
 
@@ -52,9 +56,9 @@ The [rig builder](../../source_assets/rig_vehicles.py) groups connected surfaces
 
 - The [shared vehicle](../../scripts/vehicles/vehicle.gd) binds four named wheel assemblies. Each normalized wheel mesh uses its hub as the origin. Optional carrier meshes steer with the hub and remain fixed relative to its steering angle. Body meshes are kept separate. The identity root exposes a coarse box through `create_body_proxy()`. Its caller must attach the returned node to a physics body or free it.
 - [WheelAssembly](../../scripts/vehicles/components/wheel_assembly.gd) accepts an absolute steering angle in radians, incremental travel in metres and vertical displacement in metres. It derives roll from travel and wheel radius. The preview uses 0.75 m/s and a ±12° sweep. These are demonstration settings. Suspension forces and tire contact are outside this step.
-- [Panel motion](../../scripts/vehicles/components/panel_motion.gd) samples the opening half of the reviewed Showcase clip. The offline [channel converter](../../source_assets/panel_motion.py) moves source keyframes into normalized coordinates. No substitute hinges are created for merged panels. The Lotus clip contains whole-scene motion and the BMW actions are shader actions.
-- Godot tests covered all 70 wheel assemblies at four corners, selection, reset and framing. The GPU motion test covered #058, #066, #071, #072, #075, #106, #123, #134 and #159. Motion on the other cars still needs individual art review.
+- [Panel motion](../../scripts/vehicles/components/panel_motion.gd) samples the opening half of the reviewed Showcase clip and applies data-driven lighting profiles from [light_profiles.json](../../resources/vehicles/light_profiles.json) (headlights, taillights, brake lights, and indicators/hazards). The offline [channel converter](../../source_assets/panel_motion.py) moves source keyframes into normalized coordinates and supports rotation hinges, `slide` translations for active wings, and synchronized `SteerWheel` pivots linked to front-wheel steering. See [ANIMATION_PROGRESS.md](ANIMATION_PROGRESS.md) for the complete 72-vehicle animation inventory and status.
+- Godot tests covered four wheel assemblies on each of the 72 cars, selection, reset, camera framing, 29 articulated panel rigs, 17 synchronized steering wheels, and 27 data-driven lighting profiles (44 total vehicles with **P** showcase animations). Motion on the remaining 28 merged-geometry cars still needs manual mesh separation if panels are desired.
 
 ## Regression test
 
-Run `godot --headless --script tests/vehicle_rigs.gd` to check the four pivots and body proxy on each car. Run `godot --headless --script tests/showroom_motion.gd` for the nine motion examples. After importing assets, run `godot --headless --script tests/showroom.gd` from the project root. For a visual pass, set `SHOWROOM_CAPTURE` to an existing directory outside the project and run the test without `--headless`. The test writes front and rear JPEGs by ID. Update the expected count when adding cars.
+Run `godot --headless --script tests/vehicle_rigs.gd` to check the four pivots and body proxy on each car. Run `godot --headless --script tests/showroom_motion.gd` for the thirteen motion examples. After importing assets, run `godot --headless --script tests/showroom.gd` from the project root. For a visual pass, set `SHOWROOM_CAPTURE` to an existing directory outside the project and run the test without `--headless`. The test writes front and rear JPEGs by ID. Update the expected count when adding cars.

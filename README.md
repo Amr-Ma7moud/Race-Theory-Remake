@@ -28,8 +28,8 @@ Open a scene below in the Godot FileSystem panel and press **F6** to run that sc
 
 [Vehicle library and showroom controls](documentation/vehicles/README.md) · [Selected models and import status](documentation/vehicles/ROSTER.md)
 
-All 70 cars share one showroom. [Front views](documentation/vehicles/front.jpg) · [Rear views](documentation/vehicles/rear.jpg)
+All 72 cars share one showroom. [BMW M3 GTR](documentation/vehicles/bmw-gtr.jpg) · [Daewoo Lanos](documentation/vehicles/daewoo-lanos.jpg) · Original 70 cars [Front views](documentation/vehicles/front.jpg) · [Rear views](documentation/vehicles/rear.jpg)
 
 [Performance rankings](documentation/vehicles/PERFORMANCE.md) · Press **S** in the showroom to toggle stats.
 
-Run [the shared showroom](scenes/showroom/showroom.tscn) with **F6**. Use **← / →** to change cars and **Space** to alternate front and rear views. Press **W** to preview wheel rotation and steering. Press **P** on #072 for pop-up lights or #134 for doors and the rear wing. [Component inventory](documentation/vehicles/COMPONENTS.md) · [Motion previews](documentation/vehicles/motion.jpg). F5 still launches Alpine Coastal Highway.
+Run [the shared showroom](scenes/showroom/showroom.tscn) with **F6**. Use **← / →** to change cars and **Space** to alternate front and rear views. Press **W** to preview wheel rotation and steering. Press **P** on #012 for both doors, hood and trunk, #069 for folding mirrors and lights, #189 for doors, #072 for pop-up lights, #134 for doors and the rear wing, or #190 for the hood and front doors. [Component inventory](documentation/vehicles/COMPONENTS.md) · [Motion previews](documentation/vehicles/motion.jpg). F5 still launches Alpine Coastal Highway.

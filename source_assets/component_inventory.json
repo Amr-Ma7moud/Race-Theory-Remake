@@ -253,7 +253,14 @@
         "Windshield_rear_1390"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelDoorFL",
+      "PanelDoorFR",
+      "PanelHood",
+      "PanelTrunk",
+      "PanelWiperL",
+      "PanelWiperR"
+    ],
     "wheel_origins_model_space": {
       "SpinFL": [
         -0.7849911451339722,
@@ -416,7 +423,13 @@
         "Bodyglass3_low_Bake_0"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelTrunk",
+      "PanelDoorFR",
+      "PanelDoorFL",
+      "PanelProp",
+      "PanelHood"
+    ],
     "wheel_origins_model_space": {
       "SpinRL": [
         -0.8902558982372284,
@@ -686,7 +699,12 @@
         "windows-trim.r_Rubber - Black_0"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelDoorFL",
+      "PanelHood",
+      "PanelTrunk",
+      "PanelDoorFR"
+    ],
     "wheel_origins_model_space": {
       "SpinRL": [
         -0.8363854885101318,
@@ -1145,7 +1163,12 @@
         "vM_LightGlassNormal_OuterRed_Low1"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelTrunk",
+      "PanelDoorFL",
+      "PanelDoorFR",
+      "PanelHood"
+    ],
     "wheel_origins_model_space": {
       "SpinFL": [
         -0.6753672361373901,
@@ -1316,7 +1339,10 @@
         "TOYOTA_SUPRA_WINDOWS.002"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelMirrorL",
+      "PanelMirrorR"
+    ],
     "wheel_origins_model_space": {
       "SpinFL": [
         -0.744342029094696,
@@ -1745,7 +1771,12 @@
         "e92_windshield_trim_e92_plastic_exterior_glossy_0"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelDoorFL",
+      "PanelDoorFR",
+      "PanelHood",
+      "PanelTrunk"
+    ],
     "wheel_origins_model_space": {
       "SpinRL": [
         -0.7580722868442535,
@@ -1992,7 +2023,12 @@
         "glass"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelDoorFL",
+      "PanelHood",
+      "PanelTrunk",
+      "PanelDoorFR"
+    ],
     "wheel_origins_model_space": {
       "SpinRL": [
         -0.7705252468585968,
@@ -2279,7 +2315,9 @@
         "Glass_n3d_2"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelWing"
+    ],
     "wheel_origins_model_space": {
       "SpinFL": [
         -0.7815628051757812,
@@ -2543,7 +2581,10 @@
         "porsche_992_gt3_r_exterior_SUB9_EXT_Glass_Emissive_Front_0_51"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelDoorFL",
+      "PanelDoorFR"
+    ],
     "wheel_origins_model_space": {
       "SpinFL": [
         -0.8410879969596863,
@@ -2704,7 +2745,9 @@
         "Glass_n3d_65"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelWing"
+    ],
     "wheel_origins_model_space": {
       "SpinRL": [
         -0.7897606790065765,
@@ -2829,7 +2872,9 @@
         "Interior-DisplayGlass_70"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelWiper"
+    ],
     "wheel_origins_model_space": {
       "SpinRR": [
         0.8470936715602875,
@@ -3101,7 +3146,11 @@
         "windshield"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelDoorFL",
+      "PanelDoorFR",
+      "PanelWing"
+    ],
     "wheel_origins_model_space": {
       "SpinFL": [
         -0.8659631013870239,
@@ -3347,7 +3396,12 @@
         "polymsh_extracted24_DAMAGE_GLASS.002_0"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelHood",
+      "PanelTrunk",
+      "PanelDoorFL",
+      "PanelDoorFR"
+    ],
     "wheel_origins_model_space": {
       "SpinFL": [
         -0.7111736238002777,
@@ -4172,7 +4226,11 @@
         "s_window_trim_rubber_0"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelHood",
+      "PanelEngineCover",
+      "PanelWing"
+    ],
     "wheel_origins_model_space": {
       "SpinRL": [
         -0.8078416585922241,
@@ -4477,7 +4535,12 @@
         "senna_glass.001"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelDoorFR",
+      "PanelEngineCover",
+      "PanelDoorFL",
+      "PanelHood"
+    ],
     "wheel_origins_model_space": {
       "SpinFL": [
         -0.8600930571556091,
@@ -6150,7 +6213,11 @@
         "Mat_Windshieldwiper"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelWing",
+      "PanelHood",
+      "PanelWiper"
+    ],
     "wheel_origins_model_space": {
       "SpinFL": [
         -0.8410094082355499,
@@ -6723,7 +6790,10 @@
         "red_rear_glass"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelFlapL",
+      "PanelFlapR"
+    ],
     "wheel_origins_model_space": {
       "SpinFL": [
         -0.8677403032779694,
@@ -7095,7 +7165,10 @@
         "valhalla_windshield_valhalla_glass.007_0"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelDoorFL",
+      "PanelDoorFR"
+    ],
     "wheel_origins_model_space": {
       "SpinRL": [
         -0.913630872964859,
@@ -7269,7 +7342,12 @@
         "windscreen_ok_glass.005_0"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelWing",
+      "PanelDoorFL",
+      "PanelDoorFR",
+      "PanelEngineCover"
+    ],
     "wheel_origins_model_space": {
       "SpinRL": [
         -0.8701842129230499,
@@ -7431,7 +7509,9 @@
         "mirrors-glass_Mirrorsx_0_358_520"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelWiper"
+    ],
     "wheel_origins_model_space": {
       "SpinRL": [
         -0.828407496213913,
@@ -7572,7 +7652,10 @@
         "A480_Ext_Glass"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelMirrorL",
+      "PanelMirrorR"
+    ],
     "wheel_origins_model_space": {
       "SpinFL": [
         -0.7653327882289886,
@@ -7980,7 +8063,12 @@
         "tinted_glass"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelDoorFR",
+      "PanelDoorFL",
+      "PanelTrunk",
+      "PanelHood"
+    ],
     "wheel_origins_model_space": {
       "SpinFL": [
         -0.8435311615467072,
@@ -8215,7 +8303,10 @@
         "Window_Lower_Bevel_high_Chrome_Material_0"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelHood",
+      "PanelTrunk"
+    ],
     "wheel_origins_model_space": {
       "SpinFL": [
         -1.0547958314418793,
@@ -8409,7 +8500,12 @@
         "glasses_window_glass__0"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelDoorFL",
+      "PanelDoorFR",
+      "PanelHood",
+      "PanelTrunk"
+    ],
     "wheel_origins_model_space": {
       "SpinFL": [
         -0.7976855635643005,
@@ -8593,7 +8689,12 @@
         "srtviper_windshield_pickup_glass_0"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelDoorFR",
+      "PanelHood",
+      "PanelTrunk",
+      "PanelDoorFL"
+    ],
     "wheel_origins_model_space": {
       "SpinRL": [
         -0.7887246608734131,
@@ -8623,5 +8724,157 @@
       "CarrierRR"
     ],
     "source_node_count": 245
+  },
+  "189": {
+    "rigs": [],
+    "animations": [],
+    "name_matches": {
+      "wheel": [
+        "SM_Hub_L_0000_001_SM_Hub_L_0000_001_MAT_Tire_Brake_083",
+        "SM_Hub_L_0000_001_SM_Hub_L_0000_001_MAT_Tire_Brake_083_m:MAT_Tire_Brake_048_0",
+        "SM_Hub_R_0000_001_SM_Hub_R_0000_001_MAT_Tire_Brake_092",
+        "SM_Hub_R_0000_001_SM_Hub_R_0000_001_MAT_Tire_Brake_092_m:MAT_Tire_Brake_048_0",
+        "car_bmw_m3e46gtr_2001_Mesh:M_Tire_High",
+        "car_bmw_m3e46gtr_2001_Mesh:M_Tire_High_tire_0",
+        "m:SM_Brake_FL_0000_001_SM_Brake_FL_0000_001_MAT_Tire_Brake_047",
+        "m:SM_Brake_FL_0000_001_SM_Brake_FL_0000_001_MAT_Tire_Brake_047_m:MAT_Tire_Brake_048_0",
+        "m:SM_Brake_FR_0000_001_SM_Brake_FR_0000_001_MAT_Tire_Brake_056",
+        "m:SM_Brake_FR_0000_001_SM_Brake_FR_0000_001_MAT_Tire_Brake_056_m:MAT_Tire_Brake_048_0",
+        "m:SM_Brake_RL_0000_001_SM_Brake_RL_0000_001_MAT_Tire_Brake_065",
+        "m:SM_Brake_RL_0000_001_SM_Brake_RL_0000_001_MAT_Tire_Brake_065_m:MAT_Tire_Brake_048_0",
+        "m:SM_Brake_RR_0000_001_SM_Brake_RR_0000_001_MAT_Tire_Brake_074",
+        "m:SM_Brake_RR_0000_001_SM_Brake_RR_0000_001_MAT_Tire_Brake_074_m:MAT_Tire_Brake_048_0",
+        "m:SM_Hub_L_0000_001_SM_Hub_L_0000_001_MAT_Tire_Brake_083",
+        "m:SM_Hub_L_0000_001_SM_Hub_L_0000_001_MAT_Tire_Brake_083_m:MAT_Tire_Brake_048_0",
+        "m:SM_Hub_R_0000_001_SM_Hub_R_0000_001_MAT_Tire_Brake_092",
+        "m:SM_Hub_R_0000_001_SM_Hub_R_0000_001_MAT_Tire_Brake_092_m:MAT_Tire_Brake_048_0",
+        "mMAT_Tire_Brake_048",
+        "tire"
+      ],
+      "hood": [
+        "m:SM_Hood_0000_001_SM_Hood_0000_001_MAT_Details_MAT_034",
+        "m:SM_Hood_0000_001_SM_Hood_0000_001_MAT_Details_MAT_034_m:MAT_Details_MAT_025_0",
+        "m:SM_Hood_0000_001_SM_Hood_0000_001_MAT_Details_MAT_035",
+        "m:SM_Hood_0000_001_SM_Hood_0000_001_MAT_Details_MAT_035_m:MAT_Carbon1_0",
+        "m:SM_Hood_0000_001_SM_Hood_0000_001_MAT_Details_MAT_036",
+        "m:SM_Hood_0000_001_SM_Hood_0000_001_MAT_Details_MAT_036_m:MAT_Details_EXT_010_0",
+        "m:SM_Hood_0000_001_SM_Hood_0000_001_MAT_Details_MAT_037",
+        "m:SM_Hood_0000_001_SM_Hood_0000_001_MAT_Details_MAT_037_m:MAT_Carpaint_Blue1_0"
+      ],
+      "spoiler": [
+        "m:SM_Spoiler_0000_001_SM_Spoiler_0000_001_MAT_Details_MAT_048",
+        "m:SM_Spoiler_0000_001_SM_Spoiler_0000_001_MAT_Details_MAT_048_m:MAT_Details_MAT_025_0",
+        "m:SM_Spoiler_0000_001_SM_Spoiler_0000_001_MAT_Details_MAT_049",
+        "m:SM_Spoiler_0000_001_SM_Spoiler_0000_001_MAT_Details_MAT_049_m:MAT_Carbon1_0"
+      ],
+      "paint": [
+        "m:SM_Base_0000_001_SM_Base_0000_001_MAT_Details_MAT_026_m:MAT_Carpaint_Blue1_0",
+        "m:SM_FrontKit_0000_001_SM_FrontKit_0000_001_MAT_Details_MAT_035_m:MAT_Carpaint_Blue1_0",
+        "m:SM_Hood_0000_001_SM_Hood_0000_001_MAT_Details_MAT_037_m:MAT_Carpaint_Blue1_0",
+        "m:SM_Interior_0000_001_SM_Interior_0000_001_MAT_Details_MAT_043_m:MAT_Carpaint_Blue1_0",
+        "m:SM_RearKit_0000_001_SM_RearKit_0000_001_MAT_Details_MAT_046_m:MAT_Carpaint_Blue1_0",
+        "m:SM_Root_BMW_M3_GTR_001_SM_Root_BMW_M3_GTR_001_MAT_Carpaint_Blue_059",
+        "m:SM_Root_BMW_M3_GTR_001_SM_Root_BMW_M3_GTR_001_MAT_Carpaint_Blue_059_m:MAT_Carpaint_Blue1_0",
+        "mMAT_Carpaint_Blue1"
+      ],
+      "glass": [
+        "m:SM_Base_0000_001_SM_Base_0000_001_MAT_Details_MAT_027_m:MAT_Glass_013_0",
+        "m:SM_FrontKit_0000_001_SM_FrontKit_0000_001_MAT_Details_MAT_036_m:MAT_Glass_013_0",
+        "m:SM_RearKit_0000_001_SM_RearKit_0000_001_MAT_Details_MAT_047_m:MAT_Glass_013_0",
+        "m:SM_RearKit_0000_001_SM_RearKit_0000_001_MAT_Details_MAT_047_red_glass_0",
+        "mMAT_Glass_013",
+        "red_glass"
+      ]
+    },
+    "panels": [
+      "PanelDoorFL",
+      "PanelDoorFR"
+    ],
+    "wheel_origins_model_space": {
+      "SpinFL": [
+        -0.7869223356246948,
+        0.3261866569519043,
+        -1.4915634989738464
+      ],
+      "SpinRL": [
+        -0.7869223356246948,
+        0.3261866569519046,
+        1.2328523397445679
+      ],
+      "SpinFR": [
+        0.7869243621826172,
+        0.3261866569519043,
+        -1.4915634989738464
+      ],
+      "SpinRR": [
+        0.7869243621826172,
+        0.3261866569519046,
+        1.2328523397445679
+      ]
+    },
+    "carriers": [
+      "CarrierFL",
+      "CarrierRL",
+      "CarrierFR",
+      "CarrierRR"
+    ],
+    "source_node_count": 92
+  },
+  "190": {
+    "rigs": [],
+    "animations": [],
+    "name_matches": {
+      "wheel": [
+        "Wheel",
+        "Wheel2",
+        "Wheel3",
+        "Wheel4"
+      ],
+      "door": [
+        "doorFL",
+        "doorFR",
+        "doorRL",
+        "doorRR"
+      ],
+      "trunk": [
+        "trunk"
+      ],
+      "glass": [
+        "window",
+        "window-material"
+      ]
+    },
+    "panels": [
+      "PanelDoorFR",
+      "PanelDoorFL",
+      "PanelHood"
+    ],
+    "wheel_origins_model_space": {
+      "SpinFR": [
+        0.7336004376411438,
+        0.29108524322509766,
+        -1.26829594373703
+      ],
+      "SpinFL": [
+        -0.7332168221473694,
+        0.29108524322509766,
+        -1.268530547618866
+      ],
+      "SpinRL": [
+        -0.7332168221473694,
+        0.29108524322509793,
+        1.2880433201789856
+      ],
+      "SpinRR": [
+        0.7336004376411438,
+        0.29108524322509793,
+        1.2882778942584991
+      ]
+    },
+    "carriers": [
+      "CarrierFL",
+      "CarrierFR"
+    ],
+    "source_node_count": 106
   }
 }

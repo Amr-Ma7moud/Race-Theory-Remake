@@ -1,0 +1,1617 @@
+{
+  "summary": {
+    "total": 72,
+    "panel_rigged": 29,
+    "light_rigged": 27,
+    "steer_rigged": 17,
+    "any_showcase_anim": 44,
+    "wheel_only": 28
+  },
+  "by_category": {
+    "door_fl": 18,
+    "door_fr": 18,
+    "hood": 15,
+    "trunk": 11,
+    "wiper_l": 1,
+    "wiper_r": 1,
+    "steering_wheel_sync": 17,
+    "lights_headlights": 22,
+    "lights_taillights": 16,
+    "hood_prop": 1,
+    "lights_indicators": 6,
+    "lights_brake_lights": 7,
+    "mirror_fold_l": 2,
+    "mirror_fold_r": 2,
+    "popup_headlights": 1,
+    "active_wing": 7,
+    "wiper": 3,
+    "engine_cover": 3,
+    "aero_flap_l": 1,
+    "aero_flap_r": 1
+  },
+  "vehicles": {
+    "003": {
+      "id": 3,
+      "name": "Elegant 60s Sportscar",
+      "folder": "v003_elegant_60s_sportscar",
+      "panels": [],
+      "steering_wheel": false,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer"
+      ],
+      "unsupported_reasons": [
+        "Merged body/panel meshes without separate movable nodes",
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "004": {
+      "id": 4,
+      "name": "Ironvale GT 1969 - Muscle Coupe (Game-Ready)",
+      "folder": "v004_ironvale_gt_1969_muscle_coupe_game_ready",
+      "panels": [
+        "PanelDoorFL",
+        "PanelDoorFR",
+        "PanelHood",
+        "PanelTrunk",
+        "PanelWiperL",
+        "PanelWiperR"
+      ],
+      "steering_wheel": true,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "door_fl",
+        "door_fr",
+        "hood",
+        "trunk",
+        "wiper_l",
+        "wiper_r",
+        "steering_wheel_sync"
+      ],
+      "unsupported_reasons": [
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "005": {
+      "id": 5,
+      "name": "Tokii Abyss GT.7 V12",
+      "folder": "v005_tokii_abyss_gt_7_v12",
+      "panels": [],
+      "steering_wheel": false,
+      "lights": [
+        "headlights",
+        "taillights"
+      ],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "fixed_calipers(4)",
+        "lights_headlights",
+        "lights_taillights"
+      ],
+      "unsupported_reasons": [
+        "Body panels merged into shared meshes (manual mesh separation needed)"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "012": {
+      "id": 12,
+      "name": "Muscle Car Concept",
+      "folder": "v012_muscle_car_concept",
+      "panels": [
+        "PanelDoorFL",
+        "PanelDoorFR",
+        "PanelHood",
+        "PanelProp",
+        "PanelTrunk"
+      ],
+      "steering_wheel": false,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "door_fl",
+        "door_fr",
+        "hood",
+        "hood_prop",
+        "trunk"
+      ],
+      "unsupported_reasons": [
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "013": {
+      "id": 13,
+      "name": "Generic Sport Coupé Car",
+      "folder": "v013_generic_sport_coupe_car",
+      "panels": [
+        "PanelDoorFL",
+        "PanelDoorFR",
+        "PanelHood",
+        "PanelTrunk"
+      ],
+      "steering_wheel": true,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "fixed_calipers(4)",
+        "door_fl",
+        "door_fr",
+        "hood",
+        "trunk",
+        "steering_wheel_sync"
+      ],
+      "unsupported_reasons": [
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "027": {
+      "id": 27,
+      "name": "Kralzfiller Oxeontrocollecto XSR Oprettòrium",
+      "folder": "v027_kralzfiller_oxeontrocollecto_xsr_oprettorium",
+      "panels": [],
+      "steering_wheel": false,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "fixed_calipers(4)"
+      ],
+      "unsupported_reasons": [
+        "Merged body/panel meshes without separate movable nodes",
+        "Steering wheel merged or absent in source",
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "058": {
+      "id": 58,
+      "name": "1976 Volkswagen Golf GTI Mk1",
+      "folder": "v058_1976_volkswagen_golf_gti_mk1",
+      "panels": [
+        "PanelDoorFL",
+        "PanelDoorFR",
+        "PanelHood",
+        "PanelTrunk"
+      ],
+      "steering_wheel": true,
+      "lights": [
+        "headlights",
+        "indicators",
+        "taillights"
+      ],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "fixed_calipers(4)",
+        "door_fl",
+        "door_fr",
+        "hood",
+        "trunk",
+        "steering_wheel_sync",
+        "lights_headlights",
+        "lights_indicators",
+        "lights_taillights"
+      ],
+      "unsupported_reasons": [],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "062": {
+      "id": 62,
+      "name": "LOTUS ÉLISE",
+      "folder": "v062_lotus_elise",
+      "panels": [],
+      "steering_wheel": false,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer"
+      ],
+      "unsupported_reasons": [
+        "Source clip contains whole-scene motion; panels merged",
+        "Steering wheel merged or absent in source",
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "066": {
+      "id": 66,
+      "name": "Datsun 280Z",
+      "folder": "v066_datsun_280z",
+      "panels": [],
+      "steering_wheel": false,
+      "lights": [
+        "brake_lights",
+        "headlights",
+        "indicators"
+      ],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "fixed_calipers(4)",
+        "lights_brake_lights",
+        "lights_headlights",
+        "lights_indicators"
+      ],
+      "unsupported_reasons": [
+        "Merged body/panel meshes without separate movable nodes",
+        "Steering wheel merged or absent in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "069": {
+      "id": 69,
+      "name": "Toyota Supra MK IV (1994)",
+      "folder": "v069_toyota_supra_mk_iv_1994",
+      "panels": [
+        "PanelMirrorL",
+        "PanelMirrorR"
+      ],
+      "steering_wheel": false,
+      "lights": [
+        "headlights",
+        "indicators"
+      ],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "fixed_calipers(4)",
+        "mirror_fold_l",
+        "mirror_fold_r",
+        "lights_headlights",
+        "lights_indicators"
+      ],
+      "unsupported_reasons": [
+        "Steering wheel merged or absent in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "071": {
+      "id": 71,
+      "name": "Nissan Skyline R34 GT-R",
+      "folder": "v071_nissan_skyline_r34_gt_r",
+      "panels": [],
+      "steering_wheel": false,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer"
+      ],
+      "unsupported_reasons": [
+        "Merged body/panel meshes without separate movable nodes",
+        "Steering wheel merged or absent in source",
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "072": {
+      "id": 72,
+      "name": "Mazda RX-7 FC",
+      "folder": "v072_mazda_rx_7_fc",
+      "panels": [
+        "PanelHeadlights"
+      ],
+      "steering_wheel": false,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "popup_headlights"
+      ],
+      "unsupported_reasons": [
+        "Steering wheel merged or absent in source",
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "075": {
+      "id": 75,
+      "name": "BMW M3 E30",
+      "folder": "v075_bmw_m3_e30",
+      "panels": [],
+      "steering_wheel": false,
+      "lights": [
+        "headlights",
+        "taillights"
+      ],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "fixed_calipers(4)",
+        "lights_headlights",
+        "lights_taillights"
+      ],
+      "unsupported_reasons": [
+        "Merged body/panel meshes without separate movable nodes",
+        "Steering wheel merged or absent in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "076": {
+      "id": 76,
+      "name": "BMW M3 e92 [stance]",
+      "folder": "v076_bmw_m3_e92_stance",
+      "panels": [
+        "PanelDoorFL",
+        "PanelDoorFR",
+        "PanelHood",
+        "PanelTrunk"
+      ],
+      "steering_wheel": true,
+      "lights": [
+        "brake_lights",
+        "headlights"
+      ],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "fixed_calipers(4)",
+        "door_fl",
+        "door_fr",
+        "hood",
+        "trunk",
+        "steering_wheel_sync",
+        "lights_brake_lights",
+        "lights_headlights"
+      ],
+      "unsupported_reasons": [],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "079": {
+      "id": 79,
+      "name": "1984 Mercedes 190E",
+      "folder": "v079_1984_mercedes_190e",
+      "panels": [],
+      "steering_wheel": false,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "fixed_calipers(4)"
+      ],
+      "unsupported_reasons": [
+        "Body panels merged into shared meshes (manual mesh separation needed)",
+        "Steering wheel merged or absent in source",
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "081": {
+      "id": 81,
+      "name": "Nissan Skyline GTR r33",
+      "folder": "v081_nissan_skyline_gtr_r33",
+      "panels": [
+        "PanelDoorFL",
+        "PanelDoorFR",
+        "PanelHood",
+        "PanelTrunk"
+      ],
+      "steering_wheel": true,
+      "lights": [
+        "headlights",
+        "indicators",
+        "taillights"
+      ],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "door_fl",
+        "door_fr",
+        "hood",
+        "trunk",
+        "steering_wheel_sync",
+        "lights_headlights",
+        "lights_indicators",
+        "lights_taillights"
+      ],
+      "unsupported_reasons": [],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "085": {
+      "id": 85,
+      "name": "1987 Toyota Supra Turbo",
+      "folder": "v085_1987_toyota_supra_turbo",
+      "panels": [],
+      "steering_wheel": false,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer"
+      ],
+      "unsupported_reasons": [
+        "Merged body/panel meshes without separate movable nodes",
+        "Steering wheel merged or absent in source",
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "087": {
+      "id": 87,
+      "name": "BMW M4 GT3",
+      "folder": "v087_bmw_m4_gt3",
+      "panels": [],
+      "steering_wheel": false,
+      "lights": [
+        "headlights"
+      ],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "fixed_calipers(4)",
+        "lights_headlights"
+      ],
+      "unsupported_reasons": [
+        "Merged body/panel meshes without separate movable nodes",
+        "Steering wheel merged or absent in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "088": {
+      "id": 88,
+      "name": "1999 Dodge Viper GTS-R ORECA",
+      "folder": "v088_1999_dodge_viper_gts_r_oreca",
+      "panels": [],
+      "steering_wheel": false,
+      "lights": [
+        "headlights",
+        "taillights"
+      ],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "fixed_calipers(4)",
+        "lights_headlights",
+        "lights_taillights"
+      ],
+      "unsupported_reasons": [
+        "Merged body/panel meshes without separate movable nodes",
+        "Steering wheel merged or absent in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "089": {
+      "id": 89,
+      "name": "BMW M4 DTM",
+      "folder": "v089_bmw_m4_dtm",
+      "panels": [
+        "PanelWing"
+      ],
+      "steering_wheel": true,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "active_wing",
+        "steering_wheel_sync"
+      ],
+      "unsupported_reasons": [
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "091": {
+      "id": 91,
+      "name": "1989 Audi 90 quattro IMSA GTO",
+      "folder": "v091_1989_audi_90_quattro_imsa_gto",
+      "panels": [],
+      "steering_wheel": false,
+      "lights": [
+        "taillights"
+      ],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "lights_taillights"
+      ],
+      "unsupported_reasons": [
+        "Body panels merged into shared meshes (manual mesh separation needed)",
+        "Steering wheel merged or absent in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "092": {
+      "id": 92,
+      "name": "2024 Porsche 992 GT3 R",
+      "folder": "v092_2024_porsche_992_gt3_r",
+      "panels": [
+        "PanelDoorFL",
+        "PanelDoorFR"
+      ],
+      "steering_wheel": true,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "fixed_calipers(4)",
+        "door_fl",
+        "door_fr",
+        "steering_wheel_sync"
+      ],
+      "unsupported_reasons": [
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "093": {
+      "id": 93,
+      "name": "McLaren GT3",
+      "folder": "v093_mclaren_gt3",
+      "panels": [
+        "PanelWing"
+      ],
+      "steering_wheel": true,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "active_wing",
+        "steering_wheel_sync"
+      ],
+      "unsupported_reasons": [
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "094": {
+      "id": 94,
+      "name": "Toyota GR GT3",
+      "folder": "v094_toyota_gr_gt3",
+      "panels": [
+        "PanelWiper"
+      ],
+      "steering_wheel": false,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "wiper"
+      ],
+      "unsupported_reasons": [
+        "Steering wheel merged or absent in source",
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "095": {
+      "id": 95,
+      "name": "2020 McLaren 720S GT3",
+      "folder": "v095_2020_mclaren_720s_gt3",
+      "panels": [
+        "PanelDoorFL",
+        "PanelDoorFR",
+        "PanelWing"
+      ],
+      "steering_wheel": true,
+      "lights": [
+        "headlights"
+      ],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "door_fl",
+        "door_fr",
+        "active_wing",
+        "steering_wheel_sync",
+        "lights_headlights"
+      ],
+      "unsupported_reasons": [],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "097": {
+      "id": 97,
+      "name": "2011 BMW M3 GT2 (Le Mans)",
+      "folder": "v097_2011_bmw_m3_gt2_le_mans",
+      "panels": [],
+      "steering_wheel": false,
+      "lights": [
+        "brake_lights",
+        "headlights"
+      ],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "lights_brake_lights",
+        "lights_headlights"
+      ],
+      "unsupported_reasons": [
+        "Merged body/panel meshes without separate movable nodes"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "098": {
+      "id": 98,
+      "name": "BMW M3 E30 DTM",
+      "folder": "v098_bmw_m3_e30_dtm",
+      "panels": [
+        "PanelDoorFL",
+        "PanelDoorFR",
+        "PanelHood",
+        "PanelTrunk"
+      ],
+      "steering_wheel": true,
+      "lights": [
+        "headlights",
+        "indicators",
+        "taillights"
+      ],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "door_fl",
+        "door_fr",
+        "hood",
+        "trunk",
+        "steering_wheel_sync",
+        "lights_headlights",
+        "lights_indicators",
+        "lights_taillights"
+      ],
+      "unsupported_reasons": [],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "099": {
+      "id": 99,
+      "name": "1996 BMW 320i STW Fina",
+      "folder": "v099_1996_bmw_320i_stw_fina",
+      "panels": [],
+      "steering_wheel": false,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "fixed_calipers(4)"
+      ],
+      "unsupported_reasons": [
+        "Merged body/panel meshes without separate movable nodes",
+        "Steering wheel merged or absent in source",
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "100": {
+      "id": 100,
+      "name": "1970 BMW 3.0 CSL",
+      "folder": "v100_1970_bmw_3_0_csl",
+      "panels": [],
+      "steering_wheel": false,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer"
+      ],
+      "unsupported_reasons": [
+        "Merged body/panel meshes without separate movable nodes",
+        "Steering wheel merged or absent in source",
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "101": {
+      "id": 101,
+      "name": "2011 Volvo C30 WTCC",
+      "folder": "v101_2011_volvo_c30_wtcc",
+      "panels": [],
+      "steering_wheel": false,
+      "lights": [
+        "headlights"
+      ],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "fixed_calipers(4)",
+        "lights_headlights"
+      ],
+      "unsupported_reasons": [
+        "Merged body/panel meshes without separate movable nodes",
+        "Steering wheel merged or absent in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "102": {
+      "id": 102,
+      "name": "2004 Cadillac CTS-V race car",
+      "folder": "v102_2004_cadillac_cts_v_race_car",
+      "panels": [],
+      "steering_wheel": false,
+      "lights": [
+        "headlights",
+        "taillights"
+      ],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "lights_headlights",
+        "lights_taillights"
+      ],
+      "unsupported_reasons": [
+        "Body panels merged into shared meshes (manual mesh separation needed)",
+        "Steering wheel merged or absent in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "103": {
+      "id": 103,
+      "name": "1996 BMW 320i STW Custom Livery",
+      "folder": "v103_1996_bmw_320i_stw_custom_livery",
+      "panels": [],
+      "steering_wheel": false,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "fixed_calipers(4)"
+      ],
+      "unsupported_reasons": [
+        "Body panels merged into shared meshes (manual mesh separation needed)",
+        "Steering wheel merged or absent in source",
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "105": {
+      "id": 105,
+      "name": "Ferrari 488 Pista",
+      "folder": "v105_ferrari_488_pista",
+      "panels": [],
+      "steering_wheel": false,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer"
+      ],
+      "unsupported_reasons": [
+        "Body panels merged into shared meshes (manual mesh separation needed)",
+        "Steering wheel merged or absent in source",
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "106": {
+      "id": 106,
+      "name": "Ferrari f40",
+      "folder": "v106_ferrari_f40",
+      "panels": [],
+      "steering_wheel": false,
+      "lights": [
+        "brake_lights",
+        "headlights"
+      ],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "lights_brake_lights",
+        "lights_headlights"
+      ],
+      "unsupported_reasons": [
+        "Merged body/panel meshes without separate movable nodes",
+        "Steering wheel merged or absent in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "108": {
+      "id": 108,
+      "name": "Chevrolet Corvette C7 Stingray",
+      "folder": "v108_chevrolet_corvette_c7_stingray",
+      "panels": [],
+      "steering_wheel": false,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer"
+      ],
+      "unsupported_reasons": [
+        "Merged body/panel meshes without separate movable nodes",
+        "Steering wheel merged or absent in source",
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "109": {
+      "id": 109,
+      "name": "Dodge Viper ACR Extreme Aero",
+      "folder": "v109_dodge_viper_acr_extreme_aero",
+      "panels": [],
+      "steering_wheel": false,
+      "lights": [
+        "taillights"
+      ],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "lights_taillights"
+      ],
+      "unsupported_reasons": [
+        "Spoiler geometry split into 22 bolt fragments; body panels merged",
+        "Steering wheel merged or absent in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "110": {
+      "id": 110,
+      "name": "Lamborghini Gallardo 2010",
+      "folder": "v110_lamborghini_gallardo_2010",
+      "panels": [
+        "PanelEngineCover",
+        "PanelHood",
+        "PanelWing"
+      ],
+      "steering_wheel": false,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "fixed_calipers(4)",
+        "engine_cover",
+        "hood",
+        "active_wing"
+      ],
+      "unsupported_reasons": [
+        "Steering wheel merged or absent in source",
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "111": {
+      "id": 111,
+      "name": "McLaren Spider",
+      "folder": "v111_mclaren_spider",
+      "panels": [],
+      "steering_wheel": false,
+      "lights": [
+        "brake_lights",
+        "headlights"
+      ],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "fixed_calipers(4)",
+        "lights_brake_lights",
+        "lights_headlights"
+      ],
+      "unsupported_reasons": [
+        "Merged body/panel meshes without separate movable nodes"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "112": {
+      "id": 112,
+      "name": "McLaren Senna Free",
+      "folder": "v112_mclaren_senna_free",
+      "panels": [
+        "PanelDoorFL",
+        "PanelDoorFR",
+        "PanelEngineCover",
+        "PanelHood"
+      ],
+      "steering_wheel": true,
+      "lights": [
+        "headlights"
+      ],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "fixed_calipers(4)",
+        "door_fl",
+        "door_fr",
+        "engine_cover",
+        "hood",
+        "steering_wheel_sync",
+        "lights_headlights"
+      ],
+      "unsupported_reasons": [],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "113": {
+      "id": 113,
+      "name": "2010 Mercedes SLS AMG",
+      "folder": "v113_2010_mercedes_sls_amg",
+      "panels": [],
+      "steering_wheel": false,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "fixed_calipers(4)"
+      ],
+      "unsupported_reasons": [
+        "Merged body/panel meshes without separate movable nodes",
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "114": {
+      "id": 114,
+      "name": "Porsche 911 GT2 RS With Angle Eyes",
+      "folder": "v114_porsche_911_gt2_rs_with_angle_eyes",
+      "panels": [],
+      "steering_wheel": false,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "fixed_calipers(4)"
+      ],
+      "unsupported_reasons": [
+        "Body panels merged into shared meshes (manual mesh separation needed)",
+        "Steering wheel merged or absent in source",
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "115": {
+      "id": 115,
+      "name": "Porsche 718 Boxster Spyder RS",
+      "folder": "v115_porsche_718_boxster_spyder_rs",
+      "panels": [],
+      "steering_wheel": false,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "fixed_calipers(4)"
+      ],
+      "unsupported_reasons": [
+        "Body panels merged into shared meshes (manual mesh separation needed)",
+        "Steering wheel merged or absent in source",
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "120": {
+      "id": 120,
+      "name": "Pagani Huayra",
+      "folder": "v120_pagani_huayra",
+      "panels": [],
+      "steering_wheel": false,
+      "lights": [
+        "brake_lights",
+        "taillights"
+      ],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "fixed_calipers(4)",
+        "lights_brake_lights",
+        "lights_taillights"
+      ],
+      "unsupported_reasons": [
+        "Body panels merged into shared meshes (manual mesh separation needed)",
+        "Steering wheel merged or absent in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "122": {
+      "id": 122,
+      "name": "Porsche 911 (930) Turbo 1975",
+      "folder": "v122_porsche_911_930_turbo_1975",
+      "panels": [],
+      "steering_wheel": false,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer"
+      ],
+      "unsupported_reasons": [
+        "Merged body/panel meshes without separate movable nodes",
+        "Steering wheel merged or absent in source",
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "123": {
+      "id": 123,
+      "name": "Bugatti Divo",
+      "folder": "v123_bugatti_divo",
+      "panels": [],
+      "steering_wheel": false,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "fixed_calipers(4)"
+      ],
+      "unsupported_reasons": [
+        "Merged body/panel meshes without separate movable nodes",
+        "Steering wheel merged or absent in source",
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "124": {
+      "id": 124,
+      "name": "Koenigsegg Agera RS",
+      "folder": "v124_koenigsegg_agera_rs",
+      "panels": [
+        "PanelHood",
+        "PanelWing",
+        "PanelWiper"
+      ],
+      "steering_wheel": false,
+      "lights": [
+        "headlights",
+        "taillights"
+      ],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "fixed_calipers(4)",
+        "hood",
+        "active_wing",
+        "wiper",
+        "lights_headlights",
+        "lights_taillights"
+      ],
+      "unsupported_reasons": [
+        "Steering wheel merged or absent in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "125": {
+      "id": 125,
+      "name": "Bugatti Veyron",
+      "folder": "v125_bugatti_veyron",
+      "panels": [],
+      "steering_wheel": false,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer"
+      ],
+      "unsupported_reasons": [
+        "Merged body/panel meshes without separate movable nodes",
+        "Steering wheel merged or absent in source",
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "126": {
+      "id": 126,
+      "name": "Koenigsegg One:1",
+      "folder": "v126_koenigsegg_one_1",
+      "panels": [],
+      "steering_wheel": false,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer"
+      ],
+      "unsupported_reasons": [
+        "Merged body/panel meshes without separate movable nodes",
+        "Steering wheel merged or absent in source",
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "127": {
+      "id": 127,
+      "name": "Koenigsegg Gemera LB⭐silhouette",
+      "folder": "v127_koenigsegg_gemera_lbsilhouette",
+      "panels": [],
+      "steering_wheel": false,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "fixed_calipers(4)"
+      ],
+      "unsupported_reasons": [
+        "Body panels merged into shared meshes (manual mesh separation needed)",
+        "Steering wheel merged or absent in source",
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "128": {
+      "id": 128,
+      "name": "Bugatti Tourbillon 2024",
+      "folder": "v128_bugatti_tourbillon_2024",
+      "panels": [],
+      "steering_wheel": false,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "fixed_calipers(4)"
+      ],
+      "unsupported_reasons": [
+        "Body panels merged into shared meshes (manual mesh separation needed)",
+        "Steering wheel merged or absent in source",
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "131": {
+      "id": 131,
+      "name": "Mercedes AMG One",
+      "folder": "v131_mercedes_amg_one",
+      "panels": [],
+      "steering_wheel": false,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer"
+      ],
+      "unsupported_reasons": [
+        "Body panels merged into shared meshes (manual mesh separation needed)",
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "132": {
+      "id": 132,
+      "name": "Pagani Huayra R",
+      "folder": "v132_pagani_huayra_r",
+      "panels": [
+        "PanelFlapL",
+        "PanelFlapR"
+      ],
+      "steering_wheel": true,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "fixed_calipers(4)",
+        "aero_flap_l",
+        "aero_flap_r",
+        "steering_wheel_sync"
+      ],
+      "unsupported_reasons": [
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "133": {
+      "id": 133,
+      "name": "2022 | Pagani Utopia",
+      "folder": "v133_2022_pagani_utopia",
+      "panels": [],
+      "steering_wheel": false,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "fixed_calipers(4)"
+      ],
+      "unsupported_reasons": [
+        "Body panels merged into shared meshes (manual mesh separation needed)",
+        "Steering wheel merged or absent in source",
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "134": {
+      "id": 134,
+      "name": "Mclaren W1",
+      "folder": "v134_mclaren_w1",
+      "panels": [
+        "PanelDoorLeft",
+        "PanelDoorRight",
+        "PanelWing"
+      ],
+      "steering_wheel": false,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "door_fl",
+        "door_fr",
+        "active_wing"
+      ],
+      "unsupported_reasons": [
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "135": {
+      "id": 135,
+      "name": "2023 | Aston Martin valhalla concept",
+      "folder": "v135_2023_aston_martin_valhalla_concept",
+      "panels": [
+        "PanelDoorFL",
+        "PanelDoorFR"
+      ],
+      "steering_wheel": true,
+      "lights": [
+        "headlights",
+        "taillights"
+      ],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "fixed_calipers(4)",
+        "door_fl",
+        "door_fr",
+        "steering_wheel_sync",
+        "lights_headlights",
+        "lights_taillights"
+      ],
+      "unsupported_reasons": [],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "136": {
+      "id": 136,
+      "name": "2010 | Porsche 918 Spyder Concept Study updated",
+      "folder": "v136_2010_porsche_918_spyder_concept_study_updated",
+      "panels": [
+        "PanelDoorFL",
+        "PanelDoorFR",
+        "PanelEngineCover",
+        "PanelWing"
+      ],
+      "steering_wheel": false,
+      "lights": [
+        "headlights",
+        "taillights"
+      ],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "door_fl",
+        "door_fr",
+        "engine_cover",
+        "active_wing",
+        "lights_headlights",
+        "lights_taillights"
+      ],
+      "unsupported_reasons": [
+        "Steering wheel merged or absent in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "140": {
+      "id": 140,
+      "name": "2024 Ferrari 499P",
+      "folder": "v140_2024_ferrari_499p",
+      "panels": [
+        "PanelWiper"
+      ],
+      "steering_wheel": true,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "fixed_calipers(4)",
+        "wiper",
+        "steering_wheel_sync"
+      ],
+      "unsupported_reasons": [
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "141": {
+      "id": 141,
+      "name": "Ford GT40 MkII",
+      "folder": "v141_ford_gt40_mkii",
+      "panels": [],
+      "steering_wheel": false,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer"
+      ],
+      "unsupported_reasons": [
+        "Merged body/panel meshes without separate movable nodes",
+        "Steering wheel merged or absent in source",
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "142": {
+      "id": 142,
+      "name": "Alpine A480 Le Mans Hypercar",
+      "folder": "v142_alpine_a480_le_mans_hypercar",
+      "panels": [
+        "PanelMirrorL",
+        "PanelMirrorR"
+      ],
+      "steering_wheel": false,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "mirror_fold_l",
+        "mirror_fold_r"
+      ],
+      "unsupported_reasons": [
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "143": {
+      "id": 143,
+      "name": "Le Mans Prototype",
+      "folder": "v143_le_mans_prototype",
+      "panels": [],
+      "steering_wheel": false,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer"
+      ],
+      "unsupported_reasons": [
+        "Merged body/panel meshes without separate movable nodes",
+        "Steering wheel merged or absent in source",
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "159": {
+      "id": 159,
+      "name": "Formula 1 Genérico 2",
+      "folder": "v159_formula_1_generico_2",
+      "panels": [],
+      "steering_wheel": false,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer"
+      ],
+      "unsupported_reasons": [
+        "Merged body/panel meshes without separate movable nodes",
+        "Steering wheel merged or absent in source",
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "175": {
+      "id": 175,
+      "name": "Classic Shelby Mustang",
+      "folder": "v175_classic_shelby_mustang",
+      "panels": [],
+      "steering_wheel": false,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer"
+      ],
+      "unsupported_reasons": [
+        "Body panels merged into shared meshes (manual mesh separation needed)",
+        "Steering wheel merged or absent in source",
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "179": {
+      "id": 179,
+      "name": "Dodge Viper 2010",
+      "folder": "v179_dodge_viper_2010",
+      "panels": [],
+      "steering_wheel": false,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer"
+      ],
+      "unsupported_reasons": [
+        "Merged body/panel meshes without separate movable nodes",
+        "Steering wheel merged or absent in source",
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "180": {
+      "id": 180,
+      "name": "1965 Ford Mustang",
+      "folder": "v180_1965_ford_mustang",
+      "panels": [],
+      "steering_wheel": false,
+      "lights": [
+        "taillights"
+      ],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "lights_taillights"
+      ],
+      "unsupported_reasons": [
+        "Body panels merged into shared meshes (manual mesh separation needed)",
+        "Steering wheel merged or absent in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "181": {
+      "id": 181,
+      "name": "Ford Mustang Shelby 2012",
+      "folder": "v181_ford_mustang_shelby_2012",
+      "panels": [],
+      "steering_wheel": false,
+      "lights": [
+        "headlights",
+        "indicators"
+      ],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "lights_headlights",
+        "lights_indicators"
+      ],
+      "unsupported_reasons": [
+        "Merged body/panel meshes without separate movable nodes",
+        "Steering wheel merged or absent in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "183": {
+      "id": 183,
+      "name": "Ford Mustang Shelby GT500",
+      "folder": "v183_ford_mustang_shelby_gt500",
+      "panels": [
+        "PanelDoorFL",
+        "PanelDoorFR",
+        "PanelHood",
+        "PanelTrunk"
+      ],
+      "steering_wheel": true,
+      "lights": [
+        "taillights"
+      ],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "fixed_calipers(4)",
+        "door_fl",
+        "door_fr",
+        "hood",
+        "trunk",
+        "steering_wheel_sync",
+        "lights_taillights"
+      ],
+      "unsupported_reasons": [],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "184": {
+      "id": 184,
+      "name": "Ford Mustang Mach 1",
+      "folder": "v184_ford_mustang_mach_1",
+      "panels": [
+        "PanelHood",
+        "PanelTrunk"
+      ],
+      "steering_wheel": true,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "hood",
+        "trunk",
+        "steering_wheel_sync"
+      ],
+      "unsupported_reasons": [
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "185": {
+      "id": 185,
+      "name": "1967 Ford Mustang Fastback - 4096px²",
+      "folder": "v185_1967_ford_mustang_fastback_4096px2",
+      "panels": [],
+      "steering_wheel": false,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer"
+      ],
+      "unsupported_reasons": [
+        "Merged body/panel meshes without separate movable nodes",
+        "Steering wheel merged or absent in source",
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "186": {
+      "id": 186,
+      "name": "dodge challenger srt8",
+      "folder": "v186_dodge_challenger_srt8",
+      "panels": [
+        "PanelDoorFL",
+        "PanelDoorFR",
+        "PanelHood",
+        "PanelTrunk"
+      ],
+      "steering_wheel": false,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "fixed_calipers(2)",
+        "door_fl",
+        "door_fr",
+        "hood",
+        "trunk"
+      ],
+      "unsupported_reasons": [
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "188": {
+      "id": 188,
+      "name": "Dodge Viper SRT",
+      "folder": "v188_dodge_viper_srt",
+      "panels": [
+        "PanelDoorFL",
+        "PanelDoorFR",
+        "PanelHood",
+        "PanelTrunk"
+      ],
+      "steering_wheel": true,
+      "lights": [
+        "brake_lights",
+        "headlights",
+        "taillights"
+      ],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "fixed_calipers(4)",
+        "door_fl",
+        "door_fr",
+        "hood",
+        "trunk",
+        "steering_wheel_sync",
+        "lights_brake_lights",
+        "lights_headlights",
+        "lights_taillights"
+      ],
+      "unsupported_reasons": [],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "189": {
+      "id": 189,
+      "name": "BMW M3 GTR E46 (2005)",
+      "folder": "v189_bmw_m3_e46_gtr",
+      "panels": [
+        "PanelDoorFL",
+        "PanelDoorFR"
+      ],
+      "steering_wheel": false,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "fixed_calipers(4)",
+        "door_fl",
+        "door_fr"
+      ],
+      "unsupported_reasons": [
+        "Steering wheel merged or absent in source",
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    },
+    "190": {
+      "id": 190,
+      "name": "Daewoo Lanos 1.3",
+      "folder": "v190_zaz_chance_13",
+      "panels": [
+        "PanelDoorFL",
+        "PanelDoorFR",
+        "PanelHood"
+      ],
+      "steering_wheel": false,
+      "lights": [],
+      "implemented": [
+        "wheels_4x_roll_steer",
+        "fixed_calipers(2)",
+        "door_fl",
+        "door_fr",
+        "hood"
+      ],
+      "unsupported_reasons": [
+        "Light materials shared/unnamed in source"
+      ],
+      "validation": "passed_headless",
+      "visual_review": "pending_gpu_capture"
+    }
+  }
+}
