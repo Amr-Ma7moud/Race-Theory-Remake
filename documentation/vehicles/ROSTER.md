@@ -1,6 +1,6 @@
 # Vehicle roster
 
-The 70 selected entries retain their original showroom numbers. Each link identifies the exact model and uploader. Face counts and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) labels come from the Sketchfab listing snapshot. They are not measurements of the converted files. The [download manifest](../../source_assets/vehicles/manifest.json) tracks raw GLBs separately from showroom configurations. Review third-party branding, component licenses and provenance before release.
+The original 70 cars keep their numbers. Entries #189 and #190 use the supplied GLB metadata, with no listing face count recorded. The BMW #189 carries [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Each link identifies the exact model and uploader. For the original 70 cars, face counts and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) labels come from the Sketchfab listing snapshot. They are not measurements of the converted files. The [download manifest](../../source_assets/vehicles/manifest.json) tracks raw GLBs separately from showroom configurations. Review third-party branding, component licenses and provenance before release.
 
 |ID|Sketchfab listing|Creator|Listed faces|Status or configuration|
 |---|---|---|---:|---|
@@ -74,3 +74,5 @@ The 70 selected entries retain their original showroom numbers. Each link identi
 |185|[1967 Ford Mustang Fastback - 4096px²](https://sketchfab.com/3d-models/none-02933292f4d64a52a9bec5923e24b0af)|Mark Peters|505,332|[Definition](../../resources/vehicles/v185_1967_ford_mustang_fastback_4096px2.tres)|
 |186|[dodge challenger srt8](https://sketchfab.com/3d-models/none-2256ee298cb945dd8cdce56140020f02)|amogusstrikesback2|33,325|[Definition](../../resources/vehicles/v186_dodge_challenger_srt8.tres)|
 |188|[Dodge Viper SRT \[Free\]](https://sketchfab.com/3d-models/none-b4234b7970fa464faaecaf637acb0912)|Black Snow|241,142|[Definition](../../resources/vehicles/v188_dodge_viper_srt.tres)|
+|189|[2005 BMW M3 E46 GTR - NFS Most Wanted](https://sketchfab.com/3d-models/2005-bmw-m3-e46-gtr-nfs-most-wanted-2999936a393340c0a389c6bd31961a63)|Ddiaz Design|—|[Definition](../../resources/vehicles/v189_bmw_m3_e46_gtr.tres) · CC-BY-NC-SA-4.0|
+|190|Daewoo Lanos 1.3 · [Zaz Chance 1.3](https://sketchfab.com/3d-models/zaz-chance-13-f6333157a92d49e5b9d063d7dd251c5b)|LanosBeamng|—|[Definition](../../resources/vehicles/v190_zaz_chance_13.tres) · CC-BY-4.0|

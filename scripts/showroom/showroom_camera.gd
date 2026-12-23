@@ -1,5 +1,8 @@
 extends Camera3D
 
+var _yaw := 0.0
+var _pitch := 0.0
+var _zoom := 1.0
 var _bounds := AABB()
 var _rear := false
 
@@ -35,6 +38,13 @@ func focus(vehicle: Node3D) -> bool:
 
 func reverse_view() -> void:
 	_rear = not _rear
+	_reset_orbit()
+
+
+func _reset_orbit() -> void:
+	_yaw = 0.0
+	_pitch = 0.0
+	_zoom = 1.0
 	_frame()
 
 
@@ -55,4 +65,33 @@ func _frame() -> void:
 		var point := axes.transposed() * (_bounds.get_endpoint(i) - target)
 		var extent := maxf(absf(point.x) / half_width, absf(point.y) / half_height)
 		distance = maxf(distance, point.z + maxf(near * 2.0, extent * 1.12))
+	# Keep the orbit radius constant while dragging, even end-on.
+	distance = maxf(distance * _zoom, _bounds.size.length() * 0.5 + near * 2.0)
+	var elevation := asin(axes.z.y)
+	var lowest := asin(clampf((0.12 - target.y) / distance, -1.0, 1.0))
+	_pitch = clampf(_pitch, lowest - elevation, deg_to_rad(89.9) - elevation)
+	axes = axes.rotated(Vector3.UP, _yaw) * Basis(Vector3.RIGHT, -_pitch)
 	global_transform = Transform3D(axes, target + axes.z * distance)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_LEFT:
+		_yaw = wrapf(_yaw - event.relative.x * 0.006, -PI, PI)
+		_pitch += event.relative.y * 0.006
+	elif event is InputEventMouseButton and event.pressed:
+		match event.button_index:
+			MOUSE_BUTTON_LEFT:
+				if not event.double_click:
+					return
+				_reset_orbit()
+				return
+			MOUSE_BUTTON_WHEEL_UP:
+				_zoom = maxf(0.3, _zoom / 1.12)
+			MOUSE_BUTTON_WHEEL_DOWN:
+				_zoom = minf(2.0, _zoom * 1.12)
+			_:
+				return
+	else:
+		return
+	_frame()
+	get_viewport().set_input_as_handled()

@@ -8,7 +8,7 @@ extends Resource
 @export_range(1, 4000) var torque_nm: int
 @export_range(400, 3000) var mass_kg: int
 @export_range(100, 500) var top_speed_kmh: int
-@export_range(1.5, 15, 0.1) var sprint_seconds: float
+@export_range(1, 15, 0.1) var sprint_seconds: float
 @export_range(15, 60, 0.1) var stopping_metres: float
 @export_range(1, 100) var handling: int
 

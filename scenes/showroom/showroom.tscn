@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c4hkbq2fn7wft"]
 
-[ext_resource type="Script" path="res://scripts/showroom/performance_display.gd" id="stats"]
-[ext_resource type="Script" path="res://scripts/showroom/showroom_controller.gd" id="controller"]
-[ext_resource type="Script" path="res://scripts/showroom/showroom_camera.gd" id="camera"]
+[ext_resource type="Script" uid="uid://ctdde8kb7hxi" path="res://scripts/showroom/showroom_camera.gd" id="camera"]
+[ext_resource type="Script" uid="uid://b0ua3yxc2qbxf" path="res://scripts/showroom/showroom_controller.gd" id="controller"]
+[ext_resource type="Script" uid="uid://cvym8gtusdygt" path="res://scripts/showroom/performance_display.gd" id="stats"]
 
 [sub_resource type="ProceduralSkyMaterial" id="daylight"]
 sky_top_color = Color(0.33, 0.52, 0.76, 1)
@@ -17,10 +17,10 @@ sky_material = SubResource("daylight")
 background_mode = 2
 sky = SubResource("sky")
 tonemap_mode = 2
+ssr_enabled = true
 ssao_enabled = true
 ssao_radius = 0.55
 ssao_intensity = 3.0
-ssr_enabled = true
 
 [sub_resource type="StandardMaterial3D" id="floor"]
 albedo_color = Color(0.33, 0.36, 0.39, 1)
@@ -30,36 +30,37 @@ roughness = 0.37
 material = SubResource("floor")
 size = Vector2(160, 160)
 
-[node name="Showroom" type="Node3D"]
+[node name="Showroom" type="Node3D" unique_id=1350718912]
 script = ExtResource("controller")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1949380774]
 environment = SubResource("environment")
 
-[node name="Floor" type="MeshInstance3D" parent="."]
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=530001830]
 mesh = SubResource("plane")
 
-[node name="Key" type="DirectionalLight3D" parent="."]
-rotation_degrees = Vector3(-48, 215, 0)
+[node name="Key" type="DirectionalLight3D" parent="." unique_id=848016333]
+transform = Transform3D(-0.81915206, 0.42625034, -0.3837975, 0, 0.66913056, 0.74314487, 0.5735764, 0.6087487, -0.54811966, 0, 0, 0)
 light_color = Color(1, 0.945, 0.86, 1)
 light_energy = 2.1
+light_angular_distance = 5.0
 shadow_enabled = true
 directional_shadow_max_distance = 18.0
-light_angular_distance = 5.0
 
-[node name="Rim" type="DirectionalLight3D" parent="."]
-rotation_degrees = Vector3(-27, 42, 0)
+[node name="Rim" type="DirectionalLight3D" parent="." unique_id=2050669100]
+transform = Transform3D(0.7431448, -0.30377895, 0.59619975, 0, 0.8910065, 0.4539905, -0.6691306, -0.33738068, 0.66214687, 0, 0, 0)
 light_color = Color(0.77, 0.85, 1, 1)
 light_energy = 1.15
 
-[node name="Camera" type="Camera3D" parent="."]
-script = ExtResource("camera")
-fov = 26.0
+[node name="Camera" type="Camera3D" parent="." unique_id=1496466486]
 current = true
+fov = 26.0
+script = ExtResource("camera")
 
-[node name="Overlay" type="CanvasLayer" parent="."]
+[node name="Overlay" type="CanvasLayer" parent="." unique_id=2080772375]
 
-[node name="Performance" type="Control" parent="Overlay"]
+[node name="Performance" type="Control" parent="Overlay" unique_id=523940974]
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

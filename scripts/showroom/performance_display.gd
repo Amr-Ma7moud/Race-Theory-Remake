@@ -26,8 +26,10 @@ func _draw() -> void:
 	var header := roundi(68 * scale_factor)
 	var score_width := roundi(112 * scale_factor)
 	draw_rect(Rect2(0, 0, size.x, header), INK)
-	draw_rect(Rect2(0, 0, 4, header), ACCENT)
 	var line := "#%03d   /   %s   ·   %d GEARS   ·   %d Nm" % [current.catalog_id, stats.drive, stats.gears, stats.torque_nm]
+	var hint := "   ·   DRAG TO ORBIT   /   SCROLL TO ZOOM"
+	if font.get_string_size(line + hint, HORIZONTAL_ALIGNMENT_LEFT, -1, small).x <= size.x - score_width - pad * 2:
+		line += hint
 	draw_string(font, Vector2(pad, header * 0.35), line, HORIZONTAL_ALIGNMENT_LEFT, -1, small, ACCENT)
 	var available := size.x - score_width - pad * 2
 	var title := current.display_name

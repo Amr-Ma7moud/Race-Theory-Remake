@@ -24,6 +24,32 @@ func _check(condition: bool, message: String) -> void:
 		push_error(message)
 
 
+func _check_orbit(camera: Camera3D, target: Vector3) -> void:
+	var preset := camera.transform
+	var radius := camera.position.distance_to(target)
+	var motion := InputEventMouseMotion.new()
+	motion.relative = Vector2(220, 90)
+	root.push_input(motion)
+	_check(camera.transform == preset, "Hover should not orbit")
+	motion.button_mask = MOUSE_BUTTON_MASK_LEFT
+	root.push_input(motion)
+	_check(camera.position.y > preset.origin.y and absf(camera.basis.x.dot(preset.basis.x)) < 0.99, "Drag to orbit")
+	_check(is_equal_approx(camera.position.distance_to(target), radius), "Constant orbit radius")
+	_check((-camera.basis.z).is_equal_approx(camera.position.direction_to(target)), "Car stays centered")
+	var click := InputEventMouseButton.new()
+	click.pressed = true
+	click.button_index = MOUSE_BUTTON_WHEEL_UP
+	root.push_input(click)
+	_check(camera.position.distance_to(target) < radius, "Scroll to zoom")
+	motion.relative = Vector2(0, -1000)
+	root.push_input(motion)
+	_check(camera.position.y > camera.near, "Camera above floor")
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.double_click = true
+	root.push_input(click)
+	_check(camera.transform.is_equal_approx(preset), "Double-click restores preset")
+
+
 func _run() -> void:
 	room = SHOWROOM.instantiate()
 	var start := OS.get_environment("SHOWROOM_START").to_int()
@@ -32,7 +58,7 @@ func _run() -> void:
 		room.initial_vehicle_id = preload("res://scripts/vehicles/vehicle_catalog.gd").discover()[start].catalog_id
 	root.add_child(room)
 	await process_frame
-	_check(room._entries.size() == 70, "Expected the full 70-car roster")
+	_check(room._entries.size() == 72, "Expected the full 72-car roster")
 	var camera = room.get_node("Camera")
 	_press(KEY_S)
 	_check(not room.get_node("Overlay/Performance").visible, "Hide ratings")
@@ -55,6 +81,8 @@ func _run() -> void:
 		_check(room.find_children("Vehicle*", "Node3D", false, false).size() == 1, "Multiple cars")
 		var box: AABB = camera._bounds
 		print("Vehicle ", id, " ", box)
+		if not previous:
+			_check_orbit(camera, box.get_center())
 		var bottom := box.position.y
 		# Rotated local bounding boxes can extend below the actual tire vertices.
 		if absf(bottom) > 0.005:

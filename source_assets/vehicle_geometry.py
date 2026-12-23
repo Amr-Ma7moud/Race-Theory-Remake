@@ -6,14 +6,16 @@ from scipy.sparse.csgraph import connected_components
 from glb_source import ROOT
 
 
-def islands(x, t):
-    _, inv = np.unique(np.round(x, 5), axis=0, return_inverse=True)
-    inv = inv.ravel()
-    f = inv[t]
+def islands(x, t, *, weld=True):
+    # Preserve distinct indices where closed panels touch the frame.
+    f = t
+    if weld:
+        _, inv = np.unique(np.round(x, 5), axis=0, return_inverse=True)
+        f = inv.ravel()[t]
     _, labels = connected_components(
         coo_matrix(
             (np.ones(f.size, dtype="B"), (f.ravel(), np.roll(f, 1, 1).ravel())),
-            shape=(inv.max() + 1,) * 2,
+            shape=(int(f.max()) + 1,) * 2,
         ),
         directed=False,
     )

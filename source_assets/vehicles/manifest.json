@@ -678,5 +678,25 @@
     "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
     "source": "https://sketchfab.com/3d-models/dodge-viper-srt-free-b4234b7970fa464faaecaf637acb0912",
     "title": "Dodge Viper SRT [Free]"
+  },
+  {
+    "id": "189",
+    "file": "v189.glb",
+    "bytes": 5911848,
+    "sha256": "21e329cb71cd9d57b90000950464dce403893146796e18f5b405f7089b0943cb",
+    "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+    "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+    "source": "https://sketchfab.com/3d-models/2005-bmw-m3-e46-gtr-nfs-most-wanted-2999936a393340c0a389c6bd31961a63",
+    "title": "2005 BMW M3 E46 GTR - NFS Most Wanted"
+  },
+  {
+    "id": "190",
+    "file": "v190.glb",
+    "bytes": 10342524,
+    "sha256": "d8ba4aea724fdafed04eea9f328b234f61b62ffb55101adbf8287783cfc533c7",
+    "author": "LanosBeamng (https://sketchfab.com/LanosBeamng)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/zaz-chance-13-f6333157a92d49e5b9d063d7dd251c5b",
+    "title": "Zaz Chance 1.3"
   }
 ]

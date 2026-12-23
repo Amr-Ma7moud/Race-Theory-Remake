@@ -22,7 +22,8 @@ def inspect(path, number, uid):
             raise ValueError('invalid GLB header')
         model = json.loads(stream.read(length))
         meta = model['asset']['extras']
-        if not meta['source'].endswith(uid) or not meta['license'].startswith('CC-BY-4.0 '):
+        expected = 'CC-BY-NC-SA-4.0 ' if number == '189' else 'CC-BY-4.0 '
+        if not meta['source'].endswith(uid) or not meta['license'].startswith(expected):
             raise ValueError('listing or license mismatch')
         binary, tag = struct.unpack('<I4s', stream.read(8))
         if (tag != b'BIN\0' or binary + length + 28 != size or binary < model['buffers'][0]['byteLength']

@@ -41,6 +41,6 @@ func _run() -> void:
 		print("PASS ", entry.catalog_id)
 		car.free()
 		checked += 1
-	assert(checked == (selected.size() if selected else 70))
+	assert(checked == (selected.size() if selected else 72))
 	print("Verified ", checked, " cars")
 	quit()

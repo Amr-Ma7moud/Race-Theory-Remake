@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="VehicleDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_definition.gd" id="definition"]
+[ext_resource type="Script" path="res://scripts/vehicles/vehicle_stats.gd" id="tuning"]
+
+[sub_resource type="Resource" id="performance"]
+script = ExtResource("tuning")
+drive = "RWD"
+gears = 6
+power_hp = 1650
+torque_nm = 1550
+mass_kg = 1120
+top_speed_kmh = 448
+sprint_seconds = 1.9
+stopping_metres = 20
+handling = 99
+
+[resource]
+script = ExtResource("definition")
+catalog_id = 189
+display_name = "BMW M3 GTR E46 (2005)"
+model_path = "res://assets/vehicles/v189_bmw_m3_e46_gtr/model.glb"
+stats = SubResource("performance")

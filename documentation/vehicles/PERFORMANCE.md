@@ -1,6 +1,6 @@
 # Vehicle performance rankings
 
-The 1994 Toyota Supra MK IV (#069) leads all four rated categories. The 1987 Supra Turbo (#085) has separate tuning. No BMW M3 GTR is installed. The BMW M3 GT2 (#097) is a different model. The two BMW 320i STW liveries share the same performance.
+The 1994 Toyota Supra MK IV (#069) leads all four rated categories. The 1987 Supra Turbo (#085) has separate tuning. The BMW M3 GTR E46 (#189) ranks second overall at 94. The BMW M3 GT2 (#097) is a different model. The two BMW 320i STW liveries share the same performance.
 
 These are fictional game-balance targets. A driving simulation has yet to apply or measure them. Sprint time covers 0–100 km/h. Stopping distance covers 100–0 km/h. Handling measures cornering on a 100-point scale.
 
@@ -20,6 +20,7 @@ Press **S** in the showroom to hide or restore the overlay. Run `godot --headles
 | ID | Car | Rating | Drive | Gears | hp | Nm | kg | km/h | Sprint (s) | Stop (m) | Handling |
 |---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | 069 | Toyota Supra MK IV (1994) | 100 | RWD | 6 | 2500 | 2600 | 1250 | 500 | 1.5 | 18.0 | 100 |
+| 189 | BMW M3 GTR E46 (2005) | 94 | RWD | 6 | 1650 | 1550 | 1120 | 448 | 1.9 | 20.0 | 99 |
 | 159 | Formula 1 Genérico 2 | 89 | RWD | 8 | 1050 | 810 | 798 | 371 | 2.1 | 19.0 | 99 |
 | 027 | Kralzfiller Oxeontrocollecto XSR Oprettòrium | 86 | AWD | 7 | 1040 | 910 | 1090 | 386 | 2.2 | 23.0 | 96 |
 | 128 | Bugatti Tourbillon 2024 | 85 | AWD | 8 | 1840 | 1820 | 1960 | 455 | 2.0 | 28.0 | 88 |
@@ -89,3 +90,4 @@ Press **S** in the showroom to hide or restore the overlay. Run `godot --headles
 | 185 | 1967 Ford Mustang Fastback - 4096px² | 40 | RWD | 4 | 355 | 485 | 1370 | 239 | 5.9 | 42.0 | 53 |
 | 058 | 1976 Volkswagen Golf GTI Mk1 | 37 | FWD | 5 | 138 | 176 | 825 | 202 | 7.6 | 41.0 | 67 |
 | 180 | 1965 Ford Mustang | 35 | RWD | 4 | 285 | 395 | 1300 | 223 | 6.5 | 43.0 | 48 |
+| 190 | Daewoo Lanos 1.3 | 21 | FWD | 5 | 82 | 115 | 1050 | 168 | 13.5 | 44.0 | 49 |
