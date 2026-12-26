@@ -135,78 +135,130 @@ buffer = PackedFloat32Array(-2.35162,0.00000,0.27799,554.88779,0.00000,3.79669,0
 [node name="Cell0" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("s0")
 material_override = ExtResource("mat")
+visibility_range_end = 850.0
+visibility_range_end_margin = 20.0
 [node name="Cell1" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("s1")
 material_override = ExtResource("mat")
+visibility_range_end = 850.0
+visibility_range_end_margin = 20.0
 [node name="Cell2" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("s2")
 material_override = ExtResource("mat")
+visibility_range_end = 850.0
+visibility_range_end_margin = 20.0
 [node name="Cell3" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("s3")
 material_override = ExtResource("mat")
+visibility_range_end = 850.0
+visibility_range_end_margin = 20.0
 [node name="Cell4" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("s4")
 material_override = ExtResource("mat")
+visibility_range_end = 850.0
+visibility_range_end_margin = 20.0
 [node name="Cell5" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("s5")
 material_override = ExtResource("mat")
+visibility_range_end = 850.0
+visibility_range_end_margin = 20.0
 [node name="Cell6" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("s6")
 material_override = ExtResource("mat")
+visibility_range_end = 850.0
+visibility_range_end_margin = 20.0
 [node name="Cell7" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("s7")
 material_override = ExtResource("mat")
+visibility_range_end = 850.0
+visibility_range_end_margin = 20.0
 [node name="Cell8" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("s8")
 material_override = ExtResource("mat")
+visibility_range_end = 850.0
+visibility_range_end_margin = 20.0
 [node name="Cell9" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("s9")
 material_override = ExtResource("mat")
+visibility_range_end = 850.0
+visibility_range_end_margin = 20.0
 [node name="Cell10" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("s10")
 material_override = ExtResource("mat")
+visibility_range_end = 850.0
+visibility_range_end_margin = 20.0
 [node name="Cell11" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("s11")
 material_override = ExtResource("mat")
+visibility_range_end = 850.0
+visibility_range_end_margin = 20.0
 [node name="Cell12" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("s12")
 material_override = ExtResource("mat")
+visibility_range_end = 850.0
+visibility_range_end_margin = 20.0
 [node name="Cell13" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("s13")
 material_override = ExtResource("mat")
+visibility_range_end = 850.0
+visibility_range_end_margin = 20.0
 [node name="Cell14" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("s14")
 material_override = ExtResource("mat")
+visibility_range_end = 850.0
+visibility_range_end_margin = 20.0
 [node name="Cell15" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("s15")
 material_override = ExtResource("mat")
+visibility_range_end = 850.0
+visibility_range_end_margin = 20.0
 [node name="Cell16" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("s16")
 material_override = ExtResource("mat")
+visibility_range_end = 850.0
+visibility_range_end_margin = 20.0
 [node name="Cell17" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("s17")
 material_override = ExtResource("mat")
+visibility_range_end = 850.0
+visibility_range_end_margin = 20.0
 [node name="Cell18" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("s18")
 material_override = ExtResource("mat")
+visibility_range_end = 850.0
+visibility_range_end_margin = 20.0
 [node name="Cell19" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("s19")
 material_override = ExtResource("mat")
+visibility_range_end = 850.0
+visibility_range_end_margin = 20.0
 [node name="Cell20" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("s20")
 material_override = ExtResource("mat")
+visibility_range_end = 850.0
+visibility_range_end_margin = 20.0
 [node name="Cell21" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("s21")
 material_override = ExtResource("mat")
+visibility_range_end = 850.0
+visibility_range_end_margin = 20.0
 [node name="Cell22" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("s22")
 material_override = ExtResource("mat")
+visibility_range_end = 850.0
+visibility_range_end_margin = 20.0
 [node name="Cell23" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("s23")
 material_override = ExtResource("mat")
+visibility_range_end = 850.0
+visibility_range_end_margin = 20.0
 [node name="Cell24" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("s24")
 material_override = ExtResource("mat")
+visibility_range_end = 850.0
+visibility_range_end_margin = 20.0
 [node name="Cell25" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("s25")
 material_override = ExtResource("mat")
+visibility_range_end = 850.0
+visibility_range_end_margin = 20.0

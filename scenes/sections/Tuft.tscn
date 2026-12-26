@@ -101,94 +101,94 @@ buffer = PackedFloat32Array(-0.45989,0.00000,-0.50090,500.04322,0.00000,0.45063,
 multimesh = SubResource("Olive0")
 material_override = ExtResource("aOlive")
 cast_shadow = 0
-visibility_range_end = 370.0
+visibility_range_end = 180.0
 [node name="Olive1" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("Olive1")
 material_override = ExtResource("aOlive")
 cast_shadow = 0
-visibility_range_end = 370.0
+visibility_range_end = 180.0
 [node name="Olive2" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("Olive2")
 material_override = ExtResource("aOlive")
 cast_shadow = 0
-visibility_range_end = 370.0
+visibility_range_end = 180.0
 [node name="Olive3" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("Olive3")
 material_override = ExtResource("aOlive")
 cast_shadow = 0
-visibility_range_end = 370.0
+visibility_range_end = 180.0
 [node name="Olive4" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("Olive4")
 material_override = ExtResource("aOlive")
 cast_shadow = 0
-visibility_range_end = 370.0
+visibility_range_end = 180.0
 [node name="Olive5" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("Olive5")
 material_override = ExtResource("aOlive")
 cast_shadow = 0
-visibility_range_end = 370.0
+visibility_range_end = 180.0
 [node name="Olive6" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("Olive6")
 material_override = ExtResource("aOlive")
 cast_shadow = 0
-visibility_range_end = 370.0
+visibility_range_end = 180.0
 [node name="Olive7" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("Olive7")
 material_override = ExtResource("aOlive")
 cast_shadow = 0
-visibility_range_end = 370.0
+visibility_range_end = 180.0
 [node name="Olive8" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("Olive8")
 material_override = ExtResource("aOlive")
 cast_shadow = 0
-visibility_range_end = 370.0
+visibility_range_end = 180.0
 [node name="Olive9" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("Olive9")
 material_override = ExtResource("aOlive")
 cast_shadow = 0
-visibility_range_end = 370.0
+visibility_range_end = 180.0
 [node name="Olive10" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("Olive10")
 material_override = ExtResource("aOlive")
 cast_shadow = 0
-visibility_range_end = 370.0
+visibility_range_end = 180.0
 [node name="Olive11" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("Olive11")
 material_override = ExtResource("aOlive")
 cast_shadow = 0
-visibility_range_end = 370.0
+visibility_range_end = 180.0
 [node name="Olive12" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("Olive12")
 material_override = ExtResource("aOlive")
 cast_shadow = 0
-visibility_range_end = 370.0
+visibility_range_end = 180.0
 [node name="Olive13" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("Olive13")
 material_override = ExtResource("aOlive")
 cast_shadow = 0
-visibility_range_end = 370.0
+visibility_range_end = 180.0
 [node name="Olive14" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("Olive14")
 material_override = ExtResource("aOlive")
 cast_shadow = 0
-visibility_range_end = 370.0
+visibility_range_end = 180.0
 [node name="Olive15" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("Olive15")
 material_override = ExtResource("aOlive")
 cast_shadow = 0
-visibility_range_end = 370.0
+visibility_range_end = 180.0
 [node name="Olive16" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("Olive16")
 material_override = ExtResource("aOlive")
 cast_shadow = 0
-visibility_range_end = 370.0
+visibility_range_end = 180.0
 [node name="Olive17" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("Olive17")
 material_override = ExtResource("aOlive")
 cast_shadow = 0
-visibility_range_end = 370.0
+visibility_range_end = 180.0
 [node name="Olive18" type="MultiMeshInstance3D" parent="."]
 multimesh = SubResource("Olive18")
 material_override = ExtResource("aOlive")
 cast_shadow = 0
-visibility_range_end = 370.0
+visibility_range_end = 180.0

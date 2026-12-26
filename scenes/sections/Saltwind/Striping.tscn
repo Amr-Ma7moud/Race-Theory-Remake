@@ -5,8 +5,10 @@
 [ext_resource type="Material" path="res://assets/materials/Rubber.tres" id="aRubber"]
 [node name="Striping" type="Node3D"]
 [node name="Paint" type="MeshInstance3D" parent="."]
+cast_shadow = 0
 mesh = ExtResource("mPaint")
 material_override = ExtResource("aPaint")
 [node name="Rubber" type="MeshInstance3D" parent="."]
+cast_shadow = 0
 mesh = ExtResource("mRubber")
 material_override = ExtResource("aRubber")
