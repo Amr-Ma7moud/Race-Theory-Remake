@@ -3,6 +3,10 @@ extends Node3D
 const Definition = preload("res://scripts/vehicles/vehicle_definition.gd")
 const Panels = preload("res://scripts/vehicles/components/panel_motion.gd")
 const Wheel = preload("res://scripts/vehicles/components/wheel_assembly.gd")
+const STEER_PROFILES_PATH := "res://resources/vehicles/steering_profiles.json"
+
+static var _steer_profiles_cache: Dictionary = {}
+static var _steer_profiles_loaded := false
 const CORNERS := ["FL", "FR", "RL", "RR"]
 
 var definition: Definition
@@ -27,7 +31,7 @@ func attach_visual(visual: Node3D) -> void:
 		_steer_rest_basis = steering_wheel.basis
 	var rotors: Array[MeshInstance3D] = []
 	for child in visual.find_children("*", "MeshInstance3D", true, false):
-		if child.name.begins_with("Body"):
+		if child.name.begins_with("Body") or child.name.begins_with("Panel"):
 			var box: AABB = visual.transform * child.transform * child.get_aabb()
 			body_bounds = body_bounds.merge(box) if body_bounds.has_surface() else box
 	for corner in CORNERS:
@@ -52,9 +56,21 @@ func attach_visual(visual: Node3D) -> void:
 		wheels.append(wheel)
 
 
+func _get_steer_tilt(vehicle_id: int) -> float:
+	if not _steer_profiles_loaded:
+		_steer_profiles_loaded = true
+		if FileAccess.file_exists(STEER_PROFILES_PATH):
+			var parsed = JSON.parse_string(FileAccess.get_file_as_string(STEER_PROFILES_PATH))
+			if parsed is Dictionary:
+				_steer_profiles_cache = parsed
+	return float(_steer_profiles_cache.get(str(vehicle_id), 0.0))
+
+
 func pose_steering(angle_rad: float) -> void:
 	if steering_wheel:
-		steering_wheel.basis = _steer_rest_basis * Basis(Vector3.BACK, -angle_rad * 4.5)
+		var tilt := _get_steer_tilt(definition.catalog_id)
+		var axis := Vector3.BACK.rotated(Vector3.RIGHT, -deg_to_rad(tilt))
+		steering_wheel.basis = _steer_rest_basis * Basis(axis, -angle_rad * 4.5)
 
 
 func create_body_proxy() -> CollisionShape3D:
@@ -66,4 +82,20 @@ func create_body_proxy() -> CollisionShape3D:
 	var proxy := CollisionShape3D.new()
 	proxy.shape = shape
 	proxy.position = body_bounds.get_center()
+	return proxy
+
+
+func create_body_hull() -> CollisionShape3D:
+	var path := "res://resources/vehicles/hulls/v%03d.tres" % definition.catalog_id
+	if not ResourceLoader.exists(path):
+		return null
+	var hull := load(path) as ConvexPolygonShape3D
+	if not hull:
+		return null
+	var points := definition.visual_transform * hull.points
+	var shape := ConvexPolygonShape3D.new()
+	shape.points = points
+	shape.margin = hull.margin
+	var proxy := CollisionShape3D.new()
+	proxy.shape = shape
 	return proxy

@@ -609,6 +609,48 @@
         "metallicFactor": 0.26,
         "roughnessFactor": 0.13
       }
+    },
+    "hinges": {
+      "PanelDoorFL": {
+        "nodes": [
+          40,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        "pivot": [
+          -0.79,
+          0.58,
+          -0.66
+        ],
+        "degrees": [
+          0,
+          -52,
+          0
+        ]
+      },
+      "PanelDoorFR": {
+        "nodes": [
+          47,
+          48,
+          49,
+          50,
+          51,
+          52
+        ],
+        "pivot": [
+          0.79,
+          0.58,
+          -0.66
+        ],
+        "degrees": [
+          0,
+          52,
+          0
+        ]
+      }
     }
   },
   "69": {
@@ -1608,6 +1650,24 @@
   },
   "126": {
     "folder": "v126_koenigsegg_one_1",
+    "smooth_finish": [
+      "material_5"
+    ],
+    "opaque": [
+      "material_5"
+    ],
+    "finishes": {
+      "material_5": {
+        "baseColorFactor": [
+          0.035,
+          0.038,
+          0.045,
+          1.0
+        ],
+        "metallicFactor": 0.42,
+        "roughnessFactor": 0.36
+      }
+    },
     "length_m": 4.5,
     "forward": "+Z"
   },

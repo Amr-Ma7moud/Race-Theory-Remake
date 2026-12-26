@@ -208,6 +208,9 @@ def convert(source, profile, out):
         override = profile.get("finishes", {}).get(mat.get("name"))
         if override:
             mat.setdefault("pbrMetallicRoughness", {}).update(override)
+        if mat.get("name") in profile.get("smooth_finish", []):
+            mat.pop("normalTexture", None)
+            mat.get("extensions", {}).pop("KHR_materials_clearcoat", None)
         if mat.get("name") in profile.get("opaque", []):
             mat["alphaMode"] = "OPAQUE"
             mat.pop("emissiveTexture", None)

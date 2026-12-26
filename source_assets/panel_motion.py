@@ -45,7 +45,7 @@ def extract(source, profile):
     return parts, tracks
 
 
-def normalize(source, profile, tracks, rotation, origin, scale):
+def hinge_motion(profile):
     result = {}
     # Authored pivots use the final metre-scale frame. Ease open and back.
     for name, hinge in profile.get("hinges", {}).items():
@@ -64,6 +64,11 @@ def normalize(source, profile, tracks, rotation, origin, scale):
             positions = pivot[None, :] + amount[:, None] * offset[None, :]
             channels.append(dict(path="translation", times=times.tolist(), values=positions.tolist()))
         result[name] = dict(pivot=hinge["pivot"], channels=channels)
+    return result
+
+
+def normalize(source, profile, tracks, rotation, origin, scale):
+    result = hinge_motion(profile)
     if not tracks:
         return result
     clip = source.model["animations"][0]

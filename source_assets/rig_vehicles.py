@@ -2,6 +2,7 @@
 
 import argparse, json, struct
 import numpy as np
+import vehicle_islands as components
 from glb_source import ROOT, Source
 from vehicle_geometry import islands, model, candidates
 from scipy.spatial.transform import Rotation
@@ -10,6 +11,8 @@ CORNERS = ("FL", "FR", "RL", "RR")
 
 
 def split(source, anchors, number):
+    pivots = components.pivots(source.model, number)
+    use_unweld = components.has_unweld_rules(number)
     parts = {"Body": []}
     for i, p, m, x in source.walk():
         t = source.acc(p["indices"]).reshape(-1, 3)
@@ -26,7 +29,9 @@ def split(source, anchors, number):
             attr["POSITION"] = x - pivot
             parts.setdefault(node_name, []).append((mat, t.ravel(), attr))
             continue
-        name = source.model["materials"][mat]["name"].lower()
+        mname = source.model["materials"][mat]["name"]
+        name = mname.lower()
+        lenses = components.lamp_materials(source.model, number, mat)
         bins = {}
         for g, lo, hi in islands(x, t):
             c = (hi + lo) / 2
@@ -45,11 +50,15 @@ def split(source, anchors, number):
                     fixed = (
                         mat == 22
                         if number == 101
-                        else "caliper" in name
-                        or "calliper" in name
+                        else "caliper" in name or "calliper" in name
                         # ZAZ front calipers share the black tire material.
-                        or (number == 190 and mat == 6 and key.startswith("F")
-                            and len(g) == 28 and abs(c[0]) < 0.76)
+                        or (
+                            number == 190
+                            and mat == 6
+                            and key.startswith("F")
+                            and len(g) == 28
+                            and abs(c[0]) < 0.76
+                        )
                         or (number, mat) in [(58, 22), (123, 9)]
                         or (
                             "brake" in name
@@ -57,18 +66,101 @@ def split(source, anchors, number):
                         )
                     )
                     part = ("Carrier" if fixed else "Spin") + key
-            bins.setdefault(part, []).append(g)
-        for part, groups in bins.items():
+            surface = mat
+            if part == "Body":
+                part = components.moving_part(
+                    number, mname, len(g), lo, hi, unweld_only=False
+                )
+                matched_lamp = components.match_lamp(
+                    number, mname, len(g), lo, hi, lenses, unweld_only=False
+                )
+                if matched_lamp is not None:
+                    surface = matched_lamp
+            bins.setdefault((part, surface), []).append(g)
+        if use_unweld:
+            for (bpart, bsurf), bgroups in list(bins.items()):
+                if bpart != "Body" or bsurf != mat:
+                    continue
+                body_faces = np.concatenate(bgroups)
+                del bins[(bpart, bsurf)]
+                for sub_g, lo, hi in islands(x, t[body_faces], weld=False):
+                    g = body_faces[sub_g]
+                    sub_part = components.moving_part(
+                        number, mname, len(g), lo, hi, unweld_only=True
+                    )
+                    sub_surf = mat
+                    matched_lamp = components.match_lamp(
+                        number, mname, len(g), lo, hi, lenses, unweld_only=True
+                    )
+                    if matched_lamp is not None:
+                        sub_surf = matched_lamp
+                    bins.setdefault((sub_part, sub_surf), []).append(g)
+        for (part, surface), groups in bins.items():
             indices, tri = np.unique(t[np.concatenate(groups)], return_inverse=True)
             values = {k: v[indices] for k, v in attr.items()}
-            if part != "Body":
+            if part in pivots:
+                values["POSITION"] = values["POSITION"] - pivots[part]
+            elif part != "Body":
                 values["POSITION"] = values["POSITION"] - anchors[part[-2:]][0]
-            parts.setdefault(part, []).append((mat, tri.ravel(), values))
+            parts.setdefault(part, []).append((surface, tri.ravel(), values))
+    for part in pivots:
+        expected = components.expected_tris(number, part)
+        actual = sum(len(t) // 3 for _, t, _ in parts.get(part, []))
+        if expected is not None and actual != expected:
+            raise ValueError(
+                f"{number} {part}: expected {expected} triangles, found {actual}"
+            )
+        if actual == 0:
+            raise ValueError(f"{number} {part}: found 0 triangles")
     return parts
+
+
+def _extract_body_islands(source, number, mat, x, t, attr, pivots, use_unweld):
+    mname = source.model["materials"][mat]["name"]
+    lenses = components.lamp_materials(source.model, number, mat)
+    bins = {}
+    for g, lo, hi in islands(x, t):
+        part = components.moving_part(number, mname, len(g), lo, hi, unweld_only=False)
+        surface = mat
+        matched = components.match_lamp(
+            number, mname, len(g), lo, hi, lenses, unweld_only=False
+        )
+        if matched is not None:
+            surface = matched
+        bins.setdefault((part, surface), []).append(g)
+    if use_unweld:
+        for (bpart, bsurf), bgroups in list(bins.items()):
+            if bpart != "Body" or bsurf != mat:
+                continue
+            body_faces = np.concatenate(bgroups)
+            del bins[(bpart, bsurf)]
+            for sub_g, lo, hi in islands(x, t[body_faces], weld=False):
+                g = body_faces[sub_g]
+                sub_part = components.moving_part(
+                    number, mname, len(g), lo, hi, unweld_only=True
+                )
+                sub_surf = mat
+                matched = components.match_lamp(
+                    number, mname, len(g), lo, hi, lenses, unweld_only=True
+                )
+                if matched is not None:
+                    sub_surf = matched
+                bins.setdefault((sub_part, sub_surf), []).append(g)
+    out = []
+    for (part, surface), groups in bins.items():
+        indices, tri = np.unique(t[np.concatenate(groups)], return_inverse=True)
+        values = {k: v[indices] for k, v in attr.items()}
+        if part in pivots:
+            values["POSITION"] = values["POSITION"] - pivots[part]
+        out.append((part, surface, tri.ravel(), values))
+    return out
 
 
 def from_blender(source, number):
     # These creator exports face +Z. Keep their existing vehicle definition transforms.
+    pivots = components.pivots(source.model, number)
+    use_unweld = components.has_unweld_rules(number)
+    has_lamps = bool(components.rules_for(number).get("lamps"))
     parts = {"Body": []}
     anchors = {}
     for i, p, m, x in source.walk():
@@ -92,9 +184,14 @@ def from_blender(source, number):
                 d[k] = source.acc(v) @ np.linalg.inv(m[:3, :3])
             elif k.startswith(("TEXCOORD", "COLOR")):
                 d[k] = source.acc(v)
-        parts.setdefault(part, []).append(
-            (p["material"], source.acc(p["indices"]).ravel(), d)
-        )
+        tri = source.acc(p["indices"]).ravel()
+        if i == 0 and (pivots or has_lamps):
+            for subpart, surf, sub_t, sub_d in _extract_body_islands(
+                source, number, p["material"], x, tri.reshape(-1, 3), d, pivots, use_unweld
+            ):
+                parts.setdefault(subpart, []).append((surf, sub_t, sub_d))
+        else:
+            parts.setdefault(part, []).append((p["material"], tri, d))
     return anchors, parts
 
 
@@ -227,13 +324,16 @@ def build(number, normalized=None):
     )
     pack(src, parts, anchors, path)
     side = path.with_suffix(".glb.import")
+    text = side.read_text()
     if src.model.get("animations"):
-        side.write_text(
-            side.read_text().replace("animation/import=false", "animation/import=true")
-        )
-    side.write_text(
-        side.read_text().replace("generate_lods=false", "generate_lods=true")
+        text = text.replace("animation/import=false", "animation/import=true")
+    else:
+        text = text.replace("animation/import=true", "animation/import=false")
+    text = (
+        text.replace("generate_lods=false", "generate_lods=true")
+        .replace("create_shadow_meshes=false", "create_shadow_meshes=true")
     )
+    side.write_text(text)
 
 
 if __name__ == "__main__":

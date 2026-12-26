@@ -39,7 +39,7 @@ static func _matches_any(mat_name: String, patterns: Array) -> bool:
 		if p.ends_with("*"):
 			if lower.begins_with(p.substr(0, p.length() - 1)):
 				return true
-		elif lower == p or lower.contains(p):
+		elif lower == p:
 			return true
 	return false
 
@@ -55,8 +55,8 @@ func bind(player: AnimationPlayer, vehicle_root: Node3D = null, vehicle_id: int 
 
 	var root_search: Node = vehicle_root if vehicle_root else (_player.get_parent() if _player else null)
 	var profile := _get_light_profile(vehicle_id)
-	var head_pats: Array = profile.get("headlights", ["TOYOTA_SUPRA_MAIN_LIGHT"])
-	var sig_pats: Array = profile.get("indicators", ["TOYOTA_SUPRA_TURNSIGNAL_*"])
+	var head_pats: Array = profile.get("headlights", [])
+	var sig_pats: Array = profile.get("indicators", [])
 	var tail_pats: Array = profile.get("taillights", [])
 	var brake_pats: Array = profile.get("brake_lights", [])
 
@@ -111,6 +111,13 @@ func sample(fraction: float) -> void:
 	_fraction = clampf(fraction, 0.0, 1.0)
 	if _player and _player.has_animation("Showcase"):
 		_player.seek(_duration * _fraction, true)
+	if is_zero_approx(_fraction):
+		for lamp in _lamp_rest:
+			var original: Dictionary = _lamp_rest[lamp]
+			lamp.emission = original.color
+			lamp.emission_enabled = original.enabled
+			lamp.emission_energy_multiplier = original.energy
+		return
 	# Two indicator pulses while folding, then hold running/tail/brake lights.
 	for lamp in _signals:
 		var rest: Dictionary = _lamp_rest[lamp]
@@ -118,7 +125,7 @@ func sample(fraction: float) -> void:
 		if _fraction > 0.001 and _fraction < 0.999 and not rest["enabled"]:
 			lamp.emission_enabled = true
 			lamp.emission = Color(1.0, 0.55, 0.05)
-		elif not rest["enabled"] and _fraction <= 0.001:
+		elif not rest["enabled"]:
 			lamp.emission_enabled = false
 		lamp.emission_energy_multiplier = rest["energy"] + 20.0 * pulse
 	for lamp in _lamps:
