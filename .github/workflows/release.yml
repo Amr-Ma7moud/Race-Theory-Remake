@@ -1,0 +1,119 @@
+name: Build and Publish Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to create or update"
+        required: false
+        default: "latest"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  GODOT_RELEASE: 4.7.2-stable
+  TEMPLATE_DIR: 4.7.2.stable
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Free unused runner disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h
+
+      - name: Install Godot and release export templates
+        run: |
+          set -euo pipefail
+          BASE_URL="https://github.com/godotengine/godot-builds/releases/download/${GODOT_RELEASE}"
+          GODOT_ZIP="Godot_v${GODOT_RELEASE}_linux.x86_64.zip"
+          TEMPLATES_TPZ="Godot_v${GODOT_RELEASE}_export_templates.tpz"
+          INSTALL_DIR="${HOME}/.local/share/godot/export_templates/${TEMPLATE_DIR}"
+
+          curl -fSL --retry 3 -o "/tmp/${GODOT_ZIP}" "${BASE_URL}/${GODOT_ZIP}"
+          unzip -q "/tmp/${GODOT_ZIP}" -d /tmp/godot
+          sudo mv "/tmp/godot/Godot_v${GODOT_RELEASE}_linux.x86_64" /usr/local/bin/godot
+          sudo chmod +x /usr/local/bin/godot
+          rm -rf "/tmp/${GODOT_ZIP}" /tmp/godot
+
+          mkdir -p "${INSTALL_DIR}"
+          curl -fSL --retry 3 -o "/tmp/${TEMPLATES_TPZ}" "${BASE_URL}/${TEMPLATES_TPZ}"
+          unzip -q -j "/tmp/${TEMPLATES_TPZ}" \
+            "templates/version.txt" \
+            "templates/linux_release.x86_64" \
+            "templates/windows_release_x86_64.exe" \
+            "templates/windows_release_x86_64_console.exe" \
+            -d "${INSTALL_DIR}"
+          chmod +x "${INSTALL_DIR}/linux_release.x86_64"
+          rm -f "/tmp/${TEMPLATES_TPZ}"
+
+          godot --version
+          ls -lh "${INSTALL_DIR}"
+
+      - name: Import project resources
+        run: godot --headless --import
+
+      - name: Export Linux release
+        run: |
+          set -euo pipefail
+          mkdir -p build/linux
+          godot --headless --export-release "Linux" build/linux/RaceTheory.x86_64
+          godot --headless --main-pack build/linux/RaceTheory.pck --script res://tests/export_assets.gd
+          cp documentation/phase7/CREDITS.md build/linux/CREDITS.md
+          chmod +x build/linux/RaceTheory.x86_64
+          (cd build/linux && zip -1 -r ../RaceTheory-linux-x86_64.zip .)
+          rm -rf build/linux
+          ls -lh build/RaceTheory-linux-x86_64.zip
+
+      - name: Export Windows release
+        run: |
+          set -euo pipefail
+          mkdir -p build/windows
+          godot --headless --export-release "Windows Desktop" build/windows/RaceTheory.exe
+          cp documentation/phase7/CREDITS.md build/windows/CREDITS.md
+          (cd build/windows && zip -1 -r ../RaceTheory-windows-x86_64.zip .)
+          rm -rf build/windows
+          ls -lh build/RaceTheory-windows-x86_64.zip
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
+            RELEASE_TAG="${INPUT_TAG:-latest}"
+          else
+            RELEASE_TAG="${GITHUB_REF_NAME}"
+          fi
+          if gh release view "${RELEASE_TAG}" >/dev/null 2>&1; then
+            gh release upload "${RELEASE_TAG}" \
+              build/RaceTheory-linux-x86_64.zip \
+              build/RaceTheory-windows-x86_64.zip \
+              --clobber
+          else
+            gh release create "${RELEASE_TAG}" \
+              build/RaceTheory-linux-x86_64.zip \
+              build/RaceTheory-windows-x86_64.zip \
+              --target "${GITHUB_SHA}" \
+              --title "Race Theory ${RELEASE_TAG}" \
+              --generate-notes \
+              --latest
+          fi
