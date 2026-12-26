@@ -13,9 +13,13 @@ var _elapsed := 0.0
 
 
 func _ready() -> void:
+	$Overlay/Performance.action_requested.connect(_action)
+	var target_id := initial_vehicle_id
+	if target_id <= 0 and GameSession.selected_vehicle_id > 0:
+		target_id = GameSession.selected_vehicle_id
 	var start := 0
 	for i in _entries.size():
-		if _entries[i].catalog_id == initial_vehicle_id:
+		if _entries[i].catalog_id == target_id:
 			start = i
 			break
 	_select(start, 1)
@@ -39,7 +43,8 @@ func _select(start: int, step: int) -> void:
 		if _vehicle:
 			_vehicle.free()
 		_vehicle = next
-		$Overlay/Performance.show_entry(entry)
+		$Overlay/Performance.show_entry(entry, i, _entries.size())
+		$Overlay/Performance.set_panels(false)
 		_index = i
 		print("Showroom #%03d · %s" % [entry.catalog_id, entry.display_name])
 		return
@@ -48,7 +53,17 @@ func _select(start: int, step: int) -> void:
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed or event.echo:
 		return
-	match event.keycode:
+	_action(event.keycode)
+
+
+func _action(key: Key) -> void:
+	match key:
+		KEY_ESCAPE, KEY_ENTER, KEY_KP_ENTER:
+			if key != KEY_ESCAPE and _vehicle:
+				GameSession.selected_vehicle_id = _vehicle.definition.catalog_id
+			get_viewport().set_input_as_handled()
+			get_node("/root/LoadingScreen").load_main_menu()
+			return
 		KEY_S:
 			$Overlay/Performance.visible = not $Overlay/Performance.visible
 		KEY_LEFT:
@@ -58,8 +73,10 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		KEY_P:
 			if _vehicle and _vehicle.panels:
 				_vehicle.panels.toggle()
+				$Overlay/Performance.set_panels(_vehicle.panels._target > 0)
 		KEY_W:
 			_preview = not _preview
+			$Overlay/Performance.set_wheels(_preview)
 			_elapsed = 0.0
 			if _vehicle:
 				for wheel in _vehicle.wheels:

@@ -3,12 +3,13 @@
 [ext_resource type="Script" uid="uid://ctdde8kb7hxi" path="res://scripts/showroom/showroom_camera.gd" id="camera"]
 [ext_resource type="Script" uid="uid://b0ua3yxc2qbxf" path="res://scripts/showroom/showroom_controller.gd" id="controller"]
 [ext_resource type="Script" uid="uid://cvym8gtusdygt" path="res://scripts/showroom/performance_display.gd" id="stats"]
+[ext_resource type="Shader" uid="uid://ttteaca51cdp" path="res://scripts/showroom/studio.gdshader" id="studio"]
 
 [sub_resource type="ProceduralSkyMaterial" id="daylight"]
 sky_top_color = Color(0.33, 0.52, 0.76, 1)
-sky_horizon_color = Color(0.97, 0.98, 1, 1)
+sky_horizon_color = Color(0.54, 0.64, 0.77, 1)
 ground_bottom_color = Color(0.08, 0.09, 0.11, 1)
-ground_horizon_color = Color(0.61, 0.68, 0.72, 1)
+ground_horizon_color = Color(0.2, 0.24, 0.3, 1)
 
 [sub_resource type="Sky" id="sky"]
 sky_material = SubResource("daylight")
@@ -30,6 +31,20 @@ roughness = 0.37
 material = SubResource("floor")
 size = Vector2(160, 160)
 
+[sub_resource type="ShaderMaterial" id="walls"]
+render_priority = 0
+shader = ExtResource("studio")
+shader_parameter/wall = true
+
+[sub_resource type="CylinderMesh" id="studio_mesh"]
+material = SubResource("walls")
+top_radius = 30.0
+bottom_radius = 30.0
+height = 30.0
+radial_segments = 144
+cap_top = false
+cap_bottom = false
+
 [node name="Showroom" type="Node3D" unique_id=1350718912]
 script = ExtResource("controller")
 
@@ -38,6 +53,11 @@ environment = SubResource("environment")
 
 [node name="Floor" type="MeshInstance3D" parent="." unique_id=530001830]
 mesh = SubResource("plane")
+
+[node name="Studio" type="MeshInstance3D" parent="." unique_id=265948224]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14.95, 0)
+cast_shadow = 0
+mesh = SubResource("studio_mesh")
 
 [node name="Key" type="DirectionalLight3D" parent="." unique_id=848016333]
 transform = Transform3D(-0.81915206, 0.42625034, -0.3837975, 0, 0.66913056, 0.74314487, 0.5735764, 0.6087487, -0.54811966, 0, 0, 0)

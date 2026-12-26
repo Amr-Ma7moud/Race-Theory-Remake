@@ -52,9 +52,9 @@ func _frame() -> void:
 	var size := get_viewport().get_visible_rect().size
 	if not _bounds.has_surface() or size.x <= 0 or size.y <= 0:
 		return
-	var direction := Vector3(5, 1.6, -5.6)
+	var direction := Vector3(5, 1.25, -5.6)
 	if _rear:
-		direction = Vector3(-5, 1.6, 5.6)
+		direction = Vector3(-5, 1.25, 5.6)
 	var target := _bounds.get_center()
 	var axes := Basis.looking_at(-direction.normalized(), Vector3.UP)
 	var half_height := tan(deg_to_rad(fov * 0.5))
@@ -64,11 +64,13 @@ func _frame() -> void:
 	for i in 8:
 		var point := axes.transposed() * (_bounds.get_endpoint(i) - target)
 		var extent := maxf(absf(point.x) / half_width, absf(point.y) / half_height)
-		distance = maxf(distance, point.z + maxf(near * 2.0, extent * 1.12))
+		distance = maxf(distance, point.z + maxf(near * 2.0, extent * 1.32))
 	# Keep the orbit radius constant while dragging, even end-on.
 	distance = maxf(distance * _zoom, _bounds.size.length() * 0.5 + near * 2.0)
+	# Leave a little more room below the wheels for the specifications strip.
+	v_offset = -distance * half_height * 0.075
 	var elevation := asin(axes.z.y)
-	var lowest := asin(clampf((0.12 - target.y) / distance, -1.0, 1.0))
+	var lowest := asin(clampf((0.12 - v_offset - target.y) / distance, -1.0, 1.0))
 	_pitch = clampf(_pitch, lowest - elevation, deg_to_rad(89.9) - elevation)
 	axes = axes.rotated(Vector3.UP, _yaw) * Basis(Vector3.RIGHT, -_pitch)
 	global_transform = Transform3D(axes, target + axes.z * distance)
