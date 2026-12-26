@@ -1,4 +1,8 @@
 [gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/racing/Saltwind.scn" id="Racing"]
+[ext_resource type="PackedScene" path="res://scenes/detail/Saltwind.scn" id="Scenery"]
+[ext_resource type="Texture2D" path="res://assets/textures/Cirrus.res" id="Clouds"]
+[ext_resource type="PackedScene" path="res://scenes/collision/Saltwind.scn" id="WorldCollision"]
 [ext_resource type="PackedScene" path="res://scenes/sections/Saltwind/Circuit.tscn" id="Circuit"]
 [ext_resource type="PackedScene" path="res://scenes/sections/Saltwind/Landmarks.tscn" id="Landmarks"]
 [ext_resource type="PackedScene" path="res://scenes/sections/Saltwind/Landscape.tscn" id="Landscape"]
@@ -6,7 +10,8 @@
 [ext_resource type="PackedScene" path="res://scenes/sections/Saltwind/Striping.tscn" id="Striping"]
 [ext_resource type="PackedScene" path="res://scenes/sections/Saltwind/WindFarm.tscn" id="WindFarm"]
 [sub_resource type="ProceduralSkyMaterial" id="skyMat"]
-sky_curve = 0.28
+sky_cover = ExtResource("Clouds")
+sky_curve = 0.14
 sky_top_color = Color(0.12,0.36,0.65,1)
 sky_horizon_color = Color(0.78,0.73,0.64,1)
 ground_horizon_color = Color(0.84,0.77,0.68,1)
@@ -17,22 +22,23 @@ background_mode = 2
 sky = SubResource("sky")
 tonemap_mode = 2
 fog_enabled = true
-fog_density = 0.00025
-fog_light_color = Color(0.78,0.814,0.85,1)
-fog_sun_scatter = 0.16
-ssao_enabled = true
-ssao_radius = 1.65
+fog_density = 0.00054
+fog_light_color = Color(0.84,0.785,0.72,1)
+fog_sun_scatter = 0.055
+fog_sky_affect = 0.22
 [sub_resource type="Environment" id="air"]
 background_mode = 2
 sky = SubResource("sky")
 tonemap_mode = 2
 fog_enabled = true
 fog_density = 0.000065
-fog_light_color = Color(0.78,0.814,0.85,1)
-fog_sun_scatter = 0.16
-ssao_enabled = true
-ssao_radius = 1.65
+fog_light_color = Color(0.84,0.785,0.72,1)
+fog_sun_scatter = 0.055
+fog_sky_affect = 0.22
 [node name="Saltwind" type="Node3D"]
+[node name="Scenery" parent="." instance=ExtResource("Scenery")]
+[node name="Racing" parent="." instance=ExtResource("Racing")]
+[node name="WorldCollision" parent="." instance=ExtResource("WorldCollision")]
 [node name="Circuit" parent="." instance=ExtResource("Circuit")]
 [node name="Landmarks" parent="." instance=ExtResource("Landmarks")]
 [node name="Landscape" parent="." instance=ExtResource("Landscape")]
@@ -46,7 +52,8 @@ rotation_degrees = Vector3(-36, 111, 0)
 light_color = Color(1,0.94,0.84,1)
 light_energy = 1.9
 shadow_enabled = true
-directional_shadow_max_distance = 210.0
+directional_shadow_mode = 0
+directional_shadow_max_distance = 80.0
 [node name="FutureVehicleSpawn" type="Marker3D" parent="."]
 position = Vector3(-297.23891,8.88972,311.15097)
 [node name="PreviewCameras" type="Node3D" parent="."]

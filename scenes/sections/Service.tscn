@@ -20,6 +20,7 @@
 mesh = ExtResource("mPass")
 material_override = ExtResource("aPass")
 [node name="Paint" type="MeshInstance3D" parent="."]
+visible = false
 mesh = ExtResource("mPaint")
 material_override = ExtResource("aPaint")
 [node name="Scree" type="MeshInstance3D" parent="."]
