@@ -157,6 +157,31 @@ func sample(fraction: float) -> void:
 		lamp.emission_energy_multiplier = rest["energy"] + 24.0 * level
 
 
+func set_running_lights(enabled: bool) -> void:
+	if not enabled:
+		sample(0.0)
+		return
+	for lamp in _lamps:
+		var rest: Dictionary = _lamp_rest[lamp]
+		lamp.emission_enabled = true
+		lamp.emission = rest["color"] if rest["enabled"] else Color(1.0, 0.94, 0.78)
+		lamp.emission_energy_multiplier = rest["energy"] + 22.0
+	for lamp in _taillights:
+		var rest: Dictionary = _lamp_rest[lamp]
+		lamp.emission_enabled = true
+		lamp.emission = rest["color"] if rest["enabled"] else Color(0.98, 0.08, 0.05)
+		lamp.emission_energy_multiplier = rest["energy"] + 12.0
+
+
+# Only bind explicitly profiled brake materials. Running lamps keep their own state.
+func set_brake_intensity(amount: float) -> void:
+	for lamp in _brake_lights:
+		var rest: Dictionary = _lamp_rest[lamp]
+		lamp.emission_enabled = rest.enabled or amount > 0
+		lamp.emission = Color(1.0, 0.04, 0.02) if amount > 0 else rest.color
+		lamp.emission_energy_multiplier = rest.energy + 24.0 * clampf(amount, 0, 1)
+
+
 func toggle() -> void:
 	_target = 1.0 - _target
 	set_process(true)
