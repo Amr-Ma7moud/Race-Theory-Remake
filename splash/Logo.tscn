@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://c2oj313eiloa1"]
+
+[ext_resource type="Script" uid="uid://joe2pl46j0ts" path="res://splash/logo.gd" id="1_mlbee"]
+[ext_resource type="Shader" uid="uid://ccr2y3xi610dr" path="res://splash/logo.gdshader" id="3_intro"]
+
+[sub_resource type="ShaderMaterial" id="Mat"]
+shader = ExtResource("3_intro")
+shader_parameter/mode = 0
+shader_parameter/phase = 0.0
+
+[node name="Logo" type="TextureRect" unique_id=471576603]
+material = SubResource("Mat")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("1_mlbee")

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://btmqlf4x08vgx"]
+
+[ext_resource type="Script" uid="uid://cm5empvltbjd" path="res://scripts/ui/speed_hud.gd" id="1_hud"]
+
+[node name="SpeedHUD" type="CanvasLayer" unique_id=1370539691]
+layer = 10
+
+[node name="Display" type="Control" parent="." unique_id=315405982]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_hud")

@@ -1,0 +1,361 @@
+[gd_scene format=3 uid="uid://o80hufmj13mr"]
+
+[ext_resource type="Script" uid="uid://cwi2clwwn2ybs" path="res://scripts/ui/sub-menu.gd" id="1_ok6qt"]
+[ext_resource type="Script" uid="uid://b8e5r2kujjar7" path="res://scripts/ui/touge_button.gd" id="2_qujlp"]
+[ext_resource type="SystemFont" path="res://resources/ui/touge_ui_font.tres" id="3_xcdrm"]
+[ext_resource type="Script" uid="uid://bkgw6ohh86yas" path="res://scripts/ui/touge_badge.gd" id="4_xcdrm"]
+[ext_resource type="SystemFont" path="res://resources/ui/touge_display_font.tres" id="5_usog2"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_usog2"]
+
+[sub_resource type="FontVariation" id="FontVariation_3kd5h"]
+base_font = ExtResource("3_xcdrm")
+variation_transform = Transform2D(0.86, 0, 0, 1, 0, 0)
+spacing_glyph = -3
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bovfg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kg2r4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_toi0d"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focyq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dwk4f"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rkcrk"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_f8rex"]
+
+[node name="sub-menu" type="CanvasLayer" unique_id=285530602]
+script = ExtResource("1_ok6qt")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=499022234]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7607843)
+
+[node name="Control" type="Control" parent="." unique_id=1700844150]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Control" unique_id=478519877]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 612
+theme_override_constants/margin_top = 396
+theme_override_constants/margin_right = 612
+theme_override_constants/margin_bottom = 256
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/MarginContainer" unique_id=1229690013]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="resume" type="Button" parent="Control/MarginContainer/VBoxContainer" unique_id=335173929]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/normal = SubResource("StyleBoxEmpty_usog2")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_usog2")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_usog2")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_usog2")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_usog2")
+flat = true
+script = ExtResource("2_qujlp")
+selected = true
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/MarginContainer/VBoxContainer/resume" unique_id=531763832]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 68
+theme_override_constants/margin_right = 28
+
+[node name="Label" type="Label" parent="Control/MarginContainer/VBoxContainer/resume/MarginContainer" unique_id=934926836]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9372549, 0.6745098, 0.26666668, 1)
+theme_override_fonts/font = SubResource("FontVariation_3kd5h")
+theme_override_font_sizes/font_size = 38
+text = "RESUME	"
+vertical_alignment = 1
+
+[node name="restart" type="Button" parent="Control/MarginContainer/VBoxContainer" unique_id=1970233579]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/normal = SubResource("StyleBoxEmpty_bovfg")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_bovfg")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_bovfg")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_bovfg")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_bovfg")
+flat = true
+script = ExtResource("2_qujlp")
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/MarginContainer/VBoxContainer/restart" unique_id=1760096525]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_right = 28
+
+[node name="Label" type="Label" parent="Control/MarginContainer/VBoxContainer/restart/MarginContainer" unique_id=1982598792]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.97, 1, 0.94)
+theme_override_fonts/font = SubResource("FontVariation_3kd5h")
+theme_override_font_sizes/font_size = 38
+text = "RESTART"
+vertical_alignment = 1
+
+[node name="settings" type="Button" parent="Control/MarginContainer/VBoxContainer" unique_id=1927359864]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/normal = SubResource("StyleBoxEmpty_kg2r4")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_kg2r4")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_kg2r4")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_kg2r4")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_kg2r4")
+flat = true
+script = ExtResource("2_qujlp")
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/MarginContainer/VBoxContainer/settings" unique_id=748796862]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_right = 28
+
+[node name="Label" type="Label" parent="Control/MarginContainer/VBoxContainer/settings/MarginContainer" unique_id=553210716]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.97, 1, 0.94)
+theme_override_fonts/font = SubResource("FontVariation_3kd5h")
+theme_override_font_sizes/font_size = 38
+text = "SETTINGS"
+vertical_alignment = 1
+
+[node name="quit_race" type="Button" parent="Control/MarginContainer/VBoxContainer" unique_id=1487280831]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/normal = SubResource("StyleBoxEmpty_toi0d")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_toi0d")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_toi0d")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_toi0d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_toi0d")
+flat = true
+script = ExtResource("2_qujlp")
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/MarginContainer/VBoxContainer/quit_race" unique_id=1536132451]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_right = 28
+
+[node name="Label" type="Label" parent="Control/MarginContainer/VBoxContainer/quit_race/MarginContainer" unique_id=1182803549]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.97, 1, 0.94)
+theme_override_fonts/font = SubResource("FontVariation_3kd5h")
+theme_override_font_sizes/font_size = 38
+text = "QUIT RACE"
+vertical_alignment = 1
+
+[node name="QuitBackdrop" type="ColorRect" parent="Control" unique_id=1358935015]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5019608)
+
+[node name="confirm_quit" type="PanelContainer" parent="Control" unique_id=531637914]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -270.0
+offset_top = -115.0
+offset_right = 270.0
+offset_bottom = 115.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_focyq")
+script = ExtResource("4_xcdrm")
+cuts = Vector4(16, 4, 16, 4)
+accent_border = true
+
+[node name="Margin" type="MarginContainer" parent="Control/confirm_quit" unique_id=1008092805]
+layout_mode = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 22
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/confirm_quit/Margin" unique_id=1846062678]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Header" type="HBoxContainer" parent="Control/confirm_quit/Margin/VBoxContainer" unique_id=1584274599]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Control/confirm_quit/Margin/VBoxContainer/Header" unique_id=286660535]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.98, 0.78, 0.35, 1)
+theme_override_fonts/font = ExtResource("5_usog2")
+theme_override_font_sizes/font_size = 22
+text = "QUIT"
+vertical_alignment = 1
+
+[node name="Close" type="Button" parent="Control/confirm_quit/Margin/VBoxContainer/Header" unique_id=984871932]
+custom_minimum_size = Vector2(88, 34)
+layout_mode = 2
+focus_neighbor_top = NodePath(".")
+focus_neighbor_bottom = NodePath("../../HBoxContainer/deny")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_dwk4f")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_dwk4f")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_dwk4f")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_dwk4f")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_dwk4f")
+flat = true
+script = ExtResource("2_qujlp")
+cuts = Vector4(8, 2, 8, 2)
+show_chevron = false
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/confirm_quit/Margin/VBoxContainer/Header/Close" unique_id=2017856580]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Control/confirm_quit/Margin/VBoxContainer/Header/Close/MarginContainer" unique_id=299829368]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.97, 1, 0.94)
+theme_override_fonts/font = ExtResource("3_xcdrm")
+theme_override_font_sizes/font_size = 14
+text = "ESC"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Divider" type="ColorRect" parent="Control/confirm_quit/Margin/VBoxContainer" unique_id=1862853713]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.267, 0.298, 0.333, 0.85)
+
+[node name="Label" type="Label" parent="Control/confirm_quit/Margin/VBoxContainer" unique_id=899392356]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.95, 0.97, 1, 0.94)
+theme_override_fonts/font = ExtResource("3_xcdrm")
+theme_override_font_sizes/font_size = 20
+text = "ARE YOU SURE YOU WANT TO QUIT?"
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/confirm_quit/Margin/VBoxContainer" unique_id=1167787181]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="confirm" type="Button" parent="Control/confirm_quit/Margin/VBoxContainer/HBoxContainer" unique_id=453413452]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../deny")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath("../deny")
+focus_neighbor_bottom = NodePath(".")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_rkcrk")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_rkcrk")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_rkcrk")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_rkcrk")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_rkcrk")
+flat = true
+script = ExtResource("2_qujlp")
+cuts = Vector4(12, 3, 12, 3)
+show_chevron = false
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/confirm_quit/Margin/VBoxContainer/HBoxContainer/confirm" unique_id=810474686]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Control/confirm_quit/Margin/VBoxContainer/HBoxContainer/confirm/MarginContainer" unique_id=896747832]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.97, 1, 0.94)
+theme_override_fonts/font = ExtResource("3_xcdrm")
+theme_override_font_sizes/font_size = 18
+text = "YES"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="deny" type="Button" parent="Control/confirm_quit/Margin/VBoxContainer/HBoxContainer" unique_id=919104324]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../confirm")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath("../confirm")
+focus_neighbor_bottom = NodePath(".")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_f8rex")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_f8rex")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_f8rex")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_f8rex")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_f8rex")
+flat = true
+script = ExtResource("2_qujlp")
+cuts = Vector4(12, 3, 12, 3)
+show_chevron = false
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/confirm_quit/Margin/VBoxContainer/HBoxContainer/deny" unique_id=1637170838]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Control/confirm_quit/Margin/VBoxContainer/HBoxContainer/deny/MarginContainer" unique_id=309381956]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.97, 1, 0.94)
+theme_override_fonts/font = ExtResource("3_xcdrm")
+theme_override_font_sizes/font_size = 18
+text = "NO"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,602 @@
+[gd_scene format=3 uid="uid://dfv267o1ox15q"]
+
+[ext_resource type="Script" uid="uid://btfhkl3rkqoda" path="res://scripts/ui/main_screen_scene.gd" id="1_scene"]
+[ext_resource type="Script" uid="uid://c1f0yvasnq1od" path="res://scripts/ui/main_screen_hud.gd" id="2_hud"]
+[ext_resource type="Script" uid="uid://diwg6nsc00ph4" path="res://scripts/ui/touge_header.gd" id="3_header"]
+[ext_resource type="Script" uid="uid://cj48ivlpwkydv" path="res://scripts/ui/touge_circuit_card.gd" id="4_circuit"]
+[ext_resource type="Script" uid="uid://b8e5r2kujjar7" path="res://scripts/ui/touge_button.gd" id="5_btn"]
+[ext_resource type="Script" uid="uid://bkgw6ohh86yas" path="res://scripts/ui/touge_badge.gd" id="6_badge"]
+[ext_resource type="SystemFont" path="res://resources/ui/touge_ui_font.tres" id="7_ui_font"]
+[ext_resource type="SystemFont" path="res://resources/ui/touge_display_font.tres" id="8_disp_font"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_il54y"]
+
+[sub_resource type="FontVariation" id="Font_menu"]
+base_font = ExtResource("7_ui_font")
+variation_transform = Transform2D(0.86, 0, 0, 1, 0, 0)
+spacing_glyph = -3
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4takm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pn685"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u38ol"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_352yk"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bnhpx"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_scqhg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_uxhme"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vikvq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_30ndx"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rjk0d"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_c7dat"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3qgpa"]
+
+[node name="main_screen" type="Node3D" unique_id=238750979]
+script = ExtResource("1_scene")
+
+[node name="WorldStage" type="Node3D" parent="." unique_id=102001001]
+
+[node name="CarAnchor" type="Node3D" parent="." unique_id=102001002]
+
+[node name="HeroCamera" type="Camera3D" parent="CarAnchor" unique_id=102001003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 1.05, 4.9)
+current = true
+fov = 46.0
+far = 5700.0
+
+[node name="HeadlightWash" type="SpotLight3D" parent="CarAnchor" unique_id=102001004]
+transform = Transform3D(1, 0, 0, 0, 0.990268, 0.139173, 0, -0.139173, 0.990268, 0, 0.58, -1.9)
+light_color = Color(1, 0.87, 0.62, 1)
+light_energy = 4.2
+spot_range = 28.0
+spot_angle = 48.0
+spot_angle_attenuation = 1.6
+
+[node name="TailGlow" type="OmniLight3D" parent="CarAnchor" unique_id=102001005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 2.3)
+light_color = Color(0.98, 0.14, 0.08, 1)
+light_energy = 1.4
+omni_range = 4.2
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=102002001]
+script = ExtResource("2_hud")
+
+[node name="Control" type="Control" parent="HUD" unique_id=2144152299]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+
+[node name="Header" type="Control" parent="HUD/Control" unique_id=101001001]
+layout_mode = 1
+anchors_preset = 0
+offset_right = 760.0
+offset_bottom = 255.0
+mouse_filter = 2
+script = ExtResource("3_header")
+
+[node name="CircuitCard" type="Control" parent="HUD/Control" unique_id=101001002]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -383.0
+offset_top = 101.0
+offset_right = -76.0
+offset_bottom = 403.0
+grow_horizontal = 0
+mouse_filter = 2
+script = ExtResource("4_circuit")
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD/Control" unique_id=1644952744]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -431.0
+offset_right = 531.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/margin_left = 79
+theme_override_constants/margin_bottom = 64
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/Control/MarginContainer" unique_id=1997020108]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 13
+
+[node name="drive" type="Button" parent="HUD/Control/MarginContainer/VBoxContainer" unique_id=336707125]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/normal = SubResource("StyleBoxEmpty_il54y")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_il54y")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_il54y")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_il54y")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_il54y")
+flat = true
+script = ExtResource("5_btn")
+selected = true
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD/Control/MarginContainer/VBoxContainer/drive" unique_id=101002001]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 68
+theme_override_constants/margin_right = 28
+
+[node name="Label" type="Label" parent="HUD/Control/MarginContainer/VBoxContainer/drive/MarginContainer" unique_id=1859120091]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9372549, 0.6745098, 0.26666668, 1)
+theme_override_fonts/font = SubResource("Font_menu")
+theme_override_font_sizes/font_size = 38
+text = "DRIVE"
+vertical_alignment = 1
+
+[node name="garage" type="Button" parent="HUD/Control/MarginContainer/VBoxContainer" unique_id=1164242392]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/normal = SubResource("StyleBoxEmpty_4takm")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_4takm")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_4takm")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_4takm")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_4takm")
+flat = true
+script = ExtResource("5_btn")
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD/Control/MarginContainer/VBoxContainer/garage" unique_id=101002002]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_right = 28
+
+[node name="Label" type="Label" parent="HUD/Control/MarginContainer/VBoxContainer/garage/MarginContainer" unique_id=908809460]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.97, 1, 0.94)
+theme_override_fonts/font = SubResource("Font_menu")
+theme_override_font_sizes/font_size = 38
+text = "GARAGE"
+vertical_alignment = 1
+
+[node name="tracks" type="Button" parent="HUD/Control/MarginContainer/VBoxContainer" unique_id=28711752]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/normal = SubResource("StyleBoxEmpty_pn685")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_pn685")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_pn685")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_pn685")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_pn685")
+flat = true
+script = ExtResource("5_btn")
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD/Control/MarginContainer/VBoxContainer/tracks" unique_id=101002003]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_right = 28
+
+[node name="Label" type="Label" parent="HUD/Control/MarginContainer/VBoxContainer/tracks/MarginContainer" unique_id=1475155481]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.97, 1, 0.94)
+theme_override_fonts/font = SubResource("Font_menu")
+theme_override_font_sizes/font_size = 38
+text = "TRACKS"
+vertical_alignment = 1
+
+[node name="showroom" type="Button" parent="HUD/Control/MarginContainer/VBoxContainer" unique_id=1467849811]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/normal = SubResource("StyleBoxEmpty_u38ol")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_u38ol")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_u38ol")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_u38ol")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_u38ol")
+flat = true
+script = ExtResource("5_btn")
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD/Control/MarginContainer/VBoxContainer/showroom" unique_id=101002004]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_right = 28
+
+[node name="Label" type="Label" parent="HUD/Control/MarginContainer/VBoxContainer/showroom/MarginContainer" unique_id=1220407580]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.97, 1, 0.94)
+theme_override_fonts/font = SubResource("Font_menu")
+theme_override_font_sizes/font_size = 38
+text = "SHOWROOM"
+vertical_alignment = 1
+
+[node name="settings" type="Button" parent="HUD/Control/MarginContainer/VBoxContainer" unique_id=1956678460]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/normal = SubResource("StyleBoxEmpty_352yk")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_352yk")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_352yk")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_352yk")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_352yk")
+flat = true
+script = ExtResource("5_btn")
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD/Control/MarginContainer/VBoxContainer/settings" unique_id=101002005]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_right = 28
+
+[node name="Label" type="Label" parent="HUD/Control/MarginContainer/VBoxContainer/settings/MarginContainer" unique_id=1830274620]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.97, 1, 0.94)
+theme_override_fonts/font = SubResource("Font_menu")
+theme_override_font_sizes/font_size = 38
+text = "SETTINGS"
+vertical_alignment = 1
+
+[node name="quit" type="Button" parent="HUD/Control/MarginContainer/VBoxContainer" unique_id=1217963107]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/normal = SubResource("StyleBoxEmpty_bnhpx")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_bnhpx")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_bnhpx")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_bnhpx")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_bnhpx")
+flat = true
+script = ExtResource("5_btn")
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD/Control/MarginContainer/VBoxContainer/quit" unique_id=1148851182]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_right = 28
+
+[node name="Label" type="Label" parent="HUD/Control/MarginContainer/VBoxContainer/quit/MarginContainer" unique_id=1437371303]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.97, 1, 0.94)
+theme_override_fonts/font = SubResource("Font_menu")
+theme_override_font_sizes/font_size = 38
+text = "QUIT"
+vertical_alignment = 1
+
+[node name="ActionCluster" type="VBoxContainer" parent="HUD/Control" unique_id=101003001]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -510.0
+offset_top = -199.0
+offset_right = -76.0
+offset_bottom = -64.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 13
+
+[node name="VehicleBadge" type="PanelContainer" parent="HUD/Control/ActionCluster" unique_id=101003002]
+custom_minimum_size = Vector2(0, 59)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_scqhg")
+script = ExtResource("6_badge")
+cuts = Vector4(24, 0, 0, 0)
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD/Control/ActionCluster/VehicleBadge" unique_id=101003003]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+
+[node name="VehicleName" type="Label" parent="HUD/Control/ActionCluster/VehicleBadge/MarginContainer" unique_id=101003004]
+layout_mode = 2
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.96, 0.97, 0.99, 0.96)
+theme_override_fonts/font = SubResource("Font_menu")
+theme_override_font_sizes/font_size = 34
+text = "TOYOTA SUPRA MK IV ’94"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="DrawerHost" type="Control" parent="HUD/Control" unique_id=101004001]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 68.0
+offset_top = -810.0
+offset_right = 760.0
+offset_bottom = -64.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="DrawerPanel" type="PanelContainer" parent="HUD/Control/DrawerHost" unique_id=101004002]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_uxhme")
+script = ExtResource("6_badge")
+cuts = Vector4(16, 4, 16, 4)
+accent_border = true
+
+[node name="Margin" type="MarginContainer" parent="HUD/Control/DrawerHost/DrawerPanel" unique_id=101004003]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 18
+
+[node name="VBox" type="VBoxContainer" parent="HUD/Control/DrawerHost/DrawerPanel/Margin" unique_id=101004004]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="HUD/Control/DrawerHost/DrawerPanel/Margin/VBox" unique_id=101004005]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="HUD/Control/DrawerHost/DrawerPanel/Margin/VBox/Header" unique_id=101004006]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.98, 0.78, 0.35, 1)
+theme_override_fonts/font = ExtResource("8_disp_font")
+theme_override_font_sizes/font_size = 22
+text = "GARAGE"
+
+[node name="Close" type="Button" parent="HUD/Control/DrawerHost/DrawerPanel/Margin/VBox/Header" unique_id=101004007]
+custom_minimum_size = Vector2(88, 34)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_vikvq")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_vikvq")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_vikvq")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_vikvq")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_vikvq")
+flat = true
+script = ExtResource("5_btn")
+cuts = Vector4(8, 2, 8, 2)
+show_chevron = false
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD/Control/DrawerHost/DrawerPanel/Margin/VBox/Header/Close" unique_id=101004008]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="HUD/Control/DrawerHost/DrawerPanel/Margin/VBox/Header/Close/MarginContainer" unique_id=101004009]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.97, 1, 0.94)
+theme_override_fonts/font = ExtResource("7_ui_font")
+theme_override_font_sizes/font_size = 14
+text = "ESC"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="HUD/Control/DrawerHost/DrawerPanel/Margin/VBox" unique_id=101004010]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="List" type="VBoxContainer" parent="HUD/Control/DrawerHost/DrawerPanel/Margin/VBox/Scroll" unique_id=101004011]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="QuitBackdrop" type="ColorRect" parent="HUD/Control" unique_id=101005001]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5019608)
+
+[node name="confirm_quit" type="PanelContainer" parent="HUD/Control" unique_id=765219471]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -270.0
+offset_top = -115.0
+offset_right = 270.0
+offset_bottom = 115.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_30ndx")
+script = ExtResource("6_badge")
+cuts = Vector4(16, 4, 16, 4)
+accent_border = true
+
+[node name="Margin" type="MarginContainer" parent="HUD/Control/confirm_quit" unique_id=101005002]
+layout_mode = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 22
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/Control/confirm_quit/Margin" unique_id=1217122460]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Header" type="HBoxContainer" parent="HUD/Control/confirm_quit/Margin/VBoxContainer" unique_id=101005003]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="HUD/Control/confirm_quit/Margin/VBoxContainer/Header" unique_id=101005004]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.98, 0.78, 0.35, 1)
+theme_override_fonts/font = ExtResource("8_disp_font")
+theme_override_font_sizes/font_size = 22
+text = "QUIT"
+vertical_alignment = 1
+
+[node name="Close" type="Button" parent="HUD/Control/confirm_quit/Margin/VBoxContainer/Header" unique_id=101005005]
+custom_minimum_size = Vector2(88, 34)
+layout_mode = 2
+focus_neighbor_top = NodePath(".")
+focus_neighbor_bottom = NodePath("../../HBoxContainer/deny")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_rjk0d")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_rjk0d")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_rjk0d")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_rjk0d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_rjk0d")
+flat = true
+script = ExtResource("5_btn")
+cuts = Vector4(8, 2, 8, 2)
+show_chevron = false
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD/Control/confirm_quit/Margin/VBoxContainer/Header/Close" unique_id=101005006]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="HUD/Control/confirm_quit/Margin/VBoxContainer/Header/Close/MarginContainer" unique_id=101005007]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.97, 1, 0.94)
+theme_override_fonts/font = ExtResource("7_ui_font")
+theme_override_font_sizes/font_size = 14
+text = "ESC"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Divider" type="ColorRect" parent="HUD/Control/confirm_quit/Margin/VBoxContainer" unique_id=101005008]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.267, 0.298, 0.333, 0.85)
+
+[node name="Label" type="Label" parent="HUD/Control/confirm_quit/Margin/VBoxContainer" unique_id=2089270678]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.95, 0.97, 1, 0.94)
+theme_override_fonts/font = ExtResource("7_ui_font")
+theme_override_font_sizes/font_size = 20
+text = "ARE YOU SURE YOU WANT TO QUIT?"
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/Control/confirm_quit/Margin/VBoxContainer" unique_id=1802045591]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="confirm" type="Button" parent="HUD/Control/confirm_quit/Margin/VBoxContainer/HBoxContainer" unique_id=673709651]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../deny")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath("../deny")
+focus_neighbor_bottom = NodePath(".")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_c7dat")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_c7dat")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_c7dat")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_c7dat")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_c7dat")
+flat = true
+script = ExtResource("5_btn")
+cuts = Vector4(12, 3, 12, 3)
+show_chevron = false
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD/Control/confirm_quit/Margin/VBoxContainer/HBoxContainer/confirm" unique_id=101005009]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="HUD/Control/confirm_quit/Margin/VBoxContainer/HBoxContainer/confirm/MarginContainer" unique_id=101005010]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.97, 1, 0.94)
+theme_override_fonts/font = ExtResource("7_ui_font")
+theme_override_font_sizes/font_size = 18
+text = "YES"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="deny" type="Button" parent="HUD/Control/confirm_quit/Margin/VBoxContainer/HBoxContainer" unique_id=1262864830]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../confirm")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath("../confirm")
+focus_neighbor_bottom = NodePath(".")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_3qgpa")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_3qgpa")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_3qgpa")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_3qgpa")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_3qgpa")
+flat = true
+script = ExtResource("5_btn")
+cuts = Vector4(12, 3, 12, 3)
+show_chevron = false
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD/Control/confirm_quit/Margin/VBoxContainer/HBoxContainer/deny" unique_id=101005011]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="HUD/Control/confirm_quit/Margin/VBoxContainer/HBoxContainer/deny/MarginContainer" unique_id=101005012]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.97, 1, 0.94)
+theme_override_fonts/font = ExtResource("7_ui_font")
+theme_override_font_sizes/font_size = 18
+text = "NO"
+horizontal_alignment = 1
+vertical_alignment = 1

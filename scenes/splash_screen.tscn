@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://v2qb7o6a6v30"]
+
+[ext_resource type="Script" uid="uid://bxoop6bsluuqh" path="res://scripts/ui/splash_screen.gd" id="1_6bnkj"]
+[ext_resource type="PackedScene" uid="uid://c2oj313eiloa1" path="res://splash/Logo.tscn" id="2_0yq55"]
+[ext_resource type="Texture2D" uid="uid://dncquhgutc7a1" path="res://assets/logo/RaceTheory-Logo.svg" id="3_oimtk"]
+
+[node name="Control" type="Control" unique_id=289655711]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6bnkj")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=454115048]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 256
+theme_override_constants/margin_top = 256
+theme_override_constants/margin_right = 256
+theme_override_constants/margin_bottom = 256
+
+[node name="Logo" parent="MarginContainer" unique_id=471576603 instance=ExtResource("2_0yq55")]
+layout_mode = 2
+texture = ExtResource("3_oimtk")
