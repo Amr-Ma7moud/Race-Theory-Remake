@@ -1,14 +1,12 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="ShaderMaterial" format=3]
+[ext_resource type="Shader" path="res://assets/shaders/asphalt.gdshader" id="shader"]
 [ext_resource type="Texture2D" path="res://assets/textures/asphalt_02_diff.jpg" id="1"]
 [ext_resource type="Texture2D" path="res://assets/textures/asphalt_02_nor_gl.jpg" id="2"]
 [ext_resource type="Texture2D" path="res://assets/textures/asphalt_02_rough.jpg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/textures/Variation.res" id="4"]
 [resource]
-cull_mode = 2
-texture_filter = 5
-albedo_color = Color(0.80000,0.86000,0.89000,1)
-albedo_texture = ExtResource("1")
-normal_texture = ExtResource("2")
-roughness_texture = ExtResource("3")
-normal_enabled = true
-normal_scale = 0.72
-
+shader = ExtResource("shader")
+shader_parameter/asphalt = ExtResource("1")
+shader_parameter/grain = ExtResource("2")
+shader_parameter/roughness_map = ExtResource("3")
+shader_parameter/variation = ExtResource("4")
