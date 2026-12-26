@@ -1,0 +1,149 @@
+Godot Engine v4.7.2.stable.arch_linux.ed1daf0bf (2026-08-17 01:18:38 UTC) - https://godotengine.org
+
+Showroom #003 · Elegant 60s Sportscar
+Vehicle 3 [P: (-1.121406, 0.0, -2.355), S: (2.242811, 1.290954, 4.71)]
+Showroom #004 · Ironvale GT 1969 - Muscle Coupe (Game-Ready)
+Vehicle 4 [P: (-1.954348, 0.0, -2.38), S: (3.908695, 1.951061, 4.76)]
+Showroom #005 · Tokii Abyss GT.7 V12
+Vehicle 5 [P: (-1.612855, 0.0, -2.575), S: (3.225711, 2.423968, 5.17147)]
+Showroom #012 · Muscle Car Concept
+Vehicle 12 [P: (-2.056806, 0.0, -2.39), S: (4.113611, 2.017529, 4.78)]
+Showroom #013 · Generic Sport Coupé Car
+Vehicle 13 [P: (-2.233291, 0.0, -2.365), S: (4.466582, 2.144768, 4.73)]
+Showroom #027 · Kralzfiller Oxeontrocollecto XSR Oprettòrium
+Vehicle 27 [P: (-0.99446, 0.0, -2.628354), S: (1.988921, 0.910569, 5.178354)]
+Showroom #058 · 1976 Volkswagen Golf GTI Mk1
+Vehicle 58 [P: (-1.706304, 0.0, -1.855), S: (3.412609, 1.801842, 3.914795)]
+Showroom #062 · LOTUS ÉLISE
+Vehicle 62 [P: (-1.871683, 0.0, -1.895), S: (3.743367, 1.492296, 3.79)]
+Showroom #066 · Datsun 280Z
+Vehicle 66 [P: (-1.746683, 0.0, -2.170186), S: (3.493365, 1.934982, 4.422294)]
+Showroom #069 · Toyota Supra MK IV (1994)
+Vehicle 69 [P: (-0.9838, 0.0, -2.255), S: (1.9676, 1.291454, 4.51)]
+Showroom #071 · Nissan Skyline R34 GT-R
+Vehicle 71 [P: (-1.960939, 0.0, -2.3), S: (3.921878, 1.914083, 4.6)]
+Showroom #072 · Mazda RX-7 FC
+Vehicle 72 [P: (-0.967222, 0.0, -2.17), S: (1.934444, 1.289018, 4.34)]
+Showroom #075 · BMW M3 E30
+Vehicle 75 [P: (-1.819648, 0.0, -2.252796), S: (3.639295, 1.699629, 4.433819)]
+Showroom #076 · BMW M3 e92 [stance]
+Vehicle 76 [P: (-2.05802, 0.0, -2.31), S: (4.11604, 1.874207, 4.717529)]
+Showroom #079 · 1984 Mercedes 190E
+Vehicle 79 [P: (-1.717971, 0.0, -2.215), S: (3.443589, 1.705307, 4.43)]
+Showroom #081 · Nissan Skyline GTR r33
+Vehicle 81 [P: (-1.958546, 0.0, -2.34), S: (3.917092, 1.896669, 4.722039)]
+Showroom #085 · 1987 Toyota Supra Turbo
+Vehicle 85 [P: (-1.97331, 0.0, -2.31), S: (3.946621, 2.269355, 4.62)]
+Showroom #087 · BMW M4 GT3
+Vehicle 87 [P: (-1.989622, 0.0, -2.51), S: (3.979245, 1.910832, 5.02)]
+Showroom #088 · 1999 Dodge Viper GTS-R ORECA
+Vehicle 88 [P: (-1.910444, 0.0, -2.245), S: (3.82056, 1.679003, 4.495398)]
+Showroom #089 · BMW M4 DTM
+Vehicle 89 [P: (-0.96414, 0.0, -2.475), S: (1.92828, 1.353951, 4.968241)]
+Showroom #091 · 1989 Audi 90 quattro IMSA GTO
+Vehicle 91 [P: (-1.880595, 0.0, -2.345), S: (3.70336, 1.757966, 4.69)]
+Showroom #092 · 2024 Porsche 992 GT3 R
+Vehicle 92 [P: (-1.978164, 0.0, -2.4), S: (3.952276, 1.261916, 4.8)]
+Showroom #093 · McLaren GT3
+Vehicle 93 [P: (-1.002311, 0.0, -2.25), S: (2.004622, 1.162501, 4.503107)]
+Showroom #094 · Toyota GR GT3
+Vehicle 94 [P: (-2.101655, 0.0, -2.48), S: (4.203249, 1.772153, 4.96)]
+Showroom #095 · 2020 McLaren 720S GT3
+Vehicle 95 [P: (-2.13983, 0.0, -2.4), S: (4.279657, 1.927572, 4.816683)]
+Showroom #097 · 2011 BMW M3 GT2 (Le Mans)
+Vehicle 97 [P: (-2.072847, 0.0, -2.335), S: (4.145693, 1.841008, 4.686169)]
+Showroom #098 · BMW M3 E30 DTM
+Vehicle 98 [P: (-1.759646, 0.0, -2.18), S: (3.519285, 1.798217, 4.406249)]
+Showroom #099 · 1996 BMW 320i STW Fina
+Vehicle 99 [P: (-1.867727, 0.0, -2.23), S: (3.735453, 1.735725, 4.463903)]
+Showroom #100 · 1970 BMW 3.0 CSL
+Vehicle 100 [P: (-1.784464, 0.0, -2.295), S: (3.568928, 1.78474, 4.596177)]
+Showroom #101 · 2011 Volvo C30 WTCC
+Vehicle 101 [P: (-2.020751, 0.0, -2.135), S: (4.041503, 1.786869, 4.367635)]
+Showroom #102 · 2004 Cadillac CTS-V race car
+Vehicle 102 [P: (-1.834563, 0.0, -2.5), S: (3.669127, 1.763896, 5.103756)]
+Showroom #103 · 1996 BMW 320i STW Custom Livery
+Vehicle 103 [P: (-1.867727, 0.0, -2.23), S: (3.735453, 1.735725, 4.463903)]
+Showroom #105 · Ferrari 488 Pista
+Vehicle 105 [P: (-2.054769, 0.0, -2.305), S: (4.109537, 2.029968, 4.61)]
+Showroom #106 · Ferrari f40
+Vehicle 106 [P: (-1.940444, 0.0, -2.215), S: (3.881007, 1.902636, 4.43)]
+Showroom #108 · Chevrolet Corvette C7 Stingray
+Vehicle 108 [P: (-1.081363, 0.0, -2.25), S: (2.160145, 1.961383, 4.5)]
+Showroom #109 · Dodge Viper ACR Extreme Aero
+Vehicle 109 [P: (-1.952055, 0.0, -2.275), S: (3.904109, 1.713482, 4.550017)]
+Showroom #110 · Lamborghini Gallardo 2010
+Vehicle 110 [P: (-1.95351, 0.0, -2.17), S: (3.90702, 1.861964, 4.34)]
+Showroom #111 · McLaren Spider
+Vehicle 111 [P: (-2.19687, -0.09804, -2.295), S: (4.39374, 1.505072, 4.59)]
+Showroom #112 · McLaren Senna Free
+Vehicle 112 [P: (-2.131505, 0.0, -2.412164), S: (4.262861, 1.877166, 4.782164)]
+Showroom #113 · 2010 Mercedes SLS AMG
+Vehicle 113 [P: (-1.399369, 0.0, -2.32), S: (2.798738, 2.117803, 4.64)]
+Showroom #114 · Porsche 911 GT2 RS With Angle Eyes
+Vehicle 114 [P: (-1.984221, 0.0, -2.275), S: (3.968441, 1.74669, 4.55)]
+Showroom #115 · Porsche 718 Boxster Spyder RS
+Vehicle 115 [P: (-1.988954, 0.0, -2.21), S: (3.977908, 1.837492, 4.42)]
+Showroom #120 · Pagani Huayra
+Vehicle 120 [P: (-1.577507, 0.0, -2.33), S: (3.156809, 1.635546, 4.66)]
+Showroom #122 · Porsche 911 (930) Turbo 1975
+Vehicle 122 [P: (-1.712154, 0.0, -2.145), S: (3.424307, 1.71296, 4.353621)]
+Showroom #123 · Bugatti Divo
+Vehicle 123 [P: (-2.126843, -0.108304, -2.32), S: (4.253681, 1.302292, 4.64)]
+Showroom #124 · Koenigsegg Agera RS
+Vehicle 124 [P: (-1.082638, 0.0, -2.145), S: (2.165276, 1.743593, 4.309943)]
+Showroom #125 · Bugatti Veyron
+Vehicle 125 [P: (-1.059734, 0.0, -2.23), S: (2.119467, 1.259381, 4.46)]
+Showroom #126 · Koenigsegg One:1
+Vehicle 126 [P: (-1.142885, 0.0, -2.25), S: (2.28577, 1.176819, 4.5)]
+Showroom #127 · Koenigsegg Gemera LB⭐silhouette
+Vehicle 127 [P: (-1.816464, 0.0, -2.55), S: (3.632929, 2.37564, 5.1)]
+Showroom #128 · Bugatti Tourbillon 2024
+Vehicle 128 [P: (-2.452745, -0.088531, -2.335), S: (4.905489, 1.277757, 4.67)]
+Showroom #131 · Mercedes AMG One
+Vehicle 131 [P: (-1.706512, 0.0, -2.38), S: (3.418112, 2.074732, 4.76)]
+Showroom #132 · Pagani Huayra R
+Vehicle 132 [P: (-1.973278, -0.086813, -2.552567), S: (3.946556, 1.675013, 5.002568)]
+Showroom #133 · 2022 | Pagani Utopia
+Vehicle 133 [P: (-2.202559, 0.0, -2.32), S: (4.405118, 1.304577, 4.64)]
+Showroom #134 · Mclaren W1
+Vehicle 134 [P: (-1.532709, 0.0, -2.32), S: (3.067492, 2.016279, 4.750043)]
+Showroom #135 · 2023 | Aston Martin valhalla concept
+Vehicle 135 [P: (-2.184124, 0.0, -2.275), S: (4.354177, 1.936817, 4.55)]
+Showroom #136 · 2010 | Porsche 918 Spyder Concept Study updated
+Vehicle 136 [P: (-1.846193, 0.0, -2.325), S: (3.687499, 1.386107, 4.650001)]
+Showroom #140 · 2024 Ferrari 499P
+Vehicle 140 [P: (-1.033784, 0.0, -2.55), S: (2.067568, 1.250057, 5.1)]
+Showroom #141 · Ford GT40 MkII
+Vehicle 141 [P: (-1.068527, -0.749287, -2.03), S: (2.137107, 2.446022, 4.130904)]
+Showroom #142 · Alpine A480 Le Mans Hypercar
+Vehicle 142 [P: (-0.977901, 0.0, -2.35), S: (1.955803, 1.371959, 4.7)]
+Showroom #143 · Le Mans Prototype
+Vehicle 143 [P: (-0.924992, 0.0, -2.45), S: (1.849983, 1.336328, 4.9)]
+Showroom #159 · Formula 1 Genérico 2
+Vehicle 159 [P: (-1.018519, 0.0, -2.75), S: (2.037037, 1.155092, 5.5)]
+Showroom #175 · Classic Shelby Mustang
+Vehicle 175 [P: (-0.911228, 0.0, -2.4), S: (1.822457, 1.730713, 4.8)]
+Showroom #179 · Dodge Viper 2010
+Vehicle 179 [P: (-1.028368, 0.0, -2.23), S: (2.056736, 1.706232, 4.46)]
+Showroom #180 · 1965 Ford Mustang
+Vehicle 180 [P: (-1.904126, 0.0, -2.305), S: (3.808233, 1.793953, 4.61)]
+Showroom #181 · Ford Mustang Shelby 2012
+Vehicle 181 [P: (-2.113991, 0.0, -2.39), S: (4.227979, 1.993618, 4.78)]
+Showroom #183 · Ford Mustang Shelby GT500
+Vehicle 183 [P: (-2.107925, 0.0, -2.415), S: (4.215849, 2.079095, 4.879835)]
+Showroom #184 · Ford Mustang Mach 1
+Vehicle 184 [P: (-1.263759, 0.0, -2.412205), S: (2.527519, 2.064923, 4.921747)]
+Showroom #185 · 1967 Ford Mustang Fastback - 4096px²
+Vehicle 185 [P: (-1.830266, 0.0, -2.325), S: (3.660533, 1.883307, 4.675548)]
+Showroom #186 · dodge challenger srt8
+Vehicle 186 [P: (-2.141876, 0.0, -2.51), S: (4.281455, 1.99992, 5.02)]
+Showroom #188 · Dodge Viper SRT
+Vehicle 188 [P: (-1.886582, 0.0, -2.235), S: (3.773291, 2.01962, 4.47)]
+Showroom #189 · BMW M3 GTR E46 (2005)
+Vehicle 189 [P: (-1.83544, 0.0, -2.305), S: (3.67088, 1.330256, 4.61)]
+Showroom #190 · Daewoo Lanos 1.3
+Vehicle 190 [P: (-1.587943, 0.0, -2.12), S: (3.175886, 1.834441, 4.313293)]
+Showroom #003 · Elegant 60s Sportscar
+Showroom #190 · Daewoo Lanos 1.3
+Showroom checks passed
