@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Environment" path="res://assets/effects/Day.tres" id="sky"]
+[ext_resource type="ArrayMesh" path="res://assets/models/Landscape_Sea.obj" id="ocean"]
+[ext_resource type="Material" path="res://assets/materials/Sea.tres" id="current"]
+[ext_resource type="ArrayMesh" path="res://assets/models/Crag_Talus.obj" id="rock"]
+[ext_resource type="Material" path="res://assets/materials/Talus.tres" id="stone"]
+
+[node name="WaterPreview" type="Node3D"]
+
+[node name="Sky" type="WorldEnvironment" parent="."]
+environment = ExtResource("sky")
+
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(0, 2.8, 0)
+rotation_degrees = Vector3(-19, 0, 0)
+current = true
+far = 4000.0
+fov = 52.0
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-18, 162, 0)
+light_color = Color(1, 0.86, 0.65, 1)
+light_energy = 1.7
+
+[node name="Water" type="MeshInstance3D" parent="."]
+mesh = ExtResource("ocean")
+material_override = ExtResource("current")
+cast_shadow = 0
+
+[node name="Headland" type="MeshInstance3D" parent="."]
+position = Vector3(-86, -24, -125)
+scale = Vector3(72, 42, 39)
+mesh = ExtResource("rock")
+material_override = ExtResource("stone")
+
+[node name="Reef" type="MeshInstance3D" parent="."]
+position = Vector3(6, -1.6, -8)
+scale = Vector3(4, 2.7, 2.8)
+mesh = ExtResource("rock")
+material_override = ExtResource("stone")

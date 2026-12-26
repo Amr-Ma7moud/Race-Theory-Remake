@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="AudioStream" path="res://assets/effects/audio/TireSkid.ogg" id="clip"]
+
+[node name="TireSkid" type="AudioStreamPlayer"]
+stream = ExtResource("clip")
+volume_db = -6.0
+autoplay = true

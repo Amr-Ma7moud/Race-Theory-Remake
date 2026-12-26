@@ -1,0 +1,24 @@
+[gd_resource type="Environment" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/Cirrus.res" id="clouds"]
+
+[sub_resource type="ProceduralSkyMaterial" id="gradient"]
+sky_top_color = Color(0.19,0.26,0.36, 1)
+sky_horizon_color = Color(0.46,0.56,0.65, 1)
+ground_horizon_color = Color(0.46,0.56,0.65, 1)
+sky_curve = 0.19
+sky_cover = ExtResource("clouds")
+sky_cover_modulate = Color(1,1,1,0.55)
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("gradient")
+
+[resource]
+background_mode = 2
+sky = SubResource("sky")
+tonemap_mode = 2
+fog_enabled = true
+fog_density = 0.009
+fog_light_color = Color(0.46,0.56,0.65, 1)
+fog_sky_affect = 0.18
+glow_enabled = true

@@ -1,6 +1,8 @@
-[gd_resource type="StandardMaterial3D" format=3]
-[resource]
-cull_mode = 2
-texture_filter = 5
-albedo_color = Color(0.21000,0.31000,0.13000,1)
+[gd_resource type="ShaderMaterial" format=3]
 
+[ext_resource type="Shader" path="res://assets/shaders/breeze.gdshader" id="wind"]
+
+[resource]
+shader = ExtResource("wind")
+shader_parameter/tint = Color(0.21, 0.31, 0.13, 1)
+shader_parameter/bend = 0.16

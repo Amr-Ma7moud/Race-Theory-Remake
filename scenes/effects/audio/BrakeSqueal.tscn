@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="AudioStream" path="res://assets/effects/audio/BrakeSqueal.ogg" id="clip"]
+
+[node name="BrakeSqueal" type="AudioStreamPlayer"]
+stream = ExtResource("clip")
+volume_db = -10.0
+autoplay = true

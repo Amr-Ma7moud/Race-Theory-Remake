@@ -1,12 +1,12 @@
-[gd_resource type="StandardMaterial3D" format=3]
-[ext_resource type="Texture2D" path="res://assets/textures/Swell.png" id="sea"]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bpln4566nx2oc"]
+
+[ext_resource type="Texture2D" path="res://assets/textures/Variation.res" id="noise"]
+[ext_resource type="Texture2D" uid="uid://bwgfdix12ibm" path="res://assets/textures/Swell.png" id="sea"]
+[ext_resource type="Shader" uid="uid://dig2q76gnoo1d" path="res://assets/shaders/coast.gdshader" id="shader"]
+
 [resource]
-cull_mode = 2
-texture_filter = 5
-albedo_color = Color(0.06800,0.32000,0.38600,1)
-roughness = 0.21
-metallic = 0.32
-normal_enabled = true
-normal_scale = 0.42
-normal_texture = ExtResource("sea")
-uv1_scale = Vector3(340,340,1)
+render_priority = 0
+shader = ExtResource("shader")
+shader_parameter/swell = ExtResource("sea")
+shader_parameter/variation = ExtResource("noise")
+shader_parameter/current_speed = 1.0

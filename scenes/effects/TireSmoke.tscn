@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/effects/plume.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://assets/textures/Variation.res" id="noise"]
+
+[sub_resource type="ShaderMaterial" id="cloud"]
+shader = ExtResource("shader")
+shader_parameter/turbulence = ExtResource("noise")
+shader_parameter/tint = Color(0.9, 0.94, 1.0, 1)
+shader_parameter/opacity = 0.29
+
+[sub_resource type="QuadMesh" id="sprite"]
+material = SubResource("cloud")
+size = Vector2(1.55, 1.55)
+
+[sub_resource type="Curve" id="growth"]
+_data = [Vector2(0, 0.12), 0.0, 1.7, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="curve"]
+curve = SubResource("growth")
+
+[sub_resource type="ParticleProcessMaterial" id="motion"]
+direction = Vector3(0, 0.55, 1)
+spread = 28.0
+initial_velocity_min = 0.8
+initial_velocity_max = 1.85
+angle_min = -180.0
+angle_max = 180.0
+angular_velocity_min = -50.0
+angular_velocity_max = 50.0
+gravity = Vector3(0.32, 0.8, 0)
+scale_min = 0.7
+scale_max = 1.45
+scale_curve = SubResource("curve")
+
+[node name="TireSmoke" type="GPUParticles3D"]
+amount = 32
+lifetime = 1.6
+fixed_fps = 30
+cast_shadow = 0
+draw_order = 3
+visibility_aabb = AABB(-3, -2, -2, 7, 7, 7)
+process_material = SubResource("motion")
+draw_pass_1 = SubResource("sprite")
