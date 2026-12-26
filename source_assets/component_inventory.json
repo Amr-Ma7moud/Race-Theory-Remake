@@ -347,7 +347,14 @@
         "RedTintGlass"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelMirrorL",
+      "PanelMirrorR",
+      "PanelDoorFL",
+      "PanelDoorFR",
+      "PanelEngineCover",
+      "PanelWing"
+    ],
     "wheel_origins_model_space": {
       "SpinRL": [
         -0.8266900777816772,
@@ -752,7 +759,10 @@
         "Meshescaliperlfsub21Mtl"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelWing",
+      "PanelHood"
+    ],
     "wheel_origins_model_space": {
       "SpinFL": [
         -0.7169116735458374,
@@ -1232,7 +1242,12 @@
         "NANA-verre"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelHood",
+      "PanelEngineCover",
+      "PanelDoorFL",
+      "PanelDoorFR"
+    ],
     "wheel_origins_model_space": {
       "SpinFL": [
         -0.7139626741409302,
@@ -1284,7 +1299,12 @@
         "280z_Windows"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelHood",
+      "PanelDoorFL",
+      "PanelTrunk",
+      "PanelDoorFR"
+    ],
     "wheel_origins_model_space": {
       "SpinFL": [
         0.6273215413093567,
@@ -1340,6 +1360,7 @@
       ]
     },
     "panels": [
+      "PanelWing",
       "PanelMirrorL",
       "PanelMirrorR"
     ],
@@ -1377,7 +1398,12 @@
     "rigs": [],
     "animations": [],
     "name_matches": {},
-    "panels": [],
+    "panels": [
+      "PanelTrunk",
+      "PanelHood",
+      "PanelDoorFL",
+      "PanelDoorFR"
+    ],
     "wheel_origins_model_space": {
       "SpinFL": [
         -0.7020790278911591,
@@ -1480,7 +1506,12 @@
         "BMW_E30_M3_WINDOWS"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelDoorFL",
+      "PanelDoorFR",
+      "PanelTrunk",
+      "PanelHood"
+    ],
     "wheel_origins_model_space": {
       "SpinFR": [
         -0.6972881555557251,
@@ -1844,7 +1875,16 @@
         "TL_Glass_RNM.001"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelDoorFL",
+      "PanelDoorFR",
+      "PanelWiperR",
+      "PanelWiperL",
+      "PanelDoorRL",
+      "PanelDoorRR",
+      "PanelHood",
+      "PanelTrunk"
+    ],
     "wheel_origins_model_space": {
       "SpinRL": [
         -0.7036910355091095,
@@ -2062,7 +2102,14 @@
         "Translucent_Glass_Gray"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelTrunk",
+      "PanelHood",
+      "PanelDoorFL",
+      "PanelDoorFR",
+      "PanelHeadlightL",
+      "PanelHeadlightR"
+    ],
     "wheel_origins_model_space": {
       "SpinFL": [
         -0.6801641285419464,
@@ -2107,7 +2154,13 @@
         "windows"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelDoorFR",
+      "PanelDoorFL",
+      "PanelHood",
+      "PanelTrunk",
+      "PanelWing"
+    ],
     "wheel_origins_model_space": {
       "SpinFL": [
         -0.8676280677318573,
@@ -2174,7 +2227,14 @@
         "window.005"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelDoorFL",
+      "PanelDoorFR",
+      "PanelHood",
+      "PanelTrunk",
+      "PanelWiper",
+      "PanelWing"
+    ],
     "wheel_origins_model_space": {
       "SpinRL": [
         -0.760155588388443,
@@ -2369,7 +2429,13 @@
         "GENERIC_WINDOWS.002"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelWing",
+      "PanelDoorFL",
+      "PanelDoorFR",
+      "PanelHood",
+      "PanelWiper"
+    ],
     "wheel_origins_model_space": {
       "SpinFL": [
         -0.8379960656166077,
@@ -2873,6 +2939,10 @@
       ]
     },
     "panels": [
+      "PanelDoorFL",
+      "PanelHood",
+      "PanelTrunk",
+      "PanelDoorFR",
       "PanelWiper"
     ],
     "wheel_origins_model_space": {
@@ -3206,7 +3276,13 @@
         "WC_TEAM_WINDOWS_PA.002"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelWiper",
+      "PanelDoorFR",
+      "PanelDoorFL",
+      "PanelHood",
+      "PanelWing"
+    ],
     "wheel_origins_model_space": {
       "SpinFL": [
         -0.8255449831485748,
@@ -3446,7 +3522,14 @@
         "glass.001"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelHood",
+      "PanelTrunk",
+      "PanelDoorRL",
+      "PanelDoorFL",
+      "PanelDoorRR",
+      "PanelDoorFR"
+    ],
     "wheel_origins_model_space": {
       "SpinRL": [
         -0.7447876334190369,
@@ -3507,7 +3590,12 @@
         "lightglass"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelDoorFL",
+      "PanelDoorFR",
+      "PanelTrunk",
+      "PanelHood"
+    ],
     "wheel_origins_model_space": {
       "SpinFL": [
         -0.775853306055069,
@@ -3565,7 +3653,14 @@
         "Vc30windows10011Mtl"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelDoorFL",
+      "PanelDoorFR",
+      "PanelTrunk",
+      "PanelHood",
+      "PanelWiperL",
+      "PanelWiperR"
+    ],
     "wheel_origins_model_space": {
       "SpinRR": [
         0.775190144777298,
@@ -3621,7 +3716,14 @@
         "glass.001"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelTrunk",
+      "PanelHood",
+      "PanelDoorFL",
+      "PanelDoorFR",
+      "PanelDoorRL",
+      "PanelDoorRR"
+    ],
     "wheel_origins_model_space": {
       "SpinFL": [
         -0.7401956915855408,
@@ -3666,7 +3768,14 @@
         "glass.001"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelHood",
+      "PanelTrunk",
+      "PanelDoorRL",
+      "PanelDoorFL",
+      "PanelDoorRR",
+      "PanelDoorFR"
+    ],
     "wheel_origins_model_space": {
       "SpinRL": [
         -0.7447876334190369,
@@ -3822,7 +3931,12 @@
         "M_LGlass_InnerClear_SetA_Max_Red LG_0"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelEngineCover",
+      "PanelDoorFL",
+      "PanelDoorFR",
+      "PanelHood"
+    ],
     "wheel_origins_model_space": {
       "SpinFL": [
         -0.8276470303535461,
@@ -3870,7 +3984,13 @@
         "F40_Window.001"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelHeadlightL",
+      "PanelHeadlightR",
+      "PanelDoorFL",
+      "PanelDoorFR",
+      "PanelEngineCover"
+    ],
     "wheel_origins_model_space": {
       "SpinRL": [
         -0.789587676525116,
@@ -3909,7 +4029,12 @@
         "Paint7Mtl"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelTrunk",
+      "PanelMirrorL",
+      "PanelHood",
+      "PanelMirrorR"
+    ],
     "wheel_origins_model_space": {
       "SpinFL": [
         -0.7854795753955841,
@@ -4001,7 +4126,12 @@
         "window_o"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelWing",
+      "PanelDoorFL",
+      "PanelHood",
+      "PanelDoorFR"
+    ],
     "wheel_origins_model_space": {
       "SpinRL": [
         -0.8543555438518524,
@@ -4227,6 +4357,8 @@
       ]
     },
     "panels": [
+      "PanelDoorFL",
+      "PanelDoorFR",
       "PanelHood",
       "PanelEngineCover",
       "PanelWing"
@@ -4289,7 +4421,12 @@
         "Glass_Full"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelDoorFL",
+      "PanelDoorFR",
+      "PanelWing",
+      "PanelHood"
+    ],
     "wheel_origins_model_space": {
       "SpinFL": [
         -0.8493569791316986,
@@ -4600,7 +4737,12 @@
         "Glass_Windows.005"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelWing",
+      "PanelDoorFL",
+      "PanelDoorFR",
+      "PanelHood"
+    ],
     "wheel_origins_model_space": {
       "SpinFL": [
         -0.8334919512271881,
@@ -4665,7 +4807,12 @@
         "GlassRedMtl"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelDoorFL",
+      "PanelWing",
+      "PanelDoorFR",
+      "PanelHood"
+    ],
     "wheel_origins_model_space": {
       "SpinFL": [
         -0.7805044949054718,
@@ -6000,7 +6147,13 @@
         "Window_Geo_lodA_RED_GLASS_0_49"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelDoorFL",
+      "PanelHood",
+      "PanelWing",
+      "PanelDoorFR",
+      "PanelEngineCover"
+    ],
     "wheel_origins_model_space": {
       "SpinRL": [
         -0.7444747090339661,
@@ -6056,7 +6209,12 @@
         "pag_glass_black"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelDoorFL",
+      "PanelDoorFR",
+      "PanelSpoilerL",
+      "PanelSpoilerR"
+    ],
     "wheel_origins_model_space": {
       "SpinFL": [
         -0.8196722865104675,
@@ -6091,7 +6249,14 @@
     "rigs": [],
     "animations": [],
     "name_matches": {},
-    "panels": [],
+    "panels": [
+      "PanelEngineCover",
+      "PanelMirrorL",
+      "PanelMirrorR",
+      "PanelHood",
+      "PanelDoorFL",
+      "PanelDoorFR"
+    ],
     "wheel_origins_model_space": {
       "SpinRL": [
         -0.7306835353374481,
@@ -6128,7 +6293,11 @@
         "window_Material.002_0"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelDoorFL",
+      "PanelDoorFR",
+      "PanelWing"
+    ],
     "wheel_origins_model_space": {
       "SpinRL": [
         -0.8364814221858978,
@@ -6252,7 +6421,11 @@
     "rigs": [],
     "animations": [],
     "name_matches": {},
-    "panels": [],
+    "panels": [
+      "PanelMirrorL",
+      "PanelWing",
+      "PanelMirrorR"
+    ],
     "wheel_origins_model_space": {
       "SpinRL": [
         -0.8757469952106476,
@@ -6305,7 +6478,11 @@
         "object_glass_0"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelMirrorL",
+      "PanelWing",
+      "PanelMirrorR"
+    ],
     "wheel_origins_model_space": {
       "SpinFL": [
         -0.8760278224945068,
@@ -6481,7 +6658,12 @@
         "paint"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelDoorFL",
+      "PanelHood",
+      "PanelDoorFR",
+      "PanelEngineCover"
+    ],
     "wheel_origins_model_space": {
       "SpinRL": [
         -0.911445289850235,
@@ -6575,7 +6757,11 @@
         "Window_Geo_lodA_GlassRed_0"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelDoorFL",
+      "PanelDoorFR",
+      "PanelWing"
+    ],
     "wheel_origins_model_space": {
       "SpinFL": [
         -0.8785302042961121,
@@ -6641,7 +6827,11 @@
         "Fsteer0091Mtl"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelDoorFL",
+      "PanelDoorFR",
+      "PanelWing"
+    ],
     "wheel_origins_model_space": {
       "SpinRL": [
         -0.8517394065856934,
@@ -6791,6 +6981,10 @@
       ]
     },
     "panels": [
+      "PanelDoorFL",
+      "PanelDoorFR",
+      "PanelHood",
+      "PanelWing",
       "PanelFlapL",
       "PanelFlapR"
     ],
@@ -6850,7 +7044,14 @@
         "glass_int"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelEngineCover",
+      "PanelDoorFL",
+      "PanelDoorFR",
+      "PanelMirrorL",
+      "PanelMirrorR",
+      "PanelWiper"
+    ],
     "wheel_origins_model_space": {
       "SpinRL": [
         -0.8587428629398346,
@@ -7553,7 +7754,12 @@
         "Paint1Mtl"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelWing",
+      "PanelDoorFL",
+      "PanelDoorFR",
+      "PanelEngineCover"
+    ],
     "wheel_origins_model_space": {
       "SpinRL": [
         -0.6699806302785873,
@@ -7685,7 +7891,9 @@
     "rigs": [],
     "animations": [],
     "name_matches": {},
-    "panels": [],
+    "panels": [
+      "PanelWing"
+    ],
     "wheel_origins_model_space": {
       "SpinFL": [
         -0.7157038450241089,
@@ -7715,7 +7923,11 @@
     "rigs": [],
     "animations": [],
     "name_matches": {},
-    "panels": [],
+    "panels": [
+      "PanelMirrorL",
+      "PanelWing",
+      "PanelMirrorR"
+    ],
     "wheel_origins_model_space": {
       "SpinFL": [
         -0.7636629045009613,
@@ -7745,7 +7957,12 @@
     "rigs": [],
     "animations": [],
     "name_matches": {},
-    "panels": [],
+    "panels": [
+      "PanelEngineCover",
+      "PanelMirrorL",
+      "PanelWiper",
+      "PanelMirrorR"
+    ],
     "wheel_origins_model_space": {
       "SpinRL": [
         -0.7318718135356903,
@@ -7781,7 +7998,11 @@
         "Wheel1Mtl"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelMirrorL",
+      "PanelMirrorR",
+      "PanelTrunk"
+    ],
     "wheel_origins_model_space": {
       "SpinRL": [
         -0.76791051030159,
@@ -7822,7 +8043,14 @@
         "glass1"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelDoorFL",
+      "PanelDoorFR",
+      "PanelTrunk",
+      "PanelHood",
+      "PanelWiperL",
+      "PanelWiperR"
+    ],
     "wheel_origins_model_space": {
       "SpinFL": [
         -0.716466635465622,
@@ -7864,7 +8092,12 @@
         "Phare_glass"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelHood",
+      "PanelTrunk",
+      "PanelDoorFL",
+      "PanelDoorFR"
+    ],
     "wheel_origins_model_space": {
       "SpinFL": [
         -0.7919876277446747,
@@ -8345,7 +8578,12 @@
         "FordMustangWindow_MTL"
       ]
     },
-    "panels": [],
+    "panels": [
+      "PanelDoorFL",
+      "PanelTrunk",
+      "PanelHood",
+      "PanelDoorFR"
+    ],
     "wheel_origins_model_space": {
       "SpinFL": [
         -0.7361975908279419,
@@ -8845,6 +9083,7 @@
       ]
     },
     "panels": [
+      "PanelTrunk",
       "PanelDoorFR",
       "PanelDoorFL",
       "PanelHood"

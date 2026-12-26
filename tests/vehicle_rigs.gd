@@ -9,6 +9,8 @@ func _initialize() -> void:
 
 func _run() -> void:
 	var checked := 0
+	var vertices := 0
+	var shadow_vertices := 0
 	var selected := OS.get_cmdline_user_args()
 	for entry in Catalog.discover():
 		if selected and not str(entry.catalog_id) in selected:
@@ -22,6 +24,28 @@ func _run() -> void:
 		var proxy = car.create_body_proxy()
 		assert(proxy != null and proxy.shape.size.z > 3.0)
 		proxy.free()
+		var hull = car.create_body_hull()
+		assert(hull and hull.shape is ConvexPolygonShape3D and not hull.get_parent())
+		var points: PackedVector3Array = hull.shape.points
+		assert(points.size() >= 4 and points.size() <= 98)
+		var bounds := AABB(points[0], Vector3.ZERO)
+		for point in points:
+			assert(point.is_finite())
+			bounds = bounds.expand(point)
+		assert(bounds.has_volume() and bounds.size.z > 3 and bounds.size.z < 6)
+		assert(bounds.position.y > -0.01 and bounds.size.x > 1.0)
+		hull.free()
+		var total := 0
+		var shadows := 0
+		for instance in car.find_children("*", "MeshInstance3D", true, false):
+			var mesh := instance.mesh as ArrayMesh
+			assert(mesh.shadow_mesh != null)
+			for i in mesh.get_surface_count():
+				total += mesh.surface_get_array_len(i)
+				shadows += mesh.shadow_mesh.surface_get_array_len(i)
+		assert(shadows > 0 and shadows <= total)
+		vertices += total
+		shadow_vertices += shadows
 		for wheel in car.wheels:
 			var start: Transform3D = wheel.rotor.global_transform
 			var fixed := wheel.find_child("Carrier*", false, false) as Node3D
@@ -42,5 +66,6 @@ func _run() -> void:
 		car.free()
 		checked += 1
 	assert(checked == (selected.size() if selected else 72))
+	print("Vertices ", vertices, " shadow vertices ", shadow_vertices)
 	print("Verified ", checked, " cars")
 	quit()
