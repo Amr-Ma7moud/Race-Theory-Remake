@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cx57xkai32khj"]
+
+[ext_resource type="PackedScene" uid="uid://btmqlf4x08vgx" path="res://scenes/speed_hud.tscn" id="1_8oh5l"]
+[ext_resource type="Script" uid="uid://cweoulrjheyqg" path="res://scripts/race.gd" id="1_lrjie"]
+[ext_resource type="PackedScene" uid="uid://o80hufmj13mr" path="res://scenes/sub_menu.tscn" id="3_l1ls3"]
+
+[ext_resource type="Script" path="res://scripts/driving/car_controller.gd" id="4_driver"]
+
+[ext_resource type="Script" path="res://scripts/driving/chase_camera.gd" id="5_camera"]
+
+[node name="race" type="Node3D" unique_id=1911011245]
+script = ExtResource("1_lrjie")
+
+[node name="scene" type="Node3D" parent="." unique_id=924369363]
+
+[node name="car" type="CharacterBody3D" parent="." unique_id=641152329]
+script = ExtResource("4_driver")
+
+[node name="chase_camera" type="Camera3D" parent="car" unique_id=1301267070]
+script = ExtResource("5_camera")
+
+[node name="SpeedHUD" parent="." unique_id=2010459896 instance=ExtResource("1_8oh5l")]
+
+[node name="sub-menu" parent="." unique_id=285530602 instance=ExtResource("3_l1ls3")]
