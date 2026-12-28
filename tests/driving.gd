@@ -36,7 +36,7 @@ func _run() -> void:
 	root.add_child(strip)
 	var wall := CollisionShape3D.new()
 	var barrier := BoxShape3D.new()
-	barrier.size = Vector3(80, 4, 0.15)
+	barrier.size = Vector3(140, 4, 0.15)
 	wall.shape = barrier
 	wall.position = Vector3(0, 2, -10)
 	strip.add_child(wall)
@@ -119,6 +119,35 @@ func _strip() -> void:
 	var metres := start - car.global_position.z
 	check(car.velocity.is_zero_approx() and absf(metres / car.stats.stopping_metres - 1) <= 0.1, "100-0")
 	print("#%03d sprint %.3f s stop %.2f m" % [id, sprint, metres])
+	# Full throttle used to overpower Space. A brief straight tap should
+	# also work when the steering key arrives several frames later.
+	for direction in [-1, 1]:
+		car.reset_to_transform(Transform3D(Basis.IDENTITY, Vector3(0, 1000, 3500)))
+		car.velocity = Vector3.FORWARD * 16
+		car.throttle = 1.0
+		for i in 12:
+			car.drive(DT, 0, 1, 0, true)
+		check(car.velocity.length() < 15 and absf(car.slip) < 0.1, "straight handbrake under throttle")
+		car.drive(DT, 0, 1, 0, false)
+		car.drive(DT, 0, 1, 0, false)
+		for i in 18:
+			car.drive(DT, direction, 1, 0, false)
+		check(car.slip * direction < -3, "steer after Space")
+
+		# A single physics tick of Space should carry a controlled arc for
+		# two seconds on throttle, then unwind without another tap.
+		car.reset_to_transform(Transform3D(Basis.IDENTITY, Vector3(0, 1000, 3500)))
+		car.velocity = Vector3.FORWARD * 24
+		for tick in 120:
+			car.drive(DT, direction, 1, 0, tick == 0)
+			if tick in [59, 89, 119]:
+				var angle := rad_to_deg(atan2(-direction * car.slip, car.velocity.dot(-car.global_basis.z)))
+				check(angle > 22 and angle < 39 and car.handbrake == 0, "sustained powerslide")
+		check(car.velocity.length() > 20 and car.velocity.length() < 31, "controlled drift speed")
+		for tick in 30:
+			car.drive(DT, 0, 1, 0, false)
+		check(absf(car.slip) < 1.5 and car._drift == 0, "straighten after powerslide")
+	car.reset_to_transform(Transform3D(Basis.IDENTITY, Vector3(0, 1000, 3500)))
 	if id in [58, 69, 71]:
 		car.velocity = Vector3.FORWARD * 24
 		for i in 24:
@@ -128,6 +157,19 @@ func _strip() -> void:
 			car.drive(DT, 0, 0, 0, false)
 		print("Drift slip ", peak, " recovered ", car.slip, " exit ", car.speed_kmh)
 		check(peak > 3 and absf(car.slip) < 0.5 and car.speed_kmh > 20, "drift")
+		for direction in [-1, 1]:
+			car.reset_to_transform(Transform3D(Basis.IDENTITY, Vector3(0, 1000, 3500)))
+			car.velocity = Vector3.FORWARD * 24
+			for i in 15:
+				car.drive(DT, direction, 0, 0, true)
+			for i in 12:
+				car.drive(DT, direction, 0.5, 0, false)
+			check(car.slip * direction < -5, "slide after handbrake tap")
+			for i in 12:
+				car.drive(DT, -direction, 0, 0, false)
+			check(absf(car.slip) < 3, "countersteer catch")
+			car.recover()
+			check(car.slip == 0 and car._drift == 0, "clear drift on recovery")
 
 
 func _lap(faces: PackedVector3Array) -> void:
@@ -160,16 +202,43 @@ func _lap(faces: PackedVector3Array) -> void:
 
 
 func _wall() -> void:
-	for angle in [0.0, 0.65]:
+	# Square, oblique and grazing impacts from both sides at full speed.
+	for angle in [0.0, 0.65, -0.65, 1.26, -1.26]:
 		car.global_transform = Transform3D(Basis(Vector3.UP, angle), Vector3(0, 1000, 0))
 		car.velocity = -car.global_basis.z * 500 / 3.6
 		var hits := []
-		car.impacted.connect(func(strength): hits.append(strength), CONNECT_ONE_SHOT)
-		for i in 12:
+		var record := func(strength): hits.append(strength)
+		car.impacted.connect(record)
+		var approach := car.velocity
+		var outgoing := Vector3.ZERO
+		for i in (22 if absf(angle) > 1.0 else 12):
 			car.drive(DT, 0, 0, 0, false)
-		check(hits.size() == 1 and car.position.z > -10, "wall penetration")
-		check(car.velocity.length() < 1 if angle == 0 else car.position.x < -9, "wall response")
+			if not hits.is_empty() and outgoing.is_zero_approx():
+				outgoing = car.velocity
+		car.impacted.disconnect(record)
+		check(hits.size() == 1 and car.position.z > -10, "wall penetration or repeated impact")
+		check(outgoing.z > 0.0 and outgoing.z <= 2.61, "bounded rebound")
+		check(outgoing.length() < approach.length(), "energy loss")
+		if absf(angle) > 1.0:
+			check(absf(outgoing.x) > absf(approach.x) * 0.85, "grazing momentum")
+		if angle != 0:
+			check(absf(car.rotation.y) > absf(angle), "deflect away from wall")
+		else:
+			check(car.gear != -1, "rebound is not reverse")
+		check(car.velocity.length() < 1 if angle == 0 else absf(car.position.x) > 9, "wall response")
 		car.recover()
+
+	# Hold throttle against the wall, then deliberately back out.
+	car.reset_to_transform(Transform3D(Basis.IDENTITY, Vector3(0, 1000, 0)))
+	for i in 100:
+		car.drive(DT, 0, 1, 0, false)
+	check(car.position.z > -10 and car.velocity.length() < 0.5, "pushing into wall")
+	var stopped := car.position.z
+	for i in 40:
+		car.drive(DT, 0, 0, 1, false)
+	check(car.position.z > stopped + 0.7 and car.gear == -1, "reverse away")
+	car.recover()
+
 
 func _top_speed() -> void:
 	car.recover()

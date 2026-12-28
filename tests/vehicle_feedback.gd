@@ -51,6 +51,31 @@ func _run() -> void:
 	check(lamp.emission_energy_multiplier == rest and panels._lamps[0].emission_enabled, "brake release")
 	copy.free()
 
+	# Exercise the real action map and HUD with a single Space tick.
+	car.velocity = -car.global_basis.z * 18.0
+	Input.action_press("drive_throttle")
+	var space := InputEventKey.new()
+	space.physical_keycode = KEY_SPACE
+	space.pressed = true
+	Input.parse_input_event(space)
+	Input.flush_buffered_events()
+	race._physics_process(DT)
+	check(car.handbrake == 1 and race.display.brake == 1 and lamp.emission_energy_multiplier > rest, "Space feedback")
+	space = space.duplicate()
+	space.pressed = false
+	Input.parse_input_event(space)
+	Input.flush_buffered_events()
+	Input.action_press("drive_right")
+	for i in 18:
+		race._physics_process(DT)
+	check(car.slip < -3 and car.handbrake == 0, "W + tap Space + steer")
+	Input.action_release("drive_right")
+	Input.action_release("drive_throttle")
+	car.reset_to_transform(car.spawn)
+	fx.clear()
+	cues.clear()
+	await physics_frame
+
 	for i in 95:
 		car.drive(DT, 0, 1, 0, false)
 		fx.update_feedback(DT)
@@ -63,6 +88,11 @@ func _run() -> void:
 		if i == 5:
 			check(not tires.smoke[0].emitting, "slip delay")
 	check(tires.smoke[0].emitting and fx.sounds.TireSkid.playing and tires.marks.visible_instance_count > 0, "drift")
+	for i in 2:
+		var wheel = car.model.wheels[i + 2]
+		var foot: Vector3 = wheel.global_position - car.global_basis.y * wheel.radius_m
+		check(tires._previous[i].distance_to(foot) < 0.04, "trail ends under rear tire")
+		check(tires.smoke[i].global_position.distance_to(foot) < 0.04, "smoke at contact")
 	car.slip = 2
 	fx.update_feedback(DT)
 	check(tires.smoke[0].emitting, "hysteresis")
@@ -93,6 +123,7 @@ func _run() -> void:
 	car.impact_surface = &"Landscape"
 	car.impacted.emit(4)
 	var quiet: float = fx.sounds.Impact.volume_db
+	var pitch: float = fx.sounds.Impact.pitch_scale
 	car.impacted.emit(12)
 	check(cues.size() == 1 and not tires.sparks.emitting, "impact cooldown")
 	fx.update_feedback(0.25)
@@ -100,10 +131,26 @@ func _run() -> void:
 	check(cues.size() == 1, "persistent scrape")
 	fx.update_feedback(0.5)
 	car.impact_surface = &"Rails"
+	car.impact_normal = car.global_basis.x
+	race.camera.snap()
+	var rest_camera: Vector3 = race.camera.global_position
 	car.impacted.emit(20)
+	check(fx.sounds.Impact.pitch_scale < pitch, "heavy impact pitch")
+	race.camera.update_view(DT, false)
+	var recoil: Vector3 = race.camera.global_position - rest_camera
+	check(recoil.dot(car.impact_normal) < -0.05 and recoil.length() < 0.45, "directional camera impulse")
+	for i in 40:
+		race.camera.update_view(DT, false)
+	check(race.camera.global_position.distance_to(rest_camera) < 0.01, "camera settles")
 	check(cues.size() == 2 and fx.sounds.Impact.volume_db > quiet and tires.sparks.emitting, "hard rail")
 	car.recover()
 	check(not tires.sparks.visible, "reset sparks")
+	car.scrape_speed = 18.0
+	car.scrape_point = car.position + Vector3.LEFT
+	fx.update_feedback(DT)
+	check(tires.sparks.visible and tires.sparks.global_position.is_equal_approx(car.scrape_point), "rail scrape")
+	car.recover()
+	check(car.scrape_speed == 0 and not tires.sparks.visible, "clear rail contact")
 	fx.update_feedback(DT)
 	check(fx.sounds.Idle.playing and tires.marks.visible_instance_count == 0, "fresh idle")
 	var voice = weakref(fx.sounds.Idle)

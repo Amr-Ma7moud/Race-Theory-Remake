@@ -9,6 +9,8 @@ const SLIP_DELAY := 0.12
 
 signal cue_played(clip: StringName)
 
+static var _streams: Dictionary = {}
+
 var tires := Tires.new()
 var sounds := {}
 var _car: Controller
@@ -16,6 +18,8 @@ var _sliding := false
 var _slip_time := 0.0
 var _brake := -1.0
 var _impact_delay := 0.0
+var _impact_strength := 0.0
+var _spark_delay := 0.0
 
 
 func bind(car: Controller, track: Node3D) -> void:
@@ -41,9 +45,15 @@ func _player(clip: String, bus: StringName) -> void:
 	player.name = clip
 	player.bus = bus
 	player.volume_db = -80
-	player.stream = load("res://assets/effects/audio/%s.ogg" % clip)
+	if not _streams.has(clip):
+		_streams[clip] = load("res://assets/effects/audio/%s.ogg" % clip)
+	player.stream = _streams[clip]
 	add_child(player)
 	sounds[clip] = player
+
+
+static func clear_stream_cache() -> void:
+	_streams.clear()
 
 
 func _mix(player: AudioStreamPlayer, volume: float, pitch: float) -> void:
@@ -65,20 +75,29 @@ func _shift(previous: int, current: int) -> void:
 
 
 func _impact(strength: float) -> void:
-	# A continuous scrape can report new impulses every 0.2 s. Require quiet first.
-	var scraping := _impact_delay > 0
-	_impact_delay = 0.45
-	if scraping:
+	# Debounce repeated taps, but never bury a severe crash behind a brush.
+	if _impact_delay > 0 and strength < maxf(15.0, _impact_strength * 1.8):
 		return
-	sounds.Impact.volume_db = lerpf(-22, -6, smoothstep(2, 24, strength))
+	_impact_delay = 0.35
+	_impact_strength = strength
+	var weight := smoothstep(1.5, 25.0, strength)
+	sounds.Impact.volume_db = lerpf(-23, -4, weight)
+	sounds.Impact.pitch_scale = lerpf(1.22, 0.76, weight)
+	if _car.impact_surface == &"Rails":
+		sounds.Impact.pitch_scale *= 1.12
 	sounds.Impact.play()
 	cue_played.emit(&"Impact")
 	if strength >= 7 and _car.impact_surface in [&"Rails", &"Gallery", &"Viaduct", &"Structures"]:
 		tires.strike(_car.impact_point)
+		_spark_delay = 0.3
 
 
 func update_feedback(delta: float) -> void:
 	_impact_delay = maxf(0, _impact_delay - delta)
+	_spark_delay = maxf(0, _spark_delay - delta)
+	if _car.scrape_speed > 10.0 and _spark_delay <= 0:
+		tires.strike(_car.scrape_point)
+		_spark_delay = 0.3
 	var speed := absf(_car.speed_kmh)
 	var rpm := float(_car.rpm)
 	var low := smoothstep(1000, 2400, rpm)
@@ -101,8 +120,9 @@ func update_feedback(delta: float) -> void:
 		_sliding = false
 	var skid := tires.update_wheels(_sliding)
 	_mix(sounds.TireSkid, 0.62 if skid else 0.0, 0.9 + 0.25 * smoothstep(2, 12, slip))
-	if _brake != _car.brake:
-		_brake = _car.brake
+	var braking := maxf(_car.brake, _car.handbrake)
+	if _brake != braking:
+		_brake = braking
 		if _car.model.panels:
 			_car.model.panels.set_brake_intensity(_brake)
 
@@ -114,6 +134,16 @@ func clear() -> void:
 	_sliding = false
 	_slip_time = 0
 	_impact_delay = 0
+	_impact_strength = 0
+	_spark_delay = 0
 	_brake = 0
 	if _car.model.panels:
 		_car.model.panels.set_brake_intensity(0)
+
+
+func shutdown() -> void:
+	clear()
+	for player in sounds.values():
+		if is_instance_valid(player):
+			player.stop()
+			player.stream = null

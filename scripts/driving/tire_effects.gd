@@ -11,14 +11,26 @@ var marks := MultiMesh.new()
 var _next := 0
 var _previous := [Vector3.INF, Vector3.INF]
 var _scree := PackedVector3Array()
+var _scree_bounds := Rect2()
+var _has_scree_bounds := false
 var _car: Controller
+var _contact := PhysicsRayQueryParameters3D.new()
 
 
 func bind(car: Controller, track: Node3D) -> void:
 	_car = car
+	_contact.exclude = [car.get_rid()]
+	_scree.clear()
+	_has_scree_bounds = false
 	var gravel := track.get_node_or_null("Service/Scree") as MeshInstance3D
 	if gravel:
 		_scree = gravel.global_transform * gravel.mesh.get_faces()
+		if not _scree.is_empty():
+			var b := Rect2(Vector2(_scree[0].x, _scree[0].z), Vector2.ZERO)
+			for v in _scree:
+				b = b.expand(Vector2(v.x, v.z))
+			_scree_bounds = b.grow(0.1)
+			_has_scree_bounds = true
 	for i in 2:
 		var plume := _emitter(load("res://scenes/effects/TireSmoke.tscn"))
 		# Concentrate the same 32 particles near the tire at driving speed.
@@ -69,6 +81,8 @@ func strike(point: Vector3) -> void:
 
 
 func _loose(point: Vector3) -> bool:
+	if not _has_scree_bounds or not _scree_bounds.has_point(Vector2(point.x, point.z)):
+		return false
 	# The paved apron shares a collider with the scree turnout.
 	for i in range(0, _scree.size(), 3):
 		var hit = Geometry3D.segment_intersects_triangle(point + Vector3.UP * 0.05,
@@ -82,6 +96,16 @@ func update_wheels(sliding: bool) -> bool:
 	var squeal := false
 	for i in 2:
 		var hit := _car.rear_hits[i]
+		if sliding and _car.contacts >= 2:
+			# Suspension hits precede movement. Sample the posed wheel after
+			# steering and collision resolution so the trail ends at the tire.
+			var wheel := _car.model.wheels[i + 2]
+			var foot := wheel.global_position - _car.global_basis.y * wheel.radius_m
+			_contact.from = foot + Vector3.UP * 0.18
+			_contact.to = foot - Vector3.UP * 0.18
+			hit = _car.get_world_3d().direct_space_state.intersect_ray(_contact)
+			if hit and hit.normal.y < 0.65:
+				hit = {}
 		var pavement := false
 		var loose := false
 		if hit and _car.contacts >= 2:
@@ -115,7 +139,7 @@ func _mark(index: int, point: Vector3, normal: Vector3) -> void:
 	if last.is_finite():
 		var travel := point - last
 		var length := travel.length()
-		if length < 0.15:
+		if length < 0.01:
 			return
 		if length < 3:
 			var across := normal.cross(travel).normalized()
