@@ -26,6 +26,7 @@ const WRONG_WAY_FACE_DOT := -0.5
 const WRONG_WAY_MIN_SPEED := 3.0
 const WRONG_WAY_CLEAR_VEL := 1.5
 const RECOVERY_BACK_M := 10.0
+const RECOVERY_PENALTY := 1.50
 
 var route: RefCounted
 var gates: Array[Dictionary] = []
@@ -98,7 +99,8 @@ func on_recovered() -> void:
 		wrong_way = false
 		wrong_way_changed.emit(false)
 	if state == State.RUNNING:
-		_invalidate("Recovered to track")
+		# Advance the same clock used by the HUD, sector splits and records.
+		sim_time += RECOVERY_PENALTY
 
 
 func get_current_elapsed() -> float:
@@ -116,10 +118,15 @@ func get_recovery_station() -> int:
 	var target_dist: float = route.total_length
 	if next_gate > 0 and next_gate < gates.size():
 		target_dist = float(gates[next_gate]["distance"])
-	var back := RECOVERY_BACK_M
-	if next_gate == 1:
-		back = minf(back, maxf(2.0, target_dist * 0.5))
-	var safe_dist: float = fposmod(target_dist - back, float(route.total_length))
+	# Recover near the driver, not up to a full checkpoint ahead. A station
+	# outside the current interval can belong to another branch of a bend.
+	var cleared: float = gates[next_gate - 1]["distance"]
+	var progress := cleared
+	if _last_station >= 0:
+		var nearest: float = route.distance_at_station(_last_station)
+		if nearest >= cleared and nearest <= target_dist:
+			progress = nearest
+	var safe_dist := maxf(cleared, progress - RECOVERY_BACK_M)
 	return route.station_at_distance(safe_dist)
 
 
@@ -429,3 +436,35 @@ func _try_add_distance(list: Array[float], dist: float, total: float, min_gap: f
 		if delta < min_gap:
 			return
 	list.append(wrapped)
+
+
+# Grid races keep the clock and last cleared gate on recovery. Never sweep
+# the teleport segment or apply the Time Trial recovery penalty.
+func rebase_race(pos: Vector3) -> void:
+	if state == State.INVALID:
+		state = State.RUNNING
+		lap_valid = true
+		invalid_reason = ""
+	_has_prev = true
+	_prev_pos = pos
+	_prev_time = sim_time
+	_last_station = route.find_nearest_station(pos)
+	_wrong_way_time = 0.0
+	wrong_way = false
+	_left_finish_back = false
+	_left_finish_fwd = false
+	_update_finish_band(pos)
+
+
+func race_progress(pos: Vector3) -> float:
+	if state == State.WAITING:
+		return (pos - route.finish_position).dot(route.finish_forward)
+	var low := float(gates[next_gate - 1].distance)
+	var high := float(gates[next_gate].distance) if next_gate < gates.size() else float(route.total_length)
+	var along: float = route.distance_at_station(_last_station)
+	along += (pos - route.points[_last_station]).dot(route.forwards[_last_station])
+	if low == 0 and along > route.total_length * 0.5:
+		along -= route.total_length
+	elif high == route.total_length and along < route.total_length * 0.5:
+		along += route.total_length
+	return clampf(along, low, high)

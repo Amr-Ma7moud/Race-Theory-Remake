@@ -18,7 +18,11 @@ const MAP_SIZE := Vector2(258, 180)
 
 var mode := Mode.FULL:
 	set(value):
+		if mode == value:
+			return
 		mode = value
+		if is_node_ready():
+			_layout_map()
 		queue_redraw()
 var speed := 0
 var gear := "N"
@@ -42,6 +46,7 @@ var reveal := 0.0
 var route_data: RefCounted
 var _animation: Tween
 var _route := PackedVector2Array()
+@onready var _map_layer := Node2D.new()
 var _center := Vector2.ZERO
 var _map_scale := 1.0
 var _finish := Vector2.ZERO
@@ -53,14 +58,30 @@ var _gauge_face := PackedVector2Array()
 var _gauge_outline := PackedVector2Array()
 var _gauge_ticks := PackedVector2Array()
 var _arc_angles := PackedFloat32Array()
+var _rpm_bands := {}
 
 
 func _ready() -> void:
 	_init_gauge_geometry()
 	var world := get_parent().get_parent()
-	if world is Node3D:
+	# Keep the static route in a separate CanvasItem so marker and timer
+	# updates do not tessellate two long antialiased polylines every frame.
+	_map_layer.show_behind_parent = true
+	_map_layer.draw.connect(_draw_route)
+	add_child(_map_layer)
+	if world is Node3D and world.has_node("Circuit/Deck"):
 		_build_map(world)
-	resized.connect(queue_redraw)
+	resized.connect(_layout_map)
+	_layout_map()
+
+
+func _layout_map() -> void:
+	var factor := minf(size.x / 1600.0, size.y / 900.0)
+	_map_layer.visible = mode == Mode.FULL and factor > 0 and not _route.is_empty()
+	if factor > 0:
+		_map_layer.scale = Vector2.ONE * factor
+		_map_layer.position = Vector2(184 * factor, size.y - 144 * factor)
+	queue_redraw()
 
 
 func _init_gauge_geometry() -> void:
@@ -87,11 +108,14 @@ func _init_gauge_geometry() -> void:
 func bind_track(track: Node3D, prebuilt_route: RefCounted = null) -> void:
 	_route.clear()
 	_build_map(track, prebuilt_route)
-	queue_redraw()
+	_map_layer.queue_redraw()
+	_layout_map()
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_H:
 		mode = (mode + 1) % Mode.size()
+		GameSession.default_hud_mode = int(mode)
+		get_node("/root/ProfileStore").changed()
 		get_viewport().set_input_as_handled()
 
 
@@ -223,7 +247,7 @@ func _draw() -> void:
 	if mode == Mode.MINIMAL:
 		return
 	if not _route.is_empty():
-		draw_set_transform(Vector2(184, area.y - 144) * scale_factor, 0, Vector2.ONE * scale_factor)
+		draw_set_transform(_map_layer.position, 0, _map_layer.scale)
 		_draw_map()
 	if place > 0 and field_size >= place:
 		draw_set_transform(Vector2(area.x - 244, 38) * scale_factor, 0, Vector2.ONE * scale_factor)
@@ -285,12 +309,17 @@ func _draw_timer() -> void:
 		_text("GAP", 22, 155, 16, MUTED)
 
 
-func _draw_map() -> void:
-	draw_polyline(_route, Color("08111be0"), 10, true)
-	draw_polyline(_route, WHITE, 4, true)
-	draw_rect(Rect2(_finish - Vector2(7,7), Vector2(14,14)), DARK)
+func _draw_route() -> void:
+	if _route.is_empty():
+		return
+	_map_layer.draw_polyline(_route, Color("08111be0"), 10, true)
+	_map_layer.draw_polyline(_route, WHITE, 4, true)
+	_map_layer.draw_rect(Rect2(_finish - Vector2(7,7), Vector2(14,14)), DARK)
 	for offset in [Vector2(-6,-6), Vector2.ZERO]:
-		draw_rect(Rect2(_finish + offset, Vector2(6,6)), WHITE)
+		_map_layer.draw_rect(Rect2(_finish + offset, Vector2(6,6)), WHITE)
+
+
+func _draw_map() -> void:
 	for rival in _rivals:
 		draw_circle(_project(rival), 6, DARK)
 		draw_circle(_project(rival), 4, WHITE)
@@ -339,7 +368,14 @@ func _draw_gauge() -> void:
 
 
 func _draw_rpm_segments(center: Vector2, seg_sweep: float, lit: int) -> void:
-	# Batch all 40 gauge segments and active glows into one CanvasItem triangle array draw call.
+	# Only 41 distinct meshes exist. Reuse them when the timer or speed changes.
+	if not _rpm_bands.has(lit):
+		_rpm_bands[lit] = _build_rpm_segments(center, seg_sweep, lit)
+	var band: Dictionary = _rpm_bands[lit]
+	RenderingServer.canvas_item_add_triangle_array(get_canvas_item(), band.indices, band.points, band.colors)
+
+
+func _build_rpm_segments(center: Vector2, seg_sweep: float, lit: int) -> Dictionary:
 	var pts := PackedVector2Array()
 	var cols := PackedColorArray()
 	var idxs := PackedInt32Array()
@@ -352,8 +388,7 @@ func _draw_rpm_segments(center: Vector2, seg_sweep: float, lit: int) -> void:
 		if active:
 			_append_arc_band(pts, cols, idxs, center, 153.0 - 14.5, 153.0 + 14.5, a, seg_sweep, steps, Color(color, 0.13))
 		_append_arc_band(pts, cols, idxs, center, 153.0 - 7.5, 153.0 + 7.5, a, seg_sweep, steps, color)
-	if not idxs.is_empty():
-		RenderingServer.canvas_item_add_triangle_array(get_canvas_item(), idxs, pts, cols)
+	return {"indices": idxs, "points": pts, "colors": cols}
 
 
 static func _append_arc_band(pts: PackedVector2Array, cols: PackedColorArray, idxs: PackedInt32Array,

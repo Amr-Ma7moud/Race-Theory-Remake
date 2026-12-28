@@ -173,6 +173,9 @@ func _test_tracker_on_route(key: String, route) -> void:
 		"%s skipped gate did not invalidate" % key)
 	check(is_equal_approx(tracker.best_time, prev_best), "%s invalid attempt modified PB" % key)
 
+	tracker.on_recovered()
+	check(tracker.state == LapTracker.State.INVALID, "%s recovery cleared a missed gate" % key)
+
 	# Recovery while behind gate 1 must NOT jump ahead to gate 5 even if car teleported near gate 5.
 	tracker.reset_attempt()
 	tracker.step(f_pos - f_fwd * 5.0, f_fwd, f_fwd * 50.0, DT)
@@ -183,12 +186,26 @@ func _test_tracker_on_route(key: String, route) -> void:
 	var rec_dist: float = route.distance_at_station(rec_station)
 	check(rec_dist < float(tracker.gates[1]["distance"]) and rec_dist < float(gate5["distance"]),
 		"%s recovery jumped ahead of next_gate" % key)
+	check(rec_dist <= 5.0, "%s recovery advanced the car toward gate 1" % key)
+	var elapsed: float = tracker.get_current_elapsed()
 	tracker.on_recovered()
-	check(tracker.state == LapTracker.State.INVALID, "%s recovery did not invalidate running attempt" % key)
+	check(tracker.state == LapTracker.State.RUNNING and tracker.lap_valid and is_equal_approx(tracker.get_current_elapsed(), elapsed + LapTracker.RECOVERY_PENALTY),
+		"%s recovery should keep timing with a penalty" % key)
 	# First step after recovery must NOT count a teleport crossing through gate 1.
 	var g1: Dictionary = tracker.gates[1]
 	tracker.step((g1["position"] as Vector3) + (g1["forward"] as Vector3) * 4.0, g1["forward"], Vector3.ZERO, DT)
 	check(tracker.next_gate == 1, "%s teleport after recovery crossed gate 1" % key)
+
+	# Two recoveries must count exactly once each in the lap and sector total.
+	tracker.on_recovered()
+	tracker.set_personal_best(-1.0)
+	_drive_synthetic_lap(tracker, route, speed_2, DT, false)
+	var expected: float = elapsed + DT + expected_lap2 + 2 * LapTracker.RECOVERY_PENALTY # Includes the teleport sample above.
+	check(events["completed"].size() == 3 and absf(tracker.best_time - expected) <= DT,
+		"%s recovered lap did not count with both penalties" % key)
+	var splits: PackedFloat32Array = tracker.best_sectors
+	check(splits.size() == 3 and absf(splits[0] + splits[1] + splits[2] - expected) <= DT,
+		"%s recovered sector total mismatch" % key)
 
 	# High-speed crossing (150 m single tick across finish line) must still trigger.
 	tracker.reset_attempt()
@@ -309,7 +326,7 @@ func _test_live_modes() -> void:
 	free_race.free()
 	await process_frame
 
-	# Time Trial: waiting state, pause freezes clock, recovery invalidates and stays behind gate,
+	# Time Trial: waiting state, pause freezes clock, recovery adds time and stays behind gate,
 	# restart returns to Slot01/READY and preserves personal best.
 	GameSession.clear_records()
 	GameSession.selected_mode = GameSession.Mode.TIME_TRIAL
@@ -354,16 +371,19 @@ func _test_live_modes() -> void:
 	await physics_frame
 	check(not paused and dir.tracker.sim_time > t_before_pause, "clock did not resume")
 
-	# Teleport far past finish (near gate 5) and trigger recovery -> must stay behind gate 1, invalidate.
+	# Teleport far past finish (near gate 5) and trigger recovery -> must stay behind gate 1 and keep timing.
 	var gate5: Dictionary = dir.tracker.gates[5]
 	car.global_transform = Transform3D(Basis.looking_at(gate5["forward"], gate5["up"]), gate5["position"])
-	dir.recover_car()
+	var before_recovery: float = dir.tracker.get_current_elapsed()
+	Input.action_press("drive_recover")
+	await physics_frame
+	Input.action_release("drive_recover")
 	await physics_frame
 	var g1: Dictionary = dir.tracker.gates[1]
 	var behind_g1: float = (car.global_position - (g1["position"] as Vector3)).dot(g1["forward"] as Vector3)
 	check(behind_g1 < -1.0, "live recovery jumped past next required gate (behind=%.2f)" % behind_g1)
-	check(dir.tracker.state == LapTracker.State.INVALID, "live recovery did not invalidate attempt")
-	check(hud.status_text == "INVALID", "HUD did not show INVALID after recovery")
+	check(dir.tracker.state == LapTracker.State.RUNNING and dir.tracker.lap_valid, "live recovery invalidated attempt")
+	check(hud.status_text.is_empty() and hud.notice.contains("+1.5") and hud.elapsed >= before_recovery + 1.5, "HUD missing recovery penalty")
 
 	# Restart from pause menu resets car to Slot01, clock to 0, tracker to WAITING, preserves PB.
 	submenu.open_menu()
@@ -378,8 +398,28 @@ func _test_live_modes() -> void:
 	check(is_equal_approx(dir.tracker.best_time, 95.0), "restart lost personal best")
 	check(hud.status_text == "READY" and hud.elapsed < 0.0, "HUD not READY after restart")
 
-	# Sanity check: record_best_lap stores sectors and rejects slower laps.
+	# Drive through real gates and verify the director dirties the profile on each finish.
+	var store = root.get_node("ProfileStore")
+	const PATH := "user://lap_tracker_test.json"
+	for suffix in ["", ".bak", ".tmp"]:
+		if FileAccess.file_exists(PATH + suffix):
+			DirAccess.remove_absolute(PATH + suffix)
+	store.open_profile(PATH)
+	dir.tracker.set_personal_best(-1.0)
+	dir.tracker.reset_attempt()
+	_drive_synthetic_lap(dir.tracker, dir.route, 62.5, DT, true)
+	store.flush()
+	var best := GameSession.get_best_lap("fern_run", 69)
+	check(best > 0 and FileAccess.file_exists(PATH), "first valid lap not saved")
+	_drive_synthetic_lap(dir.tracker, dir.route, 50.0, DT, false)
+	store.flush()
+	dir.tracker._invalidate("Missed checkpoint")
+	check(not store._dirty, "invalid lap requested a save")
+	store.open_profile(PATH)
 	var rec := GameSession.get_best_record("fern_run", 69)
-	check(rec.has("sectors") and (rec["sectors"] as PackedFloat32Array).size() == 3, "missing stored sectors")
+	check(rec.get("count") == 2 and rec.recent.back() > best, "slower lap not saved")
+	check(is_equal_approx(rec.time, best) and rec.sectors == dir.tracker.best_sectors,
+		"best lap or sectors changed after reload")
 	tt_race.free()
+	await create_timer(0.35).timeout # Let the audio thread release race playback.
 	await process_frame

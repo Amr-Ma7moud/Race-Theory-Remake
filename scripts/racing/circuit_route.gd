@@ -9,6 +9,8 @@ const MAX_JOIN_GAP := 25.0
 const LAYOUT_TOLERANCE := 0.1
 const MIN_DIRECTION_DOT := 0.5
 
+static var _cache := {}
+
 var is_valid := false
 var error := ""
 var points := PackedVector3Array()
@@ -25,10 +27,18 @@ var finish_forward := Vector3.FORWARD
 var raw_finish_station := -1
 
 
-static func from_world(world: Node3D) -> RefCounted:
+static func from_world(world: Node3D, cache_key := "") -> RefCounted:
+	if not cache_key.is_empty() and _cache.has(cache_key):
+		return _cache[cache_key]
 	var route := new()
 	route.build(world)
+	if not cache_key.is_empty() and route.is_valid:
+		_cache[cache_key] = route
 	return route
+
+
+static func clear_cache() -> void:
+	_cache.clear()
 
 
 func size() -> int:
