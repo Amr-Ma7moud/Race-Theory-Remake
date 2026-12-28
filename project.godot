@@ -18,6 +18,7 @@ boot_splash/show_image=false
 
 [autoload]
 
+ProfileStore="*res://scripts/save/profile_store.gd"
 LoadingScreen="*uid://b484ipyre4n5u"
 
 [display]
