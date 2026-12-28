@@ -18,10 +18,18 @@ var _elapsed := 0.0
 
 
 func _ready() -> void:
+	GameSession.apply_graphics(get_viewport())
+	GameSession.apply_audio()
 	_hud.vehicle_selected.connect(_show_vehicle)
 	_hud.circuit_selected.connect(_show_circuit)
+	if _hud.has_signal("graphics_changed"):
+		_hud.graphics_changed.connect(_on_graphics_changed)
 	_show_circuit(_hud.get_selected_circuit())
 	_show_vehicle(_hud.get_selected_vehicle())
+
+
+func _on_graphics_changed() -> void:
+	GameSession.apply_track_graphics(_track)
 
 
 func _process(delta: float) -> void:
@@ -53,6 +61,7 @@ func _show_circuit(circuit: Dictionary) -> void:
 	_camera.current = true
 
 	_apply_dusk_atmosphere(_track, String(circuit.get("key", "fern_run")))
+	GameSession.apply_track_graphics(_track)
 
 	var spawn := _find_track_spot(_track)
 	_car_anchor.global_transform = spawn
@@ -80,6 +89,9 @@ static func _apply_dusk_atmosphere(track: Node3D, key: String) -> void:
 		if env.sky and env.sky.sky_material is ProceduralSkyMaterial:
 			var sky := env.sky.duplicate() as Sky
 			var mat := env.sky.sky_material.duplicate() as ProceduralSkyMaterial
+			# The low-resolution cirrus map breaks into squares near the horizon.
+			mat.sky_cover = null
+			mat.sky_curve = 0.42
 			match key:
 				"fern_run":
 					mat.sky_top_color = Color(0.08, 0.14, 0.25, 1.0)
@@ -88,8 +100,10 @@ static func _apply_dusk_atmosphere(track: Node3D, key: String) -> void:
 					env.fog_light_color = Color(0.20, 0.27, 0.39, 1.0)
 					env.fog_density = 0.0019
 				"main_world":
-					mat.sky_top_color = Color(0.12, 0.18, 0.30, 1.0)
-					mat.sky_horizon_color = Color(0.55, 0.40, 0.35, 1.0)
+					mat.sky_top_color = Color(0.15, 0.28, 0.49)
+					mat.sky_horizon_color = Color(1.0, 0.62, 0.38)
+					mat.ground_horizon_color = Color(0.64, 0.44, 0.38)
+					env.fog_light_color = Color(0.83, 0.62, 0.51)
 					env.fog_density = 0.0012
 				"saltwind":
 					mat.sky_top_color = Color(0.12, 0.20, 0.34, 1.0)
@@ -108,6 +122,9 @@ static func _apply_dusk_atmosphere(track: Node3D, key: String) -> void:
 			"fern_run":
 				sun.light_color = Color(0.66, 0.76, 0.96, 1.0)
 				sun.light_energy = 0.62
+			"main_world":
+				sun.light_color = Color(1.0, 0.81, 0.65)
+				sun.light_energy = 1.28
 			"red_gorge":
 				sun.light_color = Color(1.0, 0.78, 0.58, 1.0)
 				sun.light_energy = 1.25

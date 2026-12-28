@@ -93,17 +93,7 @@ func _draw() -> void:
 	draw_polyline(PackedVector2Array([Vector2(117,130), Vector2(126,130), Vector2(135,121)]),
 		Color("71777d"), 0.8, true)
 
-	var points := PackedVector2Array()
-	if track_key == "fern_run":
-		var n := FERN_RUN.size()
-		for i in n:
-			for step in 6:
-				points.append(FERN_RUN[i].cubic_interpolate(FERN_RUN[(i+1)%n],
-					FERN_RUN[i-1], FERN_RUN[(i+2)%n], step / 6.0))
-	else:
-		for pt in TRACK_SPLINES[track_key]:
-			points.append(pt * Vector2(158,142) + Vector2(3,11))
-	points.append(points[0])
+	var points := route_points(track_key)
 	for width in [10, 7, 4]:
 		draw_polyline(points, Color("ffa6380a"), width, false)
 	draw_polyline(points, Color("cfa86c"), 2.2, true)
@@ -112,3 +102,18 @@ func _draw() -> void:
 	draw_string(UI_FONT, Vector2(36,39), "BEST LAP", HORIZONTAL_ALIGNMENT_LEFT, -1, 26, muted)
 	draw_string(UI_FONT, Vector2(140,40), best_lap, HORIZONTAL_ALIGNMENT_RIGHT, 185, 37)
 	draw_string(UI_FONT, Vector2(98,304), footer_text, HORIZONTAL_ALIGNMENT_RIGHT, 227, 26, muted)
+
+
+static func route_points(key: String) -> PackedVector2Array:
+	var points := PackedVector2Array()
+	if key == "fern_run":
+		var n := FERN_RUN.size()
+		for i in n:
+			for step in 6:
+				points.append(FERN_RUN[i].cubic_interpolate(FERN_RUN[(i+1)%n],
+					FERN_RUN[i-1], FERN_RUN[(i+2)%n], step / 6.0))
+	else:
+		for pt in TRACK_SPLINES[key]:
+			points.append(pt * Vector2(158,142) + Vector2(3,11))
+	points.append(points[0])
+	return points

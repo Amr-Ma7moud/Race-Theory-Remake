@@ -26,6 +26,14 @@ func _run() -> void:
 	var display = current_scene.get_node("Overlay/Performance")
 	assert(display.current.catalog_id == 69)
 	var camera: Camera3D = current_scene.get_node("Camera")
+	for button in display._buttons.values():
+		var rect: Rect2 = button.get_global_rect()
+		assert(rect.has_area() and root.get_visible_rect().encloses(rect))
+	var rear: bool = camera._rear
+	_click(display._buttons[KEY_SPACE])
+	assert(camera._rear != rear)
+	_click(display._buttons[KEY_SPACE])
+	assert(camera._rear == rear)
 	var scroll := InputEventMouseButton.new()
 	scroll.button_index = MOUSE_BUTTON_WHEEL_DOWN
 	scroll.pressed = true
@@ -48,6 +56,7 @@ func _run() -> void:
 	await scene_changed
 	assert(current_scene._car.definition.catalog_id == chosen)
 	assert(current_scene._track.name == "Saltwind")
+	await process_frame
 	current_scene.get_node("HUD")._showroom_btn.pressed.emit()
 	await scene_changed
 	await process_frame
@@ -58,5 +67,6 @@ func _run() -> void:
 	await scene_changed
 	assert(current_scene._car.definition.catalog_id == chosen)
 	assert(current_scene._track.name == "Saltwind")
+	await process_frame
 	print("Showroom mouse controls, select, back and circuit retention passed")
 	quit()

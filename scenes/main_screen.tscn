@@ -64,8 +64,9 @@ spot_angle_attenuation = 1.6
 [node name="TailGlow" type="OmniLight3D" parent="CarAnchor" unique_id=102001005]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 2.3)
 light_color = Color(0.98, 0.14, 0.08, 1)
-light_energy = 1.4
-omni_range = 4.2
+light_energy = 0.32
+light_specular = 0.0
+omni_range = 2.8
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=102002001]
 script = ExtResource("2_hud")
@@ -360,8 +361,8 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_uxhme")
 script = ExtResource("6_badge")
-cuts = Vector4(16, 4, 16, 4)
-accent_border = true
+cuts = Vector4(32, 4, 32, 4)
+accent_border = false
 
 [node name="Margin" type="MarginContainer" parent="HUD/Control/DrawerHost/DrawerPanel" unique_id=101004003]
 layout_mode = 2
@@ -372,21 +373,32 @@ theme_override_constants/margin_bottom = 18
 
 [node name="VBox" type="VBoxContainer" parent="HUD/Control/DrawerHost/DrawerPanel/Margin" unique_id=101004004]
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 16
 
 [node name="Header" type="HBoxContainer" parent="HUD/Control/DrawerHost/DrawerPanel/Margin/VBox" unique_id=101004005]
 layout_mode = 2
+custom_minimum_size = Vector2(0, 58)
+theme_override_constants/separation = 24
 
 [node name="Title" type="Label" parent="HUD/Control/DrawerHost/DrawerPanel/Margin/VBox/Header" unique_id=101004006]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.98, 0.78, 0.35, 1)
 theme_override_fonts/font = ExtResource("8_disp_font")
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 42
+uppercase = true
 text = "GARAGE"
 
+[node name="Count" type="Label" parent="HUD/Control/DrawerHost/DrawerPanel/Margin/VBox/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.77, 0.82, 0.88, 1)
+theme_override_fonts/font = ExtResource("7_ui_font")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 2
+
 [node name="Close" type="Button" parent="HUD/Control/DrawerHost/DrawerPanel/Margin/VBox/Header" unique_id=101004007]
-custom_minimum_size = Vector2(88, 34)
+custom_minimum_size = Vector2(130, 48)
+size_flags_vertical = 4
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxEmpty_vikvq")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_vikvq")
@@ -411,19 +423,21 @@ mouse_filter = 2
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.97, 1, 0.94)
 theme_override_fonts/font = ExtResource("7_ui_font")
-theme_override_font_sizes/font_size = 14
-text = "ESC"
+theme_override_font_sizes/font_size = 18
+text = "ESC   BACK"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Scroll" type="ScrollContainer" parent="HUD/Control/DrawerHost/DrawerPanel/Margin/VBox" unique_id=101004010]
 layout_mode = 2
 size_flags_vertical = 3
+horizontal_scroll_mode = 0
+follow_focus = true
 
 [node name="List" type="VBoxContainer" parent="HUD/Control/DrawerHost/DrawerPanel/Margin/VBox/Scroll" unique_id=101004011]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 8
+theme_override_constants/separation = 10
 
 [node name="QuitBackdrop" type="ColorRect" parent="HUD/Control" unique_id=101005001]
 visible = false

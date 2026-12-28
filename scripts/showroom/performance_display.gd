@@ -20,7 +20,7 @@ var _factor := 1.0
 
 
 func _ready() -> void:
-	for key in [KEY_LEFT, KEY_RIGHT, KEY_ESCAPE, KEY_SPACE, KEY_P, KEY_W, KEY_S, KEY_ENTER]:
+	for key in [KEY_LEFT, KEY_RIGHT, KEY_ESCAPE, KEY_SPACE, KEY_P, KEY_W, KEY_ENTER]:
 		var button := ButtonSkin.new()
 		button.show_chevron = false
 		button.focus_mode = FOCUS_NONE
@@ -58,6 +58,10 @@ func _layout() -> void:
 	var y := _area.y - 78
 	_place(KEY_LEFT, "◀", 38, _area.y / 2 - 34, 56, 68)
 	_place(KEY_RIGHT, "▶", _area.x - 94, _area.y / 2 - 34, 56, 68)
+	_place(KEY_ESCAPE, "BACK   ESC", 44, y, 140)
+	_place(KEY_SPACE, "FLIP VIEW   SPACE", 196, y, 204)
+	_place(KEY_P, "PANELS   P", 412, y, 148)
+	_place(KEY_W, "WHEELS   W", 572, y, 152)
 	_place(KEY_ENTER, "SELECT CAR    ENTER", _area.x - 294, y, 250)
 	queue_redraw()
 
@@ -133,4 +137,4 @@ func _draw() -> void:
 		draw_string(TITLE, Vector2(x, 73), data[i][1], HORIZONTAL_ALIGNMENT_CENTER, column, 30, WHITE)
 	draw_line(Vector2(19, 0), Vector2(column, 0), AMBER, 3)
 	draw_set_transform(Vector2.ZERO, 0, Vector2.ONE * _factor)
-	_text("DRAG TO ORBIT   /   SCROLL TO ZOOM", _area.x - 624, _area.y - 48, 15, WHITE)
+	_text("DRAG TO ORBIT   /   SCROLL TO ZOOM   /   S  HIDE HUD", _area.x - 790, _area.y - 48, 15, WHITE)

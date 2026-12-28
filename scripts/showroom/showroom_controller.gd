@@ -61,6 +61,7 @@ func _action(key: Key) -> void:
 		KEY_ESCAPE, KEY_ENTER, KEY_KP_ENTER:
 			if key != KEY_ESCAPE and _vehicle:
 				GameSession.selected_vehicle_id = _vehicle.definition.catalog_id
+				get_node("/root/ProfileStore").changed()
 			get_viewport().set_input_as_handled()
 			get_node("/root/LoadingScreen").load_main_menu()
 			return

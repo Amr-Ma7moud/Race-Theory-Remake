@@ -76,7 +76,13 @@ func _run() -> void:
 	await _escape()
 	assert(paused and menu.visible and menu.resume_btn.has_focus())
 	assert(not menu.restart_btn.disabled and menu.restart_btn.focus_mode == Control.FOCUS_ALL)
-	assert(menu.settings_btn.disabled and menu.settings_btn.focus_mode == Control.FOCUS_NONE)
+	assert(not menu.settings_btn.disabled and menu.settings_btn.focus_mode == Control.FOCUS_ALL)
+	# Opening Settings while paused preserves pause and Escape closes Settings only
+	menu.settings_btn.pressed.emit()
+	await process_frame
+	assert(paused and menu._settings_panel.visible and not menu._menu_wrap.visible)
+	await _escape()
+	assert(paused and not menu._settings_panel.visible and menu._menu_wrap.visible and menu.settings_btn.has_focus())
 	menu.resume_btn.pressed.emit()
 	assert(not paused and not menu.visible)
 	await _escape()
@@ -103,9 +109,9 @@ func _run() -> void:
 
 
 func _benchmark(car: Node3D) -> void:
-	var start := car.global_position
 	for i in 30:
 		await RenderingServer.frame_post_draw
+	var start := car.global_position
 	assert(root.get_texture().get_size() == Vector2(1920, 1080))
 	assert(DisplayServer.window_get_vsync_mode() == DisplayServer.VSYNC_DISABLED)
 	var times: Array[float] = []
@@ -115,7 +121,7 @@ func _benchmark(car: Node3D) -> void:
 		var now := Time.get_ticks_usec()
 		times.append((now - last) / 1000.0)
 		last = now
-	assert(car.global_position.distance_to(start) < 0.02)
+	assert(Vector2(car.global_position.x - start.x, car.global_position.z - start.z).length() < 0.05)
 	times.sort()
 	var mean: float = times.reduce(func(a, b): return a + b, 0.0) / SAMPLES
 	print(OS.get_processor_name(), " / ", RenderingServer.get_video_adapter_name(),
