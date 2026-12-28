@@ -23,6 +23,12 @@ func _run() -> void:
 			return
 		var proxy = car.create_body_proxy()
 		assert(proxy != null and proxy.shape.size.z > 3.0)
+		var avg_foot := 0.0
+		for wheel in car.wheels:
+			avg_foot += wheel.position.y - wheel.radius_m
+		avg_foot *= 0.25
+		assert(proxy.position.y - proxy.shape.size.y * 0.5 >= avg_foot + car.MIN_PROXY_CLEARANCE - 0.0001)
+		assert(is_equal_approx(proxy.position.y + proxy.shape.size.y * 0.5, car.body_bounds.end.y))
 		proxy.free()
 		var hull = car.create_body_hull()
 		assert(hull and hull.shape is ConvexPolygonShape3D and not hull.get_parent())

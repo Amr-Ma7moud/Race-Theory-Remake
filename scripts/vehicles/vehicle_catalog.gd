@@ -3,8 +3,13 @@ extends RefCounted
 const Definition = preload("res://scripts/vehicles/vehicle_definition.gd")
 const DIRECTORY := "res://resources/vehicles/"
 
+static var _cache: Array[Definition] = []
+static var _loaded := false
+
 
 static func discover() -> Array[Definition]:
+	if _loaded:
+		return _cache.duplicate()
 	var entries: Array[Definition] = []
 	var seen := {}
 	var files := ResourceLoader.list_directory(DIRECTORY)
@@ -25,4 +30,11 @@ static func discover() -> Array[Definition]:
 		seen[entry.catalog_id] = true
 		entries.append(entry)
 	entries.sort_custom(func(a, b): return a.catalog_id < b.catalog_id)
-	return entries
+	_cache = entries
+	_loaded = true
+	return _cache.duplicate()
+
+
+static func clear_cache() -> void:
+	_cache.clear()
+	_loaded = false

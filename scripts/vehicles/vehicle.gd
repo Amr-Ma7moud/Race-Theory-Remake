@@ -8,6 +8,7 @@ const STEER_PROFILES_PATH := "res://resources/vehicles/steering_profiles.json"
 static var _steer_profiles_cache: Dictionary = {}
 static var _steer_profiles_loaded := false
 const CORNERS := ["FL", "FR", "RL", "RR"]
+const MIN_PROXY_CLEARANCE := 0.08
 
 var definition: Definition
 var panels: Panels
@@ -77,11 +78,22 @@ func create_body_proxy() -> CollisionShape3D:
 	# Caller owns the proxy. The showroom never adds physics bodies.
 	if not body_bounds.has_volume():
 		return null
+	# Keep the lower face clear of road-level decals and shallow dips while
+	# leaving body_bounds unchanged for camera framing and traffic spacing.
+	var bottom_y := body_bounds.position.y
+	if wheels.size() == 4:
+		var avg_foot := 0.0
+		for wheel in wheels:
+			avg_foot += wheel.position.y - wheel.radius_m
+		avg_foot *= 0.25
+		bottom_y = maxf(bottom_y, minf(avg_foot + MIN_PROXY_CLEARANCE, body_bounds.end.y - 0.1))
+	var size := body_bounds.size
+	size.y = body_bounds.end.y - bottom_y
 	var shape := BoxShape3D.new()
-	shape.size = body_bounds.size
+	shape.size = size
 	var proxy := CollisionShape3D.new()
 	proxy.shape = shape
-	proxy.position = body_bounds.get_center()
+	proxy.position = Vector3(body_bounds.get_center().x, (bottom_y + body_bounds.end.y) * 0.5, body_bounds.get_center().z)
 	return proxy
 
 
