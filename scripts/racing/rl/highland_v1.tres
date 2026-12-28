@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/racing/rl/policy.gd" id="1_j1i2d"]
+
+[resource]
+script = ExtResource("1_j1i2d")
+schema = "rt1-obs21-steer-gas-brake-hand-60hz"
+weights = PackedFloat64Array(1.4743476, 2.5684683, 0.3655176, 1.4778281, 126.83338, 79.34585, 0.37124535)
+training_seed = 719
+training_return = 104.42535304043419
