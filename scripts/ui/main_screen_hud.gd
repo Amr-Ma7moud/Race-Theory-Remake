@@ -5,12 +5,13 @@ signal vehicle_selected(vehicle: Resource)
 signal circuit_selected(circuit: Dictionary)
 signal race_started(vehicle: Resource, circuit: Dictionary)
 signal showroom_requested(vehicle: Resource)
+signal graphics_changed
 
 const Catalog = preload("res://scripts/vehicles/vehicle_catalog.gd")
 const SpeedHUD = preload("res://scripts/ui/speed_hud.gd")
-const TougeButtonScript = preload("res://scripts/ui/touge_button.gd")
-const UI_FONT = preload("res://resources/ui/touge_ui_font.tres")
-const MONO_FONT = preload("res://resources/ui/hud_mono_font.tres")
+const SettingsPanelScene = preload("res://scenes/settings_panel.tscn")
+const DrawerRow = preload("res://scripts/ui/touge_drawer_row.gd")
+const CircuitCard = preload("res://scripts/ui/touge_circuit_card.gd")
 
 const CIRCUITS := [
 	{
@@ -54,7 +55,9 @@ const CIRCUITS := [
 @onready var _vehicle_label: Label = $Control/ActionCluster/VehicleBadge/MarginContainer/VehicleName
 @onready var _drawer_host: Control = $Control/DrawerHost
 @onready var _drawer_title: Label = $Control/DrawerHost/DrawerPanel/Margin/VBox/Header/Title
+@onready var _drawer_count: Label = $Control/DrawerHost/DrawerPanel/Margin/VBox/Header/Count
 @onready var _drawer_close: Button = $Control/DrawerHost/DrawerPanel/Margin/VBox/Header/Close
+@onready var _drawer_scroll: ScrollContainer = $Control/DrawerHost/DrawerPanel/Margin/VBox/Scroll
 @onready var _drawer_list: VBoxContainer = $Control/DrawerHost/DrawerPanel/Margin/VBox/Scroll/List
 @onready var _quit_backdrop: ColorRect = $Control/QuitBackdrop
 @onready var _confirm_quit: PanelContainer = $Control/confirm_quit
@@ -67,6 +70,7 @@ var _vehicle_index := 0
 var _circuit_index := 0
 var _active_drawer := ""
 var _menu_buttons: Array[Button] = []
+var _settings_panel: Control
 
 
 static func preview_assets() -> Array:
@@ -109,9 +113,15 @@ func _ready() -> void:
 	_garage_btn.pressed.connect(_toggle_drawer.bind("garage"))
 	_tracks_btn.pressed.connect(_toggle_drawer.bind("tracks"))
 	_showroom_btn.pressed.connect(_open_showroom)
-	_settings_btn.pressed.connect(_toggle_drawer.bind("settings"))
+	_settings_btn.pressed.connect(_open_settings)
 	_quit_btn.pressed.connect(_open_confirm_quit)
 	_drawer_close.pressed.connect(_close_drawer)
+
+	_settings_panel = SettingsPanelScene.instantiate()
+	_settings_panel.name = "SettingsPanel"
+	add_child(_settings_panel)
+	_settings_panel.graphics_changed.connect(graphics_changed.emit)
+	_settings_panel.closed.connect(_on_settings_closed)
 
 	for btn in [_quit_confirm_btn, _quit_deny_btn]:
 		btn.mouse_entered.connect(btn.grab_focus)
@@ -129,6 +139,9 @@ func _ready() -> void:
 	_refresh_hud()
 	_highlight_menu(_drive_btn)
 	_drive_btn.grab_focus()
+	if GameSession.return_drawer in ["garage", "tracks"]:
+		_toggle_drawer(GameSession.return_drawer)
+		GameSession.return_drawer = ""
 
 
 func _fit_hud() -> void:
@@ -148,6 +161,8 @@ func get_selected_circuit() -> Dictionary:
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed or event.echo:
+		return
+	if _settings_panel and _settings_panel.visible:
 		return
 	if _confirm_quit.visible:
 		if event.keycode == KEY_ESCAPE or event.is_action_pressed("quit"):
@@ -228,8 +243,7 @@ func _launch_race(mode: GameSession.Mode = GameSession.Mode.FREE_DRIVE) -> void:
 		push_error("Select a vehicle first")
 		return
 	GameSession.selected_mode = mode
-	GameSession.selected_vehicle_id = entry.catalog_id
-	GameSession.selected_circuit_key = track["key"]
+	_remember_selection()
 	race_started.emit(entry, track)
 	if auto_switch_scenes:
 		get_node("/root/LoadingScreen").load_scene("res://scenes/race.tscn", [track["scene"], entry.model_path])
@@ -246,14 +260,31 @@ func _open_showroom() -> void:
 		get_node("/root/LoadingScreen").load_scene(path, [entry.model_path] if entry else [])
 
 
+func _open_settings() -> void:
+	if _drawer_host.visible:
+		_drawer_host.visible = false
+		_active_drawer = ""
+	_menu_wrap.visible = false
+	_header.visible = false
+	_circuit_card.visible = false
+	_settings_panel.open_panel()
+
+
+func _on_settings_closed() -> void:
+	_header.visible = true
+	_circuit_card.visible = true
+	_menu_wrap.visible = true
+	_settings_btn.grab_focus()
+
+
 func _toggle_drawer(kind: String) -> void:
 	if _drawer_host.visible and _active_drawer == kind:
 		_close_drawer()
 		return
 	_active_drawer = kind
-	_populate_drawer(kind)
 	_menu_wrap.visible = false
 	_drawer_host.visible = true
+	_populate_drawer(kind)
 
 
 func _close_drawer() -> void:
@@ -269,123 +300,106 @@ func _clear_drawer_list() -> void:
 		child.queue_free()
 
 
-func _make_drawer_row(title_txt: String, right_txt: String, is_active: bool) -> Button:
-	var btn := TougeButtonScript.new()
-	btn.flat = true
-	btn.custom_minimum_size = Vector2(0.0, 46.0)
-	btn.cuts = Vector4(0.0, 6.0, 20.0, 0.0)
-	btn.show_chevron = true
-	btn.selected = is_active
-
-	var margin := MarginContainer.new()
-	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
-	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	margin.add_theme_constant_override("margin_left", 38)
-	margin.add_theme_constant_override("margin_right", 28)
-	btn.add_child(margin)
-
-	var hbox := HBoxContainer.new()
-	hbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	margin.add_child(hbox)
-
-	var left := Label.new()
-	left.text = title_txt
-	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	left.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	left.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	left.clip_text = true
-	left.add_theme_font_override("font", UI_FONT)
-	left.add_theme_font_size_override("font_size", 16)
-	left.add_theme_color_override("font_color", Color(0.97, 0.98, 1.0))
-	hbox.add_child(left)
-
-	var right := Label.new()
-	right.text = right_txt
-	right.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	right.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	right.add_theme_font_override("font", MONO_FONT)
-	right.add_theme_font_size_override("font_size", 13)
-	right.add_theme_color_override("font_color", Color(0.98, 0.78, 0.35) if is_active else Color(0.68, 0.75, 0.84))
-	hbox.add_child(right)
-
-	return btn
-
-
 func _populate_drawer(kind: String) -> void:
 	_clear_drawer_list()
+	_drawer_title.text = kind.capitalize()
+	_drawer_host.offset_top = -680 if kind == "drive" else -810
 	match kind:
 		"drive":
-			_drawer_title.text = "Drive"
-			var track: Dictionary = CIRCUITS[_circuit_index]
-			var best_txt := _format_best_lap(track["key"])
-			var free_row := _make_drawer_row("FREE DRIVE", "OPEN TRACK", GameSession.selected_mode == GameSession.Mode.FREE_DRIVE)
+			_drawer_count.text = CIRCUITS[_circuit_index]["name"].to_upper()
+			var trial := GameSession.selected_mode == GameSession.Mode.TIME_TRIAL
+			var free_row := DrawerRow.new(DrawerRow.Kind.FREE_DRIVE, "FREE DRIVE",
+				"Explore the circuit", "UNTIMED", GameSession.selected_mode == GameSession.Mode.FREE_DRIVE)
 			free_row.pressed.connect(_launch_race.bind(GameSession.Mode.FREE_DRIVE))
 			_drawer_list.add_child(free_row)
-			var tt_row := _make_drawer_row("TIME TRIAL", "BEST " + best_txt, GameSession.selected_mode == GameSession.Mode.TIME_TRIAL)
+			var key: String = CIRCUITS[_circuit_index]["key"]
+			var car = get_selected_vehicle()
+			var caption := "Beat your best lap"
+			if car:
+				var record := GameSession.get_best_record(key, car.catalog_id)
+				if not record.is_empty() and not record.recent.is_empty():
+					caption = "LAST  " + SpeedHUD.format_time(record.recent.back())
+			var tt_row := DrawerRow.new(DrawerRow.Kind.TIME_TRIAL, "TIME TRIAL",
+				caption, _format_best_lap(key), trial)
 			tt_row.pressed.connect(_launch_race.bind(GameSession.Mode.TIME_TRIAL))
 			_drawer_list.add_child(tt_row)
-			var focus_row := tt_row if GameSession.selected_mode == GameSession.Mode.TIME_TRIAL else free_row
-			focus_row.grab_focus()
+			var quick := DrawerRow.new(DrawerRow.Kind.QUICK_RACE, "QUICK RACE",
+				"Race against AI drivers", "GRID", GameSession.selected_mode == GameSession.Mode.QUICK_RACE)
+			quick.pressed.connect(_open_quick_race)
+			_drawer_list.add_child(quick)
 		"garage":
-			_drawer_title.text = "VEHICLES"
+			_drawer_count.text = "%02d CARS" % _entries.size()
 			for i in _entries.size():
 				var entry = _entries[i]
 				var info := "#%03d" % entry.catalog_id
+				var grade := "–"
 				if entry.stats:
-					info = "#%03d · %s · %d HP" % [entry.catalog_id, entry.stats.drive, entry.stats.power_hp]
-				var row := _make_drawer_row(String(entry.display_name).to_upper(), info, i == _vehicle_index)
+					info += "   /   %s   /   %d HP" % [entry.stats.drive, entry.stats.power_hp]
+					grade = _rating_class(entry.stats.overall()).trim_prefix("CLASS ")
+				var row := DrawerRow.new(DrawerRow.Kind.VEHICLE, String(entry.display_name).to_upper(),
+					info, grade, i == _vehicle_index)
 				row.pressed.connect(_select_vehicle.bind(i))
 				_drawer_list.add_child(row)
 		"tracks":
-			_drawer_title.text = "Tracks"
+			_drawer_count.text = "%02d CIRCUITS" % CIRCUITS.size()
 			for i in CIRCUITS.size():
 				var track: Dictionary = CIRCUITS[i]
-				var row := _make_drawer_row(String(track["name"]).to_upper(), _format_best_lap(track["key"]), i == _circuit_index)
+				var caption := "%02d   /   %s" % [i + 1, track["subtitle"].get_slice(" · ", 1)]
+				var row := DrawerRow.new(DrawerRow.Kind.CIRCUIT, track["name"].to_upper(),
+					caption, _format_best_lap(track["key"]), i == _circuit_index)
+				row.route = CircuitCard.route_points(track["key"])
 				row.pressed.connect(_select_circuit.bind(i))
 				_drawer_list.add_child(row)
-		"settings":
-			_drawer_title.text = "Settings"
-			var is_fs := DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
-			var fs_row := _make_drawer_row("FULLSCREEN MODE", "ON" if is_fs else "OFF", is_fs)
-			fs_row.pressed.connect(_toggle_fullscreen)
-			_drawer_list.add_child(fs_row)
+	for row in _drawer_list.get_children():
+		if row.selected:
+			row.grab_focus()
+			if kind == "garage":
+				# Scroll only after the new rows have been laid out.
+				get_tree().process_frame.connect(_center_vehicle, CONNECT_ONE_SHOT)
+			break
 
-			var vsync := DisplayServer.window_get_vsync_mode() != DisplayServer.VSYNC_DISABLED
-			var vs_row := _make_drawer_row("VERTICAL SYNC (VSYNC)", "ON" if vsync else "OFF", vsync)
-			vs_row.pressed.connect(_toggle_vsync)
-			_drawer_list.add_child(vs_row)
+
+func _center_vehicle() -> void:
+	if _active_drawer == "garage":
+		# Align the six visible rows to their edges, keeping two cars above the selection.
+		var first := _drawer_list.get_child(maxi(0, _vehicle_index - 2)) as Control
+		_drawer_scroll.scroll_vertical = roundi(first.position.y)
+
+
+func _remember_selection() -> void:
+	var entry = get_selected_vehicle()
+	if entry:
+		GameSession.selected_vehicle_id = entry.catalog_id
+	GameSession.selected_circuit_key = get_selected_circuit()["key"]
+	get_node("/root/ProfileStore").changed()
 
 
 func _select_vehicle(index: int) -> void:
+	if index == _vehicle_index:
+		_refresh_hud()
+		return
+	# Keep the scroll position and focus instead of rebuilding all 72 buttons.
+	if _active_drawer == "garage":
+		for i in [_vehicle_index, index]:
+			var row = _drawer_list.get_child(i)
+			row.selected = i == index
+			if row.selected:
+				row.grab_focus()
 	_vehicle_index = index
+	_remember_selection()
 	_refresh_hud()
 	vehicle_selected.emit(get_selected_vehicle())
-	if _active_drawer == "garage":
-		_populate_drawer("garage")
 
 
 func _select_circuit(index: int) -> void:
+	if index == _circuit_index:
+		_refresh_hud()
+		return
 	_circuit_index = index
+	_remember_selection()
 	_refresh_hud()
 	circuit_selected.emit(get_selected_circuit())
-	if _active_drawer == "tracks":
-		_populate_drawer("tracks")
 
-
-func _toggle_fullscreen() -> void:
-	var is_fs := DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
-	DisplayServer.window_set_mode(
-		DisplayServer.WINDOW_MODE_WINDOWED if is_fs else DisplayServer.WINDOW_MODE_FULLSCREEN
-	)
-	_populate_drawer("settings")
-
-
-func _toggle_vsync() -> void:
-	var enabled := DisplayServer.window_get_vsync_mode() != DisplayServer.VSYNC_DISABLED
-	DisplayServer.window_set_vsync_mode(
-		DisplayServer.VSYNC_DISABLED if enabled else DisplayServer.VSYNC_ENABLED
-	)
-	_populate_drawer("settings")
 
 func _open_confirm_quit() -> void:
 	if _confirm_quit.visible:
@@ -411,3 +425,13 @@ func _on_quit_backdrop_input(event: InputEvent) -> void:
 
 func _quit() -> void:
 	get_tree().quit()
+
+func _open_quick_race() -> void:
+	_clear_drawer_list()
+	_active_drawer = "quick"
+	_drawer_host.offset_top = -760
+	_drawer_title.text = "Quick Race"
+	var setup := preload("res://scripts/ui/quick_race_setup.gd").new()
+	_drawer_list.add_child(setup)
+	setup.race_requested.connect(_launch_race.bind(GameSession.Mode.QUICK_RACE))
+	setup.back_requested.connect(_toggle_drawer.bind("drive"))

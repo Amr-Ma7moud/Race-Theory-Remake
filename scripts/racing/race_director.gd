@@ -1,8 +1,14 @@
 extends Node
-## Coordinates solo play states (Free Drive and Time Trial), route validation,
+## Coordinates solo play and internal grid races, route validation,
 ## lap tracking, recovery poses, restart, and HUD/feedback notifications.
 
-enum State { READY, DRIVING, PAUSED }
+enum State { READY, DRIVING, PAUSED, RESULTS }
+
+const Pace = preload("res://scripts/racing/race_pace.gd")
+var countdown := 0.0
+
+const Field = preload("res://scripts/racing/race_field.gd")
+var field: Field
 
 const CircuitRoute = preload("res://scripts/racing/circuit_route.gd")
 const LapTracker = preload("res://scripts/racing/lap_tracker.gd")
@@ -41,8 +47,24 @@ func setup(p_mode: GameSession.Mode, p_circuit_key: String, p_vehicle_id: int,
 	grid_spawn = p_car.spawn
 	timing_disabled_reason = ""
 
-	route = CircuitRoute.from_world(p_track)
+	route = CircuitRoute.from_world(p_track, circuit_key)
 	_car.recovery_target = Callable(self, "get_recovery_transform")
+
+	if mode == GameSession.Mode.QUICK_RACE:
+		var opponents := []
+		var ids := Field.opponent_ids(vehicle_id, clampi(GameSession.race_opponents, 1, 4), GameSession.race_difficulty, circuit_key)
+		for i in ids.size():
+			var use_line := GameSession.race_driver == "Racing Line" or (GameSession.race_driver == "Mixed" and i % 2 == 1)
+			var strategy := Field.RacingLine if use_line else Field.Waypoint
+			if GameSession.race_driver == "RL":
+				strategy = Field.RL
+			opponents.append({"slot": i + 2, "vehicle_id": ids[i], "driver": strategy,
+				"difficulty": GameSession.race_difficulty})
+		if prepare_race(clampi(GameSession.race_laps, 1, 5), opponents):
+			countdown = 3.0
+			return
+		mode = GameSession.Mode.FREE_DRIVE
+		_hud.notify_racer("GRID UNAVAILABLE · FREE DRIVE", _hud.RED, 4.0)
 
 	if mode == GameSession.Mode.TIME_TRIAL:
 		if route.is_valid:
@@ -75,7 +97,51 @@ func setup(p_mode: GameSession.Mode, p_circuit_key: String, p_vehicle_id: int,
 		_hud.set_lap_status("")
 
 
+func prepare_race(laps: int, opponents: Array) -> bool:
+	if field or tracker or state == State.PAUSED:
+		return false
+	var grid := Field.new()
+	var position := Pace.grid_position(GameSession.race_difficulty, opponents.size()) if mode == GameSession.Mode.QUICK_RACE else 1
+	if not grid.setup(_track, route, _car, laps, opponents, position):
+		return false
+	grid_spawn = _car.spawn
+	field = grid
+	_set_state(State.READY)
+	_sync_field()
+	return true
+
+
+# Advance before reading controls so every driver starts on the same tick.
+func tick_countdown(delta: float) -> void:
+	if mode != GameSession.Mode.QUICK_RACE or state != State.READY:
+		return
+	countdown = maxf(0.0, countdown - delta)
+	if countdown < 0.00001:
+		countdown = 0.0
+		release_grid()
+
+
+func release_grid() -> void:
+	if field and state == State.READY:
+		field.released = true
+		_set_state(State.DRIVING)
+
+
+func player_can_drive() -> bool:
+	return not field or (state == State.DRIVING and field.racers[0].finish < 0)
+
+
+func _sync_field() -> void:
+	var player := field.racers[0]
+	_hud.set_standings(field.standings.find(player) + 1, field.racers.size())
+	_hud.set_lap(clampi(player.tracker.lap_number, 1, field.laps), field.laps,
+		player.finish if player.finish >= 0 else field.elapsed, player.tracker.best_time)
+
+
 func cleanup() -> void:
+	if field:
+		field.cleanup()
+		field = null
 	if is_instance_valid(_car) and _car.recovery_target.is_valid() and _car.recovery_target.get_object() == self:
 		_car.recovery_target = Callable()
 
@@ -98,6 +164,14 @@ func _set_state(next: State) -> void:
 
 
 func step(delta: float) -> void:
+	if field:
+		if state == State.DRIVING:
+			field.step(delta)
+			if mode == GameSession.Mode.QUICK_RACE and field.racers[0].finish >= 0:
+				field.finalize_results()
+				_set_state(State.RESULTS)
+			_sync_field()
+		return
 	if state == State.PAUSED or not tracker or not is_instance_valid(_car):
 		return
 	tracker.step(_car.global_position, -_car.global_basis.z, _car.velocity, delta)
@@ -105,7 +179,7 @@ func step(delta: float) -> void:
 
 
 func recover_car() -> void:
-	if is_instance_valid(_car):
+	if player_can_drive() and is_instance_valid(_car):
 		_car.recover()
 
 
@@ -172,7 +246,14 @@ func restart() -> void:
 		_feedback.clear()
 	if is_instance_valid(_camera):
 		_camera.snap()
-	if tracker:
+	if field:
+		field.reset()
+		countdown = 3.0 if mode == GameSession.Mode.QUICK_RACE else 0.0
+		_hud.set_lap_status("")
+		_hud.clear_notice()
+		_set_state(State.READY)
+		_sync_field()
+	elif tracker:
 		tracker.reset_attempt()
 		_set_state(State.READY)
 		_sync_hud_lap()
@@ -206,6 +287,8 @@ func _on_car_recovered() -> void:
 	if tracker:
 		tracker.on_recovered()
 		_sync_hud_lap()
+		if tracker.state == LapTracker.State.RUNNING:
+			_hud.notify_racer("RECOVERED  +%.1f s" % LapTracker.RECOVERY_PENALTY, _hud.AMBER, 2.0)
 
 
 func _on_lap_started(lap_num: int) -> void:
@@ -224,8 +307,11 @@ func _on_sector_completed(sector_idx: int, sector_time: float, delta: Variant) -
 
 func _on_lap_completed(lap_num: int, lap_time: float, improved: bool,
 		_previous_best: float, sector_times: PackedFloat32Array) -> void:
+	if mode != GameSession.Mode.TIME_TRIAL or not tracker or not tracker.lap_valid:
+		return
+	GameSession.record_lap(circuit_key, vehicle_id, lap_time, sector_times)
+	get_node("/root/ProfileStore").changed()
 	if improved:
-		GameSession.record_best_lap(circuit_key, vehicle_id, lap_time, sector_times)
 		_hud.notify_racer("NEW BEST · %s" % _hud.format_time(lap_time), _hud.GREEN, 3.0)
 	else:
 		_hud.notify_racer("LAP %02d · %s" % [lap_num, _hud.format_time(lap_time)], _hud.AMBER, 2.5)
